@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIA Cốm bản đầu</title>
+<link rel="icon" href="favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#f4eedb;font-family:system-ui,sans-serif;overflow:hidden}
+  #hud{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.85);border-radius:10px;padding:10px 14px;max-width:340px;font-size:14px;line-height:1.45;color:#2d3a24}
+  #hud b{font-size:15px} #hud img{width:28px;vertical-align:middle;margin-right:6px}
+  #hud small{color:#5f6b55}
+</style>
+</head>
+<body>
+<div id="hud"><img src="favicon.png" alt=""><b>VIA Cốm · bản đầu</b><br>
+Đế bánh xích · cột nhôm nâng hạ · hai tay SO-101 tháo thay được. Thiết kế đang chờ chốt.<br>
+<small>Kéo chuột để xoay, cuộn để phóng to. Phím 1 góc nghiêng, 2 trước, 3 bên, 4 sau.</small></div>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(devicePixelRatio); r.setSize(innerWidth, innerHeight);
+r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf4eedb);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 30);
+const views = { 1: [1.6, 1.35, 2.1], 2: [0, 0.8, 2.9], 3: [2.9, 0.8, 0], 4: [0, 0.9, -2.9] };
+const ctl = new OrbitControls(cam, r.domElement);
+const look = (k) => { cam.position.set(...views[k]); ctl.target.set(0, 0.64, 0); ctl.update(); };
+look(1);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a77f, 1.8));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(1.8, 3, 2.2); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.01;
+Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 64), new THREE.MeshStandardMaterial({ color: 0xe9e1c7 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; ground.receiveShadow = true; scene.add(ground);
+// Mô hình tạo từ file STEP cả robot: đơn vị mét, trục z hướng lên nên phải xoay sang trục y của three.
+new GLTFLoader().load('models/via_com_ban_dau.glb', (g) => {
+  g.scene.rotation.x = -Math.PI / 2;
+  g.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = o.receiveShadow = true;
+    o.material = new THREE.MeshStandardMaterial({ color: o.material.color, roughness: 0.55, side: THREE.DoubleSide });
+  });
+  scene.add(g.scene);
+  window.__ready = true;
+});
+addEventListener('keydown', (e) => views[e.key] && look(e.key));
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); });
+r.setAnimationLoop(() => r.render(scene, cam));
+</script>
+</body>
+</html>

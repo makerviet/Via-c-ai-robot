@@ -73,4 +73,4 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 
 ## Mã nguồn
 
-`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.bin` và `tram.bin` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`.
+`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`.

@@ -1,5 +1,5 @@
 # Nen luoi robot va tram sac cho trang web: gian luoc tam giac, ma hoa int16, gom theo khop
-import pickle,json,sys,numpy as np, fast_simplification as fs
+import base64,pickle,json,sys,numpy as np, fast_simplification as fs
 def weld(V,F,q=.02):
     k=np.round(V/q).astype(np.int64); _,i,inv=np.unique(k,axis=0,return_index=True,return_inverse=True); V=V[i]; F=inv.reshape(-1)[F]
     F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,2]!=F[:,0])]; return V,F
@@ -37,7 +37,7 @@ def build(parts,out,link,skip,ratio,joints=None):
         u,inv=np.unique(np.c_[q[:,:3].astype(int),nn[:,:3].astype(int)],axis=0,return_inverse=True); inv=inv.reshape(-1)
         qv=np.c_[u[:,:3],np.zeros(len(u),int)].astype('<i2'); nv=np.c_[u[:,3:],np.zeros(len(u),int)].astype('i1')
         e=dict(link=l,color=c,nv=len(u),ni=len(inv),off=len(buf)); buf+=qv.tobytes()+nv.tobytes()+inv.astype('<u4').tobytes(); idx.append(e); tt+=len(inv)//3
-    open(out+'.bin','wb').write(buf); json.dump(dict(scale=.125,groups=idx,joints=joints or []),open(out+'.json','w'),separators=(',',':')); print(out,len(idx),'nhom',tt,'tam giac',len(buf)//1000,'KB')
+    json.dump(dict(luoi=base64.b64encode(buf).decode(),scale=.125,groups=idx,joints=joints or []),open(out+'.json','w'),separators=(',',':')); print(out,len(idx),'nhom',tt,'tam giac',len(buf)//1000,'KB')
 R=pickle.load(open('robot.pkl','rb')); T=pickle.load(open('tram.pkl','rb'))
 W=dict(zip(('Banh keo','Banh dan huong xich','Banh do'),('lan_keo','lan_dan','lan_do')))
 FIX={'Tay SO-101 - de':'nang','Tay SO-101 - vai':'shoulder_pan','Tay SO-101 - bap tay':'shoulder_lift','Tay SO-101 - cang tay':'elbow_flex','Tay SO-101 - co tay':'wrist_flex','Tay SO-101 - ngam co dinh':'wrist_roll','Tay SO-101 - ngam dong':'gripper','Cong cong cu':'wrist_roll','Camera co tay':'wrist_roll'}

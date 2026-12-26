@@ -9,4 +9,4 @@ python step2npz.py VIA-Com-tram-sac.step tram.pkl 0.6
 python pack_robot.py
 ```
 
-Chép bốn tệp `web/robot.*` và `web/tram.*` vào `sim/nong_trai/`. Tham số cuối của `step2npz.py` là độ mịn lưới, tính bằng mm.
+Chép `web/robot.json` và `web/tram.json` vào `sim/nong_trai/`. Tham số cuối của `step2npz.py` là độ mịn lưới, tính bằng mm.

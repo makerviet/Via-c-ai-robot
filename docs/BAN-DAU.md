@@ -12,6 +12,7 @@ Bản đầu nhắm tới **phổ biến**: dễ làm, dễ sửa, làm những 
 | [Kiến trúc bản đầu](KIEN-TRUC-BAN-DAU.md) | Các khối cơ khí, điện, phần mềm và cách chúng nối với nhau |
 | [Trạm sạc tự động](TRAM-SAC.md) | Trạm điện mặt trời đặt tại vườn, robot tự lùi vào sạc |
 | [Bản vẽ 3D và linh kiện](../hardware/ban-dau/README.md) | File STEP mở bằng Onshape hoặc phần mềm CAD khác, danh sách linh kiện |
+| [Mô hình trên Onshape](https://cad.onshape.com/documents/977847eb2d5f69829d79fdb5) | Xem, xoay, sao chép và xuất mô hình cả robot ngay trên trình duyệt, cần tài khoản Onshape |
 
 ## Robot làm việc gì
 
@@ -99,6 +100,7 @@ Cột nhôm nhẹ hơn, vững hơn và ít động cơ lớn hơn, nên đượ
 - Lực bứt lá dâu thật. Tay SO-101 kéo yếu khi duỗi thẳng, còn lá trong mô phỏng trượt nhẹ hơn lá thật.
 - Xích chạy trên đất, bùn và dốc.
 - Độ bền của cột, vai và khớp tháo tay; độ rung khi vai lên cao.
+- Khớp nối ở cổ tay: vòng nối công cụ và camera đang lấn vào chi tiết tay khoảng 1–2 mm, cần chỉnh trước khi in.
 - Chống nước. Servo của tay không chống nước, nên chỉ chạy khi trời khô.
 - Tổng dòng điện khi hai tay cùng làm việc, và thời gian chạy của pin.
 

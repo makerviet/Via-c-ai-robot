@@ -8,22 +8,25 @@ Mỗi file được nén zip cho nhẹ. Bấm vào tên, chọn **Download raw f
 
 | File | Nội dung | Sau giải nén |
 | --- | --- | --- |
-| [Cả robot](step/VIA-Com-ca-robot.zip) | Toàn bộ robot, đã lắp đúng vị trí | 44 MB |
+| [Cả robot](step/VIA-Com-ca-robot.zip) | Toàn bộ robot, đã lắp đúng vị trí | 22 MB |
 | [1. Xoay thân giữa](step/VIA-Com-1-xoay-than-giua.zip) | Tháp đỡ, vòng bi, mâm quay, động cơ xoay | dưới 0,1 MB |
 | [2. Trục lên xuống và vai](step/VIA-Com-2-truc-len-xuong-va-vai.zip) | Trụ nhôm, trục vít, động cơ nâng, con trượt, xà vai, ổ cắm tay | 0,4 MB |
-| [3. Tay trái](step/VIA-Com-3-tay-trai-bat-sau.zip) | Tay SO-101 với nhíp bắt sâu | 41 MB |
-| [4. Tay phải](step/VIA-Com-4-tay-phai-hai-la.zip) | Tay SO-101 với càng hái lá | 41 MB |
+| [3. Tay trái](step/VIA-Com-3-tay-trai-bat-sau.zip) | Tay SO-101 với nhíp bắt sâu | 19 MB |
+| [4. Tay phải](step/VIA-Com-4-tay-phai-hai-la.zip) | Tay SO-101 với càng hái lá | 19 MB |
 | [Trạm sạc](step/VIA-Com-tram-sac.zip) | Nền, mái, ray, tủ điện, chốt sạc | 3 MB |
 
-**Xem nhanh, không cần phần mềm CAD:** chạy `python tools/run_sim.py`, rồi mở `http://localhost:8000/web/robot-ban-dau.html`. Mô hình ở `sim/web/models/via_com_ban_dau.glb`, tạo từ file cả robot.
+**Xem nhanh, không cần phần mềm CAD:** chạy `python tools/run_sim.py`, rồi mở `http://localhost:8000/web/robot-ban-dau.html`. Mô hình ở `sim/web/models/via_com_ban_dau.glb`, tạo từ bản STEP trước, nên chi tiết in của tay khác nhẹ so với file hiện tại.
 
-**Mở bằng Onshape:** bấm Create, chọn Import, chọn file `.step` đã giải nén, rồi nhập thành Assembly để giữ từng chi tiết. Nên thử file 1 trước vì rất nhẹ. Các file này chưa được thử trong chính Onshape.
+**Xem trên Onshape:** mở [mô hình cả robot](https://cad.onshape.com/documents/977847eb2d5f69829d79fdb5). Ai có tài khoản Onshape đều xem, sao chép và xuất được.
+
+**Tự nhập vào Onshape:** bấm Create, chọn Import, chọn file `.step` đã giải nén, rồi nhập thành Assembly để giữ từng chi tiết. File cả robot đã nhập thử, Onshape không báo lỗi chi tiết nào.
 
 Cần biết khi dùng:
 
-- STEP không mang theo khớp chuyển động. Phải gắn lại: thân xoay ±180°, vai trượt 0–480 mm, các khớp của tay.
+- File STEP và mô hình trên Onshape chưa có khớp chuyển động. Phải gắn lại: thân xoay ±180°, vai trượt 0–480 mm, các khớp của tay.
 - Thân, cột và mâm xoay là khối đặc, sửa trực tiếp được.
-- Tay SO-101 và servo chuyển từ file lưới, nhiều mặt phẳng nhỏ, hợp để lắp ghép và khó sửa. Muốn in tay, lấy file gốc ở [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100).
+- Tay SO-101 và servo dùng bản CAD gốc của [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), là khối thật. Chi tiết in theo bản CAD mới hơn bản trong mô phỏng, nên vài chỗ khác nhỏ.
+- **Cần chỉnh trước khi in:** vòng nối công cụ và camera ở cổ tay đang lấn vào chi tiết tay khoảng 1–2 mm.
 
 ## Linh kiện chính
 
@@ -60,6 +63,6 @@ Cần biết khi dùng:
 
 ## Nguồn và giấy phép
 
-Tay SO-101 và lưới servo lấy từ [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), giấy phép Apache-2.0, bản sao ở [LICENSE-SO-ARM100](LICENSE-SO-ARM100). Nhóm VIA Cốm đã giảm số tam giác, chuyển sang STEP và GLB, gắn thêm khớp tháo nhanh và đầu công cụ.
+Tay SO-101 và servo lấy từ [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), giấy phép Apache-2.0, bản sao ở [LICENSE-SO-ARM100](LICENSE-SO-ARM100). Nhóm VIA Cốm đã đặt các chi tiết vào tư thế của robot, giảm chi tiết cho bản GLB xem trên trình duyệt, gắn thêm khớp tháo nhanh và đầu công cụ.
 
 Giấy phép cho phần thiết kế riêng của VIA Cốm đang chờ Maker Việt chốt, đề xuất CERN-OHL như ghi ở [README](../../README.md#giấy-phép).

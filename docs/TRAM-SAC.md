@@ -41,7 +41,7 @@ Cửa vào quay về hướng Bắc để mái dốc về hướng Nam đón n�
 | --- | --- |
 | Một lần sạc đầy robot, pin 24 V 10 Ah | khoảng 300 Wh lấy từ trạm |
 | Điện thu được mỗi ngày nắng trung bình | khoảng 560 Wh, tức khoảng 1,8 lần sạc |
-| Ắc quy trạm 12 V 100 Ah, dùng 80% | khoảng 1.020 Wh, đủ khoảng 3,4 lần sạc khi không có nắng |
+| Ắc quy trạm 24 V 50 Ah, dùng 80% | khoảng 1.020 Wh, đủ khoảng 3,4 lần sạc khi không có nắng |
 | Thời gian sạc đầy ở dòng 5 A | khoảng 2 đến 2,5 giờ |
 
 Số điện mỗi ngày dựa trên giả định 4 giờ nắng quy đổi và hao hụt 30%. Mùa đông miền Bắc có thể thấp hơn nhiều.
@@ -71,7 +71,8 @@ Các điểm dưới đây chưa được sửa trong mô hình, và danh sách 
 File STEP của robot **chưa có** các chi tiết sạc này:
 
 - Hai tấm tiếp điểm mạ niken 70 × 52 mm sau lưng, dưới thanh nắm, có gờ cách điện ở giữa.
-- Điện trở nhận dạng và cầu chì.
+- Điện trở nhận dạng và cầu chì. Trạm đo điện trở này và điện áp pin (20 đến 29,2 V) trước khi đóng điện, để không sạc nhầm robot 12 V.
+- Mạch chặn ngược hoặc rơ le, để hai tấm tiếp điểm không có điện khi robot rời trạm.
 - Camera lùi nhìn rõ tấm mã ở khoảng cách từ 7 cm đến 1,3 m.
 - Phần mềm: gói docking của [Nav2](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_docking_server/).
 
@@ -87,8 +88,9 @@ File STEP của robot **chưa có** các chi tiết sạc này:
 | Dẫn hướng | Ống thép Ø42 uốn loe | 2 |
 | Dẫn hướng | Cữ chặn cao su | 2 |
 | Điện | Tấm pin mặt trời 100 W, khoảng 1064 × 532 × 35 mm | 2 |
-| Điện | Ắc quy LiFePO4 12,8 V 100 Ah có mạch bảo vệ | 1 |
-| Điện | Bộ sạc mặt trời; bộ sạc robot tăng áp từ ắc quy 12 V, đầu ra 28,0 V 5 A | 1 mỗi loại |
+| Điện | Ắc quy LiFePO4 25,6 V 50 Ah có mạch bảo vệ | 1 |
+| Điện | Bộ sạc mặt trời loại 75 V, từ 10 A; hai tấm pin đấu nối tiếp, hở mạch khoảng 49 V | 1 |
+| Điện | Bộ sạc robot loại tăng và giảm áp, vào 20–30 V, ra 28,0 V, giới hạn 5 A | 1 |
 | Điện | Rơ le, cầu chì, công tắc tổng, bộ điều khiển | 1 bộ |
 | Tiếp xúc | Chốt đồng lò xo, hành trình 20 mm, chịu ít nhất 10 A | 4 |
 | Nhận dạng | Tấm mã AprilTag 36h11 số 0, cạnh 108 mm | 1 |

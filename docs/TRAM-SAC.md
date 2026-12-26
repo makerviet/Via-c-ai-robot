@@ -12,8 +12,8 @@ Robot tự lùi vào trạm khi gần hết pin, chạm bốn chốt lò xo 24 V
 2. Camera lùi nhìn tấm mã AprilTag trên tủ, vừa lùi vừa chỉnh hướng.
 3. Miệng ray loe dẫn hai bánh xích vào giữa, đoạn ray thẳng nắn robot ngay ngắn.
 4. Bốn chốt đồng có lò xo chạm hai tấm tiếp điểm sau lưng robot.
-5. Trạm nhận ra đúng robot rồi mới đóng điện. Bình thường các chốt không có điện sạc.
-6. Sạc đầy, trạm ngắt điện trước, robot mới chạy ra.
+5. Trạm nhận ra điện trở nhận dạng, robot đóng rơ le, trạm đo điện áp pin (20 đến 29,2 V), đúng thì mới đóng điện sạc. Bình thường các chốt không có điện sạc.
+6. Sạc đầy, trạm ngắt điện trước, robot mở rơ le rồi mới chạy ra.
 
 ![Ba thời điểm robot lùi vào trạm trong mô phỏng](images/ban-dau/via-com-tram-sac-robot-vao-tram.png)
 
@@ -62,7 +62,7 @@ Các điểm dưới đây chưa được sửa trong mô hình, và danh sách 
 | Mái bị gió bốc khi cọc neo yếu | Kéo thử cọc, tháo tấm pin trước bão |
 | Kẹp tay giữa robot và tủ, khe khoảng 11 mm | Còi và đèn báo khi lùi, giới hạn lực đẩy, cảm biến va chạm |
 | Tủ kín phơi nắng làm ắc quy quá nóng | Ngắt sạc theo nhiệt độ, thông gió có lưới chắn côn trùng |
-| Vật kim loại rơi ngang các chốt gây chập | Chỉ đóng điện khi nhận ra robot, cầu chì sát ắc quy, mạch chặn ngược trên robot |
+| Vật kim loại rơi ngang các chốt gây chập | Chỉ đóng điện khi nhận ra robot, cầu chì sát ắc quy, rơ le trên robot |
 | Vấp ray, trượt trên sàn thép ướt | Sơn nổi bật đầu ray, dùng tôn gân chống trượt |
 | Sét, điện lưới ngoài trời, dây tấm pin tới khoảng 50 V khi có nắng | Nối đất khung, chống giật 30 mA nếu dùng điện lưới, công tắc ngắt riêng cho dây tấm pin |
 
@@ -71,8 +71,8 @@ Các điểm dưới đây chưa được sửa trong mô hình, và danh sách 
 File STEP của robot **chưa có** các chi tiết sạc này:
 
 - Hai tấm tiếp điểm mạ niken 70 × 52 mm sau lưng, dưới thanh nắm, có gờ cách điện ở giữa.
-- Điện trở nhận dạng và cầu chì. Trạm đo điện trở này và điện áp pin (20 đến 29,2 V) trước khi đóng điện, để không sạc nhầm robot 12 V.
-- Mạch chặn ngược hoặc rơ le, để hai tấm tiếp điểm không có điện khi robot rời trạm.
+- Điện trở nhận dạng và cầu chì, để trạm không sạc nhầm robot 12 V.
+- Rơ le thường mở, để hai tấm tiếp điểm không có điện khi robot rời trạm. Nếu pin cạn hẳn, rơ le không tự đóng được và phải sạc tay, nên robot cần về trạm khi pin còn dự trữ.
 - Camera lùi nhìn rõ tấm mã ở khoảng cách từ 7 cm đến 1,3 m.
 - Phần mềm: gói docking của [Nav2](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_docking_server/).
 

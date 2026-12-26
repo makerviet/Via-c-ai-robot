@@ -54,7 +54,7 @@ Từ dưới lên:
 | Khối lượng cả robot | khoảng 31 kg | Ước tính |
 | Khối lượng mỗi tay | khoảng 0,9 kg | Ước tính |
 | Góc nghiêng bắt đầu đổ, thế xấu nhất đã tính | khoảng 24° | Tính tĩnh, chưa tính rung và dốc trơn |
-| Pin | LiFePO4 12 V 20 Ah | Lựa chọn thiết kế |
+| Pin | LiFePO4 24 V 10 Ah, khoảng 256 Wh | Chốt mức 24 V ngày 26/12/2026; dung lượng là đề xuất |
 
 ## Thay tay ở hai mức
 

@@ -22,7 +22,7 @@ flowchart TB
             T1["Tay trái · nhíp bắt sâu"]
             T2["Tay phải · càng hái lá"]
         end
-        PIN["Pin 12 V 20 Ah"]
+        PIN["Pin 24 V 10 Ah"]
     end
     TRAM["Trạm sạc tại vườn<br/>pin mặt trời, mã AprilTag"]
     CB --> NAO
@@ -33,7 +33,7 @@ flowchart TB
     CO --> T1
     CO --> T2
     PIN --> CO
-    TRAM -->|"tiếp điểm 12 V"| PIN
+    TRAM -->|"tiếp điểm 24 V"| PIN
     TRAM -.->|"mã vuông"| C3
 ```
 
@@ -66,10 +66,10 @@ Tổng cộng 18 trục.
 
 | Nhánh | Nuôi gì | Điểm cần lưu ý |
 | --- | --- | --- |
-| Pin 12 V 20 Ah | Cả robot | Đặt thấp giữa thân để hạ trọng tâm |
+| Pin LiFePO4 24 V 10 Ah | Cả robot | Đặt thấp giữa thân để hạ trọng tâm. Mức 24 V đã chốt ngày 26/12/2026 để giảm một nửa dòng điện |
 | Kéo xích, xoay cột | 3 động cơ | Qua bo công suất VIA Cốm, thiết kế có 4 kênh DC |
 | Nâng vai | 1 động cơ bước | Bo công suất hiện chưa có kênh động cơ bước, cần mạch lái rời hoặc thêm kênh |
-| Hai tay | 12 servo nối chuỗi | Cần tính dòng đỉnh, có thể phải tách mỗi tay một nhánh cầu chì |
+| Hai tay | 12 servo nối chuỗi | Qua bộ hạ áp 12 V ổn áp, mỗi tay một bộ. Servo STS3215 chỉ chịu tối đa 12,6 V, không được nối thẳng vào pin |
 | Bo não, camera, lidar | Nhánh 5 V | Hạ áp riêng để không sụt khi động cơ khởi động |
 | Sạc | Hai tấm tiếp điểm sau lưng | Có cầu chì và điện trở nhận dạng, xem [TRAM-SAC.md](TRAM-SAC.md) |
 

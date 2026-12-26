@@ -4,7 +4,7 @@ Bản thiết kế 26/12/2026 · **Để xem và góp ý, chưa phải bản v�
 
 ![Trạm sạc với robot đậu bên trong, mái pin mặt trời](images/ban-dau/via-com-tram-sac-tong-the.png)
 
-Robot tự lùi vào trạm khi gần hết pin, chạm bốn chốt lò xo 12 V và sạc bằng điện mặt trời. Trạm chiếm khoảng 1 × 1,25 m và không cần kéo điện lưới ra vườn. Trạm khớp với [đế xích của bản đầu](BAN-DAU.md), không phụ thuộc kiểu thân phía trên.
+Robot tự lùi vào trạm khi gần hết pin, chạm bốn chốt lò xo 24 V và sạc bằng điện mặt trời. Trạm chiếm khoảng 1 × 1,25 m và không cần kéo điện lưới ra vườn. Trạm khớp với [đế xích của bản đầu](BAN-DAU.md), không phụ thuộc kiểu thân phía trên.
 
 ## Robot tự về sạc như thế nào
 
@@ -39,10 +39,10 @@ Cửa vào quay về hướng Bắc để mái dốc về hướng Nam đón n�
 
 | Khoản | Giá trị |
 | --- | --- |
-| Một lần sạc đầy robot, pin 12 V 20 Ah | khoảng 300 Wh lấy từ trạm |
+| Một lần sạc đầy robot, pin 24 V 10 Ah | khoảng 300 Wh lấy từ trạm |
 | Điện thu được mỗi ngày nắng trung bình | khoảng 560 Wh, tức khoảng 1,8 lần sạc |
 | Ắc quy trạm 12 V 100 Ah, dùng 80% | khoảng 1.020 Wh, đủ khoảng 3,4 lần sạc khi không có nắng |
-| Thời gian sạc đầy ở dòng 10 A | khoảng 2 đến 2,5 giờ |
+| Thời gian sạc đầy ở dòng 5 A | khoảng 2 đến 2,5 giờ |
 
 Số điện mỗi ngày dựa trên giả định 4 giờ nắng quy đổi và hao hụt 30%. Mùa đông miền Bắc có thể thấp hơn nhiều.
 
@@ -88,7 +88,7 @@ File STEP của robot **chưa có** các chi tiết sạc này:
 | Dẫn hướng | Cữ chặn cao su | 2 |
 | Điện | Tấm pin mặt trời 100 W, khoảng 1064 × 532 × 35 mm | 2 |
 | Điện | Ắc quy LiFePO4 12,8 V 100 Ah có mạch bảo vệ | 1 |
-| Điện | Bộ sạc mặt trời; bộ sạc robot 14,4 V 10 A | 1 mỗi loại |
+| Điện | Bộ sạc mặt trời; bộ sạc robot tăng áp từ ắc quy 12 V, đầu ra 28,0 V 5 A | 1 mỗi loại |
 | Điện | Rơ le, cầu chì, công tắc tổng, bộ điều khiển | 1 bộ |
 | Tiếp xúc | Chốt đồng lò xo, hành trình 20 mm, chịu ít nhất 10 A | 4 |
 | Nhận dạng | Tấm mã AprilTag 36h11 số 0, cạnh 108 mm | 1 |
@@ -110,7 +110,7 @@ Khi in tấm mã, dùng tệp gốc của AprilTag, không chụp lại từ mô
 
 ## Nguồn
 
-- [Pin LiFePO4 12 V 20 Ah, Core Electronics](https://core-electronics.com.au/12v-20ah-lithium-iron-phosphate-battery-lifepo4-m5.html.plain.md): sạc 10 A, nhiệt độ sạc 0 đến 45 °C.
+- [Pin LiFePO4 12 V 20 Ah, Core Electronics](https://core-electronics.com.au/12v-20ah-lithium-iron-phosphate-battery-lifepo4-m5.html.plain.md): nhiệt độ sạc 0 đến 45 °C. Đây là pin 12 V dùng để tham khảo; cần xem lại thông số của pin 24 V mua thật.
 - [Hướng dẫn TCVN 2737:2023, Viện Khoa học Công nghệ Xây dựng](https://ibst.vn/upload/documents/file_upload/1746602210Huong-dan-TCVN-2737-2023-Phan-2-.pdf): áp lực gió vùng III là 125 daN/m².
 - [Số liệu nắng Việt Nam, ProfileSolar](https://profilesolar.com/countries/VN).
 

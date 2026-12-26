@@ -62,9 +62,9 @@ Các điểm dưới đây chưa được sửa trong mô hình, và danh sách 
 | Mái bị gió bốc khi cọc neo yếu | Kéo thử cọc, tháo tấm pin trước bão |
 | Kẹp tay giữa robot và tủ, khe khoảng 11 mm | Còi và đèn báo khi lùi, giới hạn lực đẩy, cảm biến va chạm |
 | Tủ kín phơi nắng làm ắc quy quá nóng | Ngắt sạc theo nhiệt độ, thông gió có lưới chắn côn trùng |
-| Vật kim loại rơi ngang các chốt gây chập | Chỉ đóng điện khi nhận ra robot, cầu chì sát ắc quy |
+| Vật kim loại rơi ngang các chốt gây chập | Chỉ đóng điện khi nhận ra robot, cầu chì sát ắc quy, mạch chặn ngược trên robot |
 | Vấp ray, trượt trên sàn thép ướt | Sơn nổi bật đầu ray, dùng tôn gân chống trượt |
-| Sét và điện lưới ngoài trời | Nối đất khung, chống giật 30 mA nếu dùng điện lưới |
+| Sét, điện lưới ngoài trời, dây tấm pin tới khoảng 50 V khi có nắng | Nối đất khung, chống giật 30 mA nếu dùng điện lưới, công tắc ngắt riêng cho dây tấm pin |
 
 ## Phần phải thêm trên robot
 
@@ -112,7 +112,9 @@ Khi in tấm mã, dùng tệp gốc của AprilTag, không chụp lại từ mô
 
 ## Nguồn
 
-- [Pin LiFePO4 12 V 20 Ah, Core Electronics](https://core-electronics.com.au/12v-20ah-lithium-iron-phosphate-battery-lifepo4-m5.html.plain.md): nhiệt độ sạc 0 đến 45 °C. Đây là pin 12 V dùng để tham khảo; cần xem lại thông số của pin 24 V mua thật.
+- [Pin LiFePO4 24 V 10 Ah, Power-Sonic](https://www.power-sonic.com/product/psl-24100): sạc 28,0 đến 29,2 V, nhiệt độ sạc 0 đến 45 °C. Mẫu này chỉ xả liên tục 15 A, cần đối chiếu với động cơ trước khi mua.
+- [Ắc quy LiFePO4 24 V 50 Ah, Renogy](https://ca.renogy.com/content/Datasheet/RBT2450LFP-Datasheet.pdf).
+- [Bộ sạc mặt trời MPPT 75/10, Victron](https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_75-10_up_to_100-20/en/technical-specifications.html): chịu tới 75 V.
 - [Hướng dẫn TCVN 2737:2023, Viện Khoa học Công nghệ Xây dựng](https://ibst.vn/upload/documents/file_upload/1746602210Huong-dan-TCVN-2737-2023-Phan-2-.pdf): áp lực gió vùng III là 125 daN/m².
 - [Số liệu nắng Việt Nam, ProfileSolar](https://profilesolar.com/countries/VN).
 

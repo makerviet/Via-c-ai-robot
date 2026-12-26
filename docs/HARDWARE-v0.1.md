@@ -1,5 +1,7 @@
 # VIA C phần cứng v0.1
 
+> **Đây là bản trước (11/2026).** Thiết kế robot mới nhất xem ở [BAN-DAU.md](BAN-DAU.md).
+
 Bản ghép thử 22/11/2026: đế 2 bánh **v2.0** (thiết kế Onshape của nhóm) + **cột nâng 12 cm** + tay **SO-101** của LeRobot. Đây là mô hình 3D để bàn thiết kế và chạy trong nông trang ảo, chưa phải bản vẽ chế tạo.
 
 ![VIA C v0.1, góc nghiêng, tay ở tư thế sẵn sàng](images/via-c-v0-1-nghieng.png)

@@ -10,7 +10,19 @@
 
 Repo này là nơi chung cho kiến trúc, kế hoạch, bộ dữ liệu và hệ mô phỏng của dự án.
 
-![Nông trang ảo VIA Cốm](docs/images/nong-trang-ao.png)
+![Robot VIA Cốm bản đầu đi giữa luống chanh và luống dâu, ảnh dựng 3D](docs/images/ban-dau/trong-vuon-truoc.jpg)
+
+*Ảnh dựng 3D từ mô hình thiết kế, robot chưa chế tạo.*
+
+## Thiết kế robot bản đầu
+
+Bản đầu nhắm tới phổ biến và việc nhẹ: **bắt sâu, hái lá dâu**. Robot có đế bánh xích, hai tay SO-101 tháo thay được và trạm sạc mặt trời tại vườn. Thiết kế **đang chờ chốt**, mới chạy trong mô phỏng, chưa chế tạo.
+
+| Tổng thể | Tháo thay tay | Trạm sạc tại vườn |
+| --- | --- | --- |
+| ![Tổng thể](docs/images/ban-dau/via-com-pho-bien-tong-the.png) | ![Tháo tay](docs/images/ban-dau/via-com-pho-bien-thao-tay.png) | ![Trạm sạc](docs/images/ban-dau/via-com-tram-sac-tong-the.png) |
+
+**Xem:** [Giới thiệu bản đầu](docs/BAN-DAU.md) · [Kiến trúc](docs/KIEN-TRUC-BAN-DAU.md) · [Trạm sạc](docs/TRAM-SAC.md) · [Bản vẽ 3D và linh kiện](hardware/ban-dau/README.md)
 
 ## Chưa có robot vẫn lập trình được
 
@@ -28,6 +40,10 @@ Nông trang ảo giữ đúng cách kết nối của giả lập VIA B, nên b�
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Robot bản đầu](docs/BAN-DAU.md) | Hai tay thay được trên cột nhôm, đế xích: hình ảnh, số đo, điểm cần chốt |
+| [Kiến trúc bản đầu](docs/KIEN-TRUC-BAN-DAU.md) | Khối cơ khí, điện, phần mềm, vòng làm việc, an toàn |
+| [Trạm sạc](docs/TRAM-SAC.md) | Trạm sạc mặt trời tại vườn, robot tự lùi vào |
+| [Bản vẽ 3D](hardware/ban-dau/README.md) | File STEP và danh sách linh kiện của bản đầu |
 | [Kiến trúc tổng thể](docs/ARCHITECTURE.md) | Mô hình robot, tải từng tầng, đế đổi được, bo mạch hai phần, phần mềm ROS 2, mô phỏng và dữ liệu |
 | [Khung giải pháp v0](docs/KHUNG-GIAI-PHAP-v0.md) | Đế 2 bánh + tay SO-101 + nông trang ảo: các khối, giao diện chung, đường đi dữ liệu |
 | [Phần cứng v0.1](docs/HARDWARE-v0.1.md) | Bản ghép thử đế 2 bánh v2.0 với tay SO-101, mô hình 3D và URDF |
@@ -46,12 +62,13 @@ examples/       Bài "Hello Cốm!" bằng Python
 tools/          Công cụ chạy giả lập và ghi dữ liệu
 ros2/           Gói ROS 2 nối nông trang ảo với ROS 2
 dataset/        Quy cách và mẫu của bộ dữ liệu
+hardware/       Bản vẽ 3D: bản đầu (STEP) và v0.1 (URDF, lưới 3D)
 docs/           Kiến trúc, kế hoạch, hướng dẫn
 ```
 
-## Trạng thái (11/2026)
+## Trạng thái (12/2026)
 
-Dự án đang ở giai đoạn khởi động. Đã có: nông trang ảo bản 0.1, bài Hello Cốm!, công cụ ghi dữ liệu, quy cách dữ liệu bản 0.1. Gói ROS 2 đã viết nhưng **chưa chạy thử trên máy có ROS 2**. Robot thật (bản 1, đế 2 bánh) đang ở bước thiết kế.
+Dự án đang ở giai đoạn khởi động. Đã có: nông trang ảo bản 0.1, bài Hello Cốm!, công cụ ghi dữ liệu, quy cách dữ liệu bản 0.1. Gói ROS 2 đã viết nhưng **chưa chạy thử trên máy có ROS 2**. Robot thật đang ở bước thiết kế: bản hai tay trên đế xích đã có mô hình 3D và mô phỏng, chờ chốt trước khi chế tạo.
 
 ## Kế thừa từ VIA B
 

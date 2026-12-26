@@ -1,5 +1,7 @@
 # Khung giải pháp VIA C bản v0
 
+> **Đây là bản trước (11/2026).** Thiết kế robot mới nhất xem ở [BAN-DAU.md](BAN-DAU.md).
+
 Bản 0.1 · 22/11/2026 · Tập trung vào ba khối: **đế 2 bánh**, **tay SO-101 (LeRobot)** và **nông trang ảo**. Tay mềm tạm gác ([TAY-MEM-XOAN.md](TAY-MEM-XOAN.md)).
 
 ![VIA C v0.1 đi giữa luống, tay SO-101 xoay về phía quả chanh chín](images/via-c-v0-1-chi-tay.png)

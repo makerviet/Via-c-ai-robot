@@ -4,6 +4,8 @@ Bản 0.1 · 22/11/2026 · Đề xuất, chờ nhóm kỹ thuật Maker Việt r
 
 VIA Cốm được thiết kế quanh một nguyên tắc: **một giao diện, hai thế giới**. Phần mềm điều khiển nói chuyện với robot qua cùng một bộ tên gọi ROS 2, dù phía sau là nông trang ảo hay robot thật ngoài vườn. Nhờ vậy người không có robot vẫn đóng góp được, và mọi thứ được thử trên máy tính trước khi ra vườn.
 
+> **Cập nhật 26/12/2026:** thiết kế robot mới nhất là bản hai tay trên đế xích, xem [KIEN-TRUC-BAN-DAU.md](KIEN-TRUC-BAN-DAU.md). Bản đó đang chờ chốt; các bảng về đế 2 bánh dưới đây vẫn theo tài liệu định hướng.
+
 ## Sơ đồ tổng thể
 
 ```mermaid
@@ -60,11 +62,11 @@ Theo bản 1 đã chốt trong tài liệu định hướng:
 
 #### Mô hình robot (bản phác thảo)
 
-Bản ghép 3D đầu tiên từ đế thật v2.0 và tay SO-101 nằm ở [HARDWARE-v0.1.md](HARDWARE-v0.1.md).
+![Mô hình 3D mới nhất của VIA Cốm, bốn góc nhìn](images/ban-dau/via-com-pho-bien-bon-goc.png)
 
-![Phác thảo mặt bên VIA Cốm: đế, cột cảm biến, cột nâng, cánh tay mềm, đầu công cụ](images/phac-thao-mat-ben.png)
+Hình trên là [bản đầu](BAN-DAU.md) tháng 12/2026: đế xích, hai tay SO-101. Bản ghép 3D trước đó, đế 2 bánh và một tay, nằm ở [HARDWARE-v0.1.md](HARDWARE-v0.1.md).
 
-Robot gồm bốn khối, xếp theo nguyên tắc **mọi thứ nặng nằm trên đế**:
+Phần mô tả dưới đây là khung chung của tài liệu định hướng, có vài điểm khác hình (tay mềm và khí nén chưa có ở bản đầu). Robot gồm bốn khối, xếp theo nguyên tắc **mọi thứ nặng nằm trên đế**:
 
 1. **Đế di động**: thân hộp khung nhôm khoảng 45 × 60 cm, chứa pin LiFePO4 12V, bơm áp, bơm chân không, van, bo mạch và khay nông sản.
 2. **Cột cảm biến ("đầu")**: lidar 2D và camera đo chiều sâu đặt cao hơn tán cỏ để nhìn thấy cọc và trụ.

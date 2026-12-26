@@ -3,13 +3,16 @@
 #pragma once
 
 #include <chrono>
+#include <cmath>
 #include <cstdlib>
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <random>
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
@@ -87,6 +90,27 @@ public:
     const auto v = doc(vuon_, dieu_kien);
     if (v != "true" && v != "false") {dung("không có điều kiện “" + dieu_kien + "”");}
     return v == "true";
+  }
+
+  // gio_la, hu_sau, hoa_tan hoặc pin (phần trăm)
+  double gia_tri(const std::string & ten) const
+  {
+    const auto v = doc(vuon_, ten);
+    if (v.empty() || (v[0] != '-' && (v[0] < '0' || v[0] > '9'))) {
+      dung("không có giá trị “" + ten + "”");
+    }
+    return std::atof(v.c_str());
+  }
+
+  // Số ngẫu nhiên từ a đến b; hai đầu nguyên thì cho số nguyên.
+  static double ngau_nhien(double a, double b)
+  {
+    static std::mt19937 may{std::random_device{}()};
+    if (a > b) {std::swap(a, b);}
+    if (std::floor(a) == a && std::floor(b) == b) {
+      return static_cast<double>(std::uniform_int_distribution<long>(std::lround(a), std::lround(b))(may));
+    }
+    return std::uniform_real_distribution<double>(a, b)(may);
   }
 
   // Node bên trong, để tự thêm publisher và subscription của bạn.

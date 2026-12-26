@@ -9,6 +9,7 @@
 Mỗi lệnh gửi một dòng chữ lên topic /task rồi chờ /task_status báo xong.
 """
 import json
+import random
 import time
 
 import rclpy
@@ -100,6 +101,21 @@ class ViaC:
         if not isinstance(self._vuon.get(dieu_kien), bool):
             raise LoiRobot(f"không có điều kiện “{dieu_kien}”")
         return self._vuon[dieu_kien]
+
+    def gia_tri(self, ten):
+        """gio_la, hu_sau, hoa_tan hoặc pin (phần trăm)."""
+        v = self._vuon.get(ten)
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise LoiRobot(f"không có giá trị “{ten}”")
+        return v
+
+    @staticmethod
+    def ngau_nhien(a, b):
+        """Số ngẫu nhiên từ a đến b; hai đầu nguyên thì cho số nguyên."""
+        a, b = min(a, b), max(a, b)
+        if float(a).is_integer() and float(b).is_integer():
+            return random.randint(int(a), int(b))
+        return random.uniform(a, b)
 
     def trang_thai(self):
         """Toàn bộ /farm_state: nhiệm vụ, giỏ lá, hũ sâu, số lần va chạm..."""

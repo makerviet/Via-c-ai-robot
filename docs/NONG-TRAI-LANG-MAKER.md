@@ -8,9 +8,11 @@ Một nông trại 52 × 40 m trên trình duyệt, có nhà tằm, vườn dâu
 
 | Người học | Công cụ | Trạng thái |
 | --- | --- | --- |
-| Trẻ em | Khối kéo thả ngay trên trang, làm theo kiểu ThingBlock | Chạy được. **Chưa phải ThingBlock thật**, cần tài liệu mở rộng của ThingBlock để nối |
+| Trẻ em | **ThingBlock**: vùng khối của ThingBlock chạy ngay trên trang, thêm nhóm khối VIA C | Chạy được, 7 bài đều đạt |
 | Học sinh cấp 3, sinh viên | Python qua ROS 2 | Đã chạy thử trên ROS 2 Jazzy |
 | Học sinh cấp 3, sinh viên | C++ qua ROS 2 | Đã chạy thử trên ROS 2 Jazzy |
+
+Vùng khối lấy nguyên từ gói `thingblock-blocks` của [ThingEdu/thingblock-editor](https://github.com/ThingEdu/thingblock-editor): khối Sự kiện, Điều khiển, Các phép toán và chữ tiếng Việt đều là của ThingBlock. Phần thêm vào chỉ là nhóm khối **VIA C** (đi tới, hái lá, bắt sâu, các cảm biến), viết theo dạng gói ngoại vi của ThingBlock trong `sim/nong_trai/khoi.js`. Chưa đưa vào: biến số, khối tự tạo, xử lý chữ. Nhóm khối VIA C cũng chưa có trong ứng dụng ThingBlock.
 
 Các khối tự đổi thành mã Python và C++ tương đương. Nút **Chép đề cho Cú AI** chép đề bài, danh sách lệnh và bài đang làm để dán vào Cú AI. Chưa có kết nối trực tiếp với Cú AI.
 
@@ -18,7 +20,7 @@ Các khối tự đổi thành mã Python và C++ tương đương. Nút **Chép
 
 ## Chạy trên máy
 
-Chỉ xem và lập trình khối:
+Chỉ xem và lập trình bằng ThingBlock:
 
 ```bash
 python tools/run_farm.py
@@ -56,11 +58,11 @@ Bài Python của bạn chạy thẳng bằng `python bai_cua_toi.py`. Bài C++ 
 
 Hệ trục theo chuẩn ROS: x về phía đông, y về phía bắc, gốc ở giữa sân làng.
 
-Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`, `quay`, `doi`, `hai_la`, `bat_sau`, `cho_tam_an`, `tia_hoa`, `tuot_la`, `do_phan`, `ve_tram`. Điều kiện cho `kiem_tra`: `thay_sau`, `thay_hoa_tan`, `con_la`, `nong_doi`. Tên các địa điểm nằm ở `DIEM` trong `sim/nong_trai/ban_do.js`.
+Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`, `quay`, `doi`, `hai_la`, `bat_sau`, `cho_tam_an`, `tia_hoa`, `tuot_la`, `do_phan`, `ve_tram`. Điều kiện cho `kiem_tra`: `thay_sau`, `thay_hoa_tan`, `con_la`, `nong_doi`. Số đọc bằng `gia_tri`: `gio_la`, `hu_sau`, `hoa_tan`, `pin`. Tên các địa điểm nằm ở `DIEM` trong `sim/nong_trai/ban_do.js`.
 
 ## Đã kiểm tra gì
 
-- 7 bài nhiệm vụ chạy đạt bằng khối, bằng mã Python và mã C++ do trang sinh ra, không va chạm. Hai bài bắt sâu và tỉa hoa được chạy lại bằng khối sau lần chỉnh vị trí sâu cuối cùng.
+- 7 bài nhiệm vụ chạy đạt bằng khối ThingBlock, bằng mã Python và mã C++ do trang sinh ra, không va chạm. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
 - Robot nền chạy liên tục 50 phút giả lập không kẹt; robot vườn hoa có 10 lần chạm vật cản nhẹ.
 
@@ -74,3 +76,5 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 ## Mã nguồn
 
 `sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`.
+
+Vùng khối ThingBlock nằm ở `sim/nong_trai/thingblock/` (Apache 2.0, giữ nguyên giấy phép gốc); cập nhật bằng `tools/nong_trai/dong_goi_thingblock.sh`. `sinh_ma.js` đổi khối thành Python và C++. Logo trong `sim/nong_trai/logo/` là ảnh gốc thu nhỏ của Làng Maker, Maker Việt và ThingEdu; logo thuộc về các đơn vị đó, không theo giấy phép của mã nguồn.

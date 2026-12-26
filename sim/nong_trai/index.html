@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nông trại Làng Maker</title>
-<meta name="claude:search" content="Nông trại 3D Làng Maker cho robot VIA C (VIA Cốm). Người xem dạo quanh vườn dâu, nhà tằm, vườn chanh, hoa hồng, đào, mai có robot làm việc, xem bản vẽ mặt bằng, rồi lập trình một robot bằng khối kéo thả và lấy mã Python hoặc C++ cho ROS 2. Giao diện xanh cốm, cảnh 3D ban ngày; giống trò chơi nông trại kết hợp sân tập lập trình robot.">
+<meta name="claude:search" content="Nông trại 3D Làng Maker cho robot VIA C (VIA Cốm). Người xem dạo quanh vườn dâu, nhà tằm, vườn chanh, hoa hồng, đào, mai có robot làm việc, xem bản vẽ mặt bằng, rồi lập trình một robot bằng khối ThingBlock và lấy mã Python hoặc C++ cho ROS 2. Giao diện xanh cốm, cảnh 3D ban ngày; giống trò chơi nông trại kết hợp sân tập lập trình robot.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="kieu.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
@@ -13,7 +13,7 @@
 <main>
   <section id="canh" aria-label="Cảnh 3D nông trại">
     <canvas id="c"></canvas><div id="nhan"></div>
-    <header><h1>Nông trại Làng Maker</h1><p id="tomtat">Năm robot VIA C chăm dâu, tằm, chanh và hoa.</p></header>
+    <header><img id="lm" src="logo/lang-maker.png" alt="Logo Làng Maker"><div><h1>Nông trại Làng Maker</h1><p id="tomtat">Năm robot VIA C chăm dâu, tằm, chanh và hoa.</p><p id="cung"><img src="logo/maker-viet.png" alt="Maker Việt"><img src="logo/thingedu.png" alt="ThingEdu"></p></div></header>
     <div id="nut">
       <div class="doi" role="group" aria-label="Mùa"><button id="tet" aria-pressed="true">Tết, hoa nở</button><button id="chap" aria-pressed="false">Tháng Chạp</button></div>
       <button id="mai" aria-pressed="false">Mở mái nhà tằm</button><button id="toan">Toàn cảnh</button>
@@ -29,10 +29,10 @@
     <div id="p-laptrinh" class="trang" role="tabpanel" hidden>
       <div id="nv"></div>
       <div class="doi" id="kieu" role="group" aria-label="Cách lập trình"><button data-k="khoi" aria-pressed="true">Khối</button><button data-k="py" aria-pressed="false">Python</button><button data-k="cpp" aria-pressed="false">C++</button></div>
-      <div id="v-khoi"><div id="keo" aria-label="Các khối lệnh"></div><div id="ct" aria-label="Chương trình"></div></div>
+      <div id="v-khoi"><div id="ct" aria-label="Vùng khối ThingBlock"><p class="rong">Đang mở ThingBlock…</p></div></div>
       <div id="v-ma" hidden><pre id="ma" tabindex="0"></pre><div class="hang"><button id="chep">Chép mã</button><button id="cuai">Chép đề cho Cú AI</button></div>
-        <p class="nho">Mã này sinh từ các khối bên tab Khối và chạy bằng ROS 2 trên máy tính. Trang xem trên web chỉ chạy được khối; muốn chạy Python, C++ thì tải mã nguồn dự án về, mở nông trại trên máy rồi bấm Nối ROS 2.</p><div class="hang" id="ros"><button id="noi">Nối ROS 2</button><span id="tt" role="status">Chưa nối</span></div></div>
-      <div id="chay"><button id="go">Chạy</button><button id="stop" disabled>Dừng</button><button id="lai">Làm lại</button><label>Tốc độ <select id="nhanh"><option value="1">thật</option><option value="3" selected>×3</option><option value="6">×6</option></select></label></div>
+        <p class="nho">Mã này sinh từ các khối ThingBlock bên tab Khối và chạy bằng ROS 2 trên máy tính. Trang xem trên web chỉ chạy được khối; muốn chạy Python, C++ thì tải mã nguồn dự án về, mở nông trại trên máy rồi bấm Nối ROS 2.</p><div class="hang" id="ros"><button id="noi">Nối ROS 2</button><span id="tt" role="status">Chưa nối</span></div></div>
+      <div id="chay"><button id="go"><img src="thingblock/media/green-flag.svg" alt="" width="20" height="20">Chạy</button><button id="stop" disabled>Dừng</button><button id="lai">Làm lại</button><label>Tốc độ <select id="nhanh"><option value="1">thật</option><option value="3" selected>×3</option><option value="6">×6</option></select></label></div>
       <p id="bao" role="status"></p>
     </div>
     <div id="p-banve" class="trang" role="tabpanel" hidden>

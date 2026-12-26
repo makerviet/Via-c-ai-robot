@@ -50,7 +50,7 @@ Nông trang ảo giữ đúng cách kết nối của giả lập VIA B, nên b�
 | [Cổng công cụ VIA](docs/CONG-CONG-CU.md) | Chuẩn mở để thay nhanh đầu công cụ: tay mềm hái quả, đầu hái lá dâu, gieo hạt, laser |
 | [Kế hoạch 2026–2030](docs/ROADMAP-2026-2030.md) | Năm phiên bản v0–v4, lộ trình tay và đầu công cụ, hệ sinh thái mở |
 | [Bộ dữ liệu](docs/DATASET.md) | Quy cách và mục tiêu của bộ dữ liệu robot AI nông nghiệp Việt Nam |
-| [Nông trại 3D Làng Maker](docs/NONG-TRAI-LANG-MAKER.md) | Nông trại dâu tằm, chanh, hoa có robot bản đầu; lập trình bằng khối, Python hoặc C++ qua ROS 2 |
+| [Nông trại 3D Làng Maker](docs/NONG-TRAI-LANG-MAKER.md) | Nông trại dâu tằm, chanh, hoa có robot bản đầu; lập trình bằng ThingBlock, Python hoặc C++ qua ROS 2 |
 | [Mô phỏng](docs/SIMULATION.md) | Nông trang ảo, giao thức, cách nối với ROS 2 |
 | [Đóng góp](CONTRIBUTING.md) | Cách tham gia |
 

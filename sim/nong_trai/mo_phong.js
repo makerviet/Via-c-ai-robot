@@ -38,20 +38,34 @@ export class Robot {
   *ve_tram() { const t = this.gan(TRAM, 1e9, t => !this.tg.robot.some(r => r !== this && Math.hypot(r.x - t.x, r.y - t.y) < 1)); if (!t) throw new Loi('cả hai trạm đều bận'); yield* this.ve_nghi(); yield* this.di_toi({ x: t.x, y: t.y - 1.6, t: -Math.PI / 2 }); this.vaoTram = true; try { yield* this.di_thang(-1.6); } finally { this.vaoTram = false; } this.sac = true; }
   // chạy một lệnh dạng chữ: "di_toi luong_dau_3", "di_thang 1.5", "hai_la"
   lenh(op, v) { if (!LENH[op]) throw new Loi(`không hiểu lệnh “${op}”`); return this[op](v); }
-  *chuongTrinh(ds, bao) { for (const b of ds) { bao?.(b); if (b.op === 'lap') for (let i = 0; i < (b.v | 0); i++) yield* this.chuongTrinh(b.trong, bao); else if (b.op === 'neu') { if (DK[b.v].f(this)) yield* this.chuongTrinh(b.trong, bao); } else { this.viec = LENH[b.op].noi(b.v); yield* this.lenh(b.op, b.v); } } }
+  // chạy chương trình đọc từ khối; trả về true khi gặp khối “dừng”
+  *chuongTrinh(ds, bao) {
+    for (const b of ds) { bao?.(b); const T = e => tinh(e, this), vong = function* (r) { const t = r.tg.t; if (yield* r.chuongTrinh(b.trong, bao)) return true; bao?.(b); if (r.tg.t === t) yield* r.doi(.1); return false; }; // vòng lặp rỗng vẫn phải nhường nhịp cho cảnh
+      if (b.op === 'lap') { const n = Math.min(1e4, Math.round(T(b.v))); for (let i = 0; i < n; i++) if (yield* this.chuongTrinh(b.trong, bao)) return true; }
+      else if (b.op === 'mai') { for (;;) if (yield* vong(this)) return true; }
+      else if (b.op === 'trong_khi' || b.op === 'den_khi') { while (!!T(b.v) === (b.op === 'trong_khi')) if (yield* vong(this)) return true; }
+      else if (b.op === 'cho_den') { while (!T(b.v)) yield* this.doi(.1); }
+      else if (b.op === 'neu') { const D = T(b.v) ? b.trong : b.khac; if (D && (yield* this.chuongTrinh(D, bao))) return true; }
+      else if (b.op === 'dung') return true;
+      else { const v = LENH[b.op].tham === 'so' ? T(b.v) : b.v; this.viec = LENH[b.op].noi(v); yield* this.lenh(b.op, v); } }
+    return false;
+  }
 }
 const trongNha = r => r.x > NHA_TAM.x0 && r.x < NHA_TAM.x1 && r.y > NHA_TAM.y0 && r.y < NHA_TAM.y1;
-// loai: màu khối; tham: kiểu tham số; y: phần này mới là ý tưởng, chưa mô phỏng tay máy
+// tham: kiểu tham số; y: phần này mới là ý tưởng, chưa mô phỏng tay máy
 export const LENH = {
-  di_toi: { ten: 'đi tới', loai: 'di', tham: 'diem', mac: 'nha_tam_1', noi: v => `đang tới ${DIEM[v]?.ten ?? 'điểm hẹn'}` },
-  di_thang: { ten: 'đi thẳng', loai: 'di', tham: 'so', mac: 1, dv: 'm', noi: () => 'đang chạy thẳng' },
-  quay: { ten: 'quay', loai: 'di', tham: 'so', mac: 90, dv: 'độ', noi: () => 'đang quay' },
-  hai_la: { ten: 'hái lá dâu', loai: 'viec', noi: () => 'đang hái lá dâu' }, bat_sau: { ten: 'bắt sâu', loai: 'viec', noi: () => 'đang bắt sâu' },
-  cho_tam_an: { ten: 'cho tằm ăn', loai: 'viec', noi: () => 'đang cho tằm ăn' }, tia_hoa: { ten: 'tỉa hoa tàn', loai: 'viec', noi: () => 'đang tỉa hoa tàn' }, tuot_la: { ten: 'tuốt lá đào, mai', loai: 'viec', noi: () => 'đang tuốt lá' },
-  do_phan: { ten: 'đổ vào chỗ ủ phân', loai: 'viec', noi: () => 'đang đổ chỗ ủ phân' }, ve_tram: { ten: 'về trạm sạc', loai: 'di', noi: () => 'đang về trạm sạc' }, doi: { ten: 'đợi', loai: 'dk', tham: 'so', mac: 1, dv: 'giây', noi: () => 'đang đợi' },
-  lap: { ten: 'lặp lại', loai: 'dk', tham: 'so', mac: 3, dv: 'lần', trong: true }, neu: { ten: 'nếu', loai: 'dk', tham: 'dk', mac: 'thay_sau', trong: true },
+  di_toi: { ten: 'đi tới', tham: 'diem', mac: 'nha_tam_1', noi: v => `đang tới ${DIEM[v]?.ten ?? 'điểm hẹn'}` },
+  di_thang: { ten: 'đi thẳng', tham: 'so', mac: 1, dv: 'm', noi: () => 'đang chạy thẳng' },
+  quay: { ten: 'quay', tham: 'so', mac: 90, dv: 'độ', noi: () => 'đang quay' },
+  hai_la: { ten: 'hái lá dâu', noi: () => 'đang hái lá dâu' }, bat_sau: { ten: 'bắt sâu', noi: () => 'đang bắt sâu' },
+  cho_tam_an: { ten: 'cho tằm ăn', noi: () => 'đang cho tằm ăn' }, tia_hoa: { ten: 'tỉa hoa tàn', noi: () => 'đang tỉa hoa tàn' }, tuot_la: { ten: 'tuốt lá đào, mai', noi: () => 'đang tuốt lá' },
+  do_phan: { ten: 'đổ vào chỗ ủ phân', noi: () => 'đang đổ chỗ ủ phân' }, ve_tram: { ten: 'về trạm sạc', noi: () => 'đang về trạm sạc' }, doi: { ten: 'đợi', tham: 'so', mac: 1, dv: 'giây', noi: () => 'đang đợi' },
 };
 export const DK = { thay_sau: { ten: 'thấy sâu ở gần', f: r => !!r.gan(r.tg.cay.sau, 1.35, s => s.con) }, thay_hoa_tan: { ten: 'thấy hoa tàn ở gần', f: r => !!r.gan(r.tg.cay.vuon.hong.cay, 1.2, c => c.tan.length) }, con_la: { ten: 'giỏ còn lá', f: r => r.la > 0 }, nong_doi: { ten: 'có nong tằm đói ở gần', f: r => trongNha(r) && !!r.gan(r.tg.nha.nong, 1.7, o => !o.no && Math.abs(o.y - r.y) < 1.7) } };
+export const SO = { gio_la: { ten: 'số mớ lá trong giỏ', f: r => r.la }, hu_sau: { ten: 'số sâu trong hũ', f: r => r.sau }, hoa_tan: { ten: 'số bông tàn đã cắt', f: r => r.hoa }, pin: { ten: 'phần trăm pin', f: r => Math.round(r.pin) } };
+const TINH = { '+': (a, b) => +a + +b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b, '>': (a, b) => +a > +b, '<': (a, b) => +a < +b, '=': (a, b) => +a === +b, va: (a, b) => !!(a && b), hoac: (a, b) => !!(a || b), khong: a => !a, tron: a => Math.round(a), ngau: (a, b) => { const x = Math.min(a, b), y = Math.max(a, b); return Number.isInteger(x) && Number.isInteger(y) ? x + Math.floor(Math.random() * (y - x + 1)) : x + Math.random() * (y - x); } };
+// giá trị một biểu thức: số, tên cảm biến, hoặc { p, a, b }
+const tinh = (e, r) => typeof e === 'string' ? (DK[e] ?? SO[e]).f(r) : typeof e === 'object' && e ? TINH[e.p](tinh(e.a, r), tinh(e.b, r)) : e;
 const L = (op, v, trong) => ({ op, ...(v !== undefined && { v }), ...(trong && { trong }) });
 export const NHIEM_VU = [
   { id: 'm1', ten: 'Dạo quanh làng', cap: 'Làm quen', de: 'Đưa VIA C từ sân làng vào nhà tằm, không chạm vật cản.', dat: r => trongNha(r) && r.dem.cham === 0 && !r.dang, do_: r => trongNha(r) ? 'đã vào nhà tằm' : 'chưa tới nhà tằm', mau: [L('di_toi', 'nha_tam_1')] },

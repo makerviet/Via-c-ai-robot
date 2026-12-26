@@ -22,7 +22,7 @@ Bản đầu nhắm tới phổ biến và việc nhẹ: **bắt sâu, hái lá 
 | --- | --- | --- |
 | ![Tổng thể](docs/images/ban-dau/via-com-pho-bien-tong-the.png) | ![Tháo tay](docs/images/ban-dau/via-com-pho-bien-thao-tay.png) | ![Trạm sạc](docs/images/ban-dau/via-com-tram-sac-tong-the.png) |
 
-**Xem:** [Giới thiệu bản đầu](docs/BAN-DAU.md) · [Kiến trúc](docs/KIEN-TRUC-BAN-DAU.md) · [Trạm sạc](docs/TRAM-SAC.md) · [Bản vẽ 3D và linh kiện](hardware/ban-dau/README.md)
+**Xem:** [Giới thiệu bản đầu](docs/BAN-DAU.md) · [Kiến trúc](docs/KIEN-TRUC-BAN-DAU.md) · [Trạm sạc](docs/TRAM-SAC.md) · [Bản vẽ 3D và linh kiện](hardware/ban-dau/README.md) · [Mô hình trên Onshape](https://cad.onshape.com/documents/977847eb2d5f69829d79fdb5)
 
 ## Chưa có robot vẫn lập trình được
 

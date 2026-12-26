@@ -68,7 +68,7 @@ Hình trên là [bản đầu](BAN-DAU.md) tháng 12/2026: đế xích, hai tay 
 
 Phần mô tả dưới đây là khung chung của tài liệu định hướng, có vài điểm khác hình (tay mềm và khí nén chưa có ở bản đầu). Robot gồm bốn khối, xếp theo nguyên tắc **mọi thứ nặng nằm trên đế**:
 
-1. **Đế di động**: thân hộp khung nhôm khoảng 45 × 60 cm, chứa pin LiFePO4 12V, bơm áp, bơm chân không, van, bo mạch và khay nông sản.
+1. **Đế di động**: thân hộp khung nhôm khoảng 45 × 60 cm, chứa pin LiFePO4 24V, bơm áp, bơm chân không, van, bo mạch và khay nông sản.
 2. **Cột cảm biến ("đầu")**: lidar 2D và camera đo chiều sâu đặt cao hơn tán cỏ để nhìn thấy cọc và trụ.
 3. **Cột nâng**: ray trượt hành trình khoảng 40–60 cm, gánh độ cao để cánh tay không phải với xa.
 4. **Cánh tay và đầu công cụ**: SO-101 ở bản 1, cánh tay mềm lụa–silicone từ bản 2; đầu công cụ cắm vào Cổng công cụ VIA.
@@ -120,7 +120,7 @@ Tách "não" và "cơ bắp" thành hai bo, để đổi đời chip AI mà khô
 | Cánh tay | | Cổng bus servo Feetech cho SO-101 |
 | Khí nén | | 8 kênh MOSFET cho van và bơm |
 | Đầu công cụ | | CAN, 12V và dây khoá liên động tới Cổng công cụ |
-| Nguồn | Nhận 5V từ mạch công suất | Pin 12V vào, cầu chì, đo pin, hạ áp; cân nhắc 24V để giảm dòng |
+| Nguồn | Nhận 5V từ mạch công suất | Pin 24V vào (chốt 26/12/2026), cầu chì, đo pin, hạ áp 12V và 5V |
 | Nối với nhau | USB hoặc UART, và CAN | USB hoặc UART, và CAN |
 
 Bản 1 dùng mạch VIA B kèm mạch rời; mạch công suất VIA Cốm làm riêng từ bản 2, vì động cơ cỡ 100 W ở 12V kéo trên 8 A, vượt sức cầu H nhỏ của VIA B. Với học sinh, riêng mạch công suất đã đủ điều khiển robot bằng tay như VIA B hiện nay; NEO AI là bước nâng cấp khi học tới AI.

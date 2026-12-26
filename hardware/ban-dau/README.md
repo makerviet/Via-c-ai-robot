@@ -54,7 +54,8 @@ Cần biết khi dùng:
 | Cảm biến | Camera cổ tay | 2 |
 | Cảm biến | Camera lùi | 1 |
 | Cảm biến | Lidar 2D | 1 |
-| Điện | Pin LiFePO4 12 V 20 Ah | 1 |
+| Điện | Pin LiFePO4 24 V 10 Ah | 1 |
+| Điện | Bộ hạ áp 24 V xuống 12 V, mỗi tay một bộ | 2 |
 | Điện | Bo não và bo công suất | 1 mỗi loại |
 | Điện | Nút dừng khẩn | 1 |
 | Chứa đồ | Giỏ tre khoảng 10 lít, hũ đựng sâu | 1 mỗi loại |

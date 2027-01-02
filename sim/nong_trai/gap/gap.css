@@ -14,7 +14,7 @@
 #gap #gmic[aria-pressed=true]{background:var(--do);color:#fff}#gmic i{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:currentColor;opacity:.35}#gmic.noi i{opacity:1}
 #gchu{width:min(340px,100%);display:grid;gap:8px}
 #gds{max-height:min(190px,26vh);overflow-y:auto;margin:0;padding:10px 14px;list-style:none;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.45}#gds li+li{margin-top:4px}#gds i{font-style:normal;color:#4b6149}#gds:empty{display:none}
-#gchu form{display:flex;gap:8px}#gchu input,#gvao input{flex:1;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:#fff;color:var(--dam);font-size:16px;font-weight:500}#gchu form>*{box-shadow:0 2px 10px #17351f38}
+#gchu form{display:flex;gap:8px}#gchu input,.gvao input{flex:1;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:#fff;color:var(--dam);font-size:16px;font-weight:500}#gchu form>*{box-shadow:0 2px 10px #17351f38}
 .gbang{position:absolute;right:16px;top:16px;bottom:74px;width:min(330px,calc(100% - 32px));display:flex;flex-direction:column;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 24px #17351f40}
 .gbang>div{overflow-y:auto;padding:4px 16px 14px}.gbang h2{display:flex;align-items:center;justify-content:space-between;margin:0;padding:10px 8px 6px 16px;font-size:19px}.gbang h2 button{min-width:44px;padding:0}
 /* bảng thay đồ nép bên trái như BlueSilk VR, để nhìn thấy nhân vật */
@@ -23,10 +23,12 @@
 .gdo span{flex:1}.gdo i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--m);border:1.5px solid #17351f40}.gdo button::after{content:"›";font-size:20px;line-height:1}
 .gnut{flex:none;display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid #d5dfca}#gap .gnut button{flex:1 1 auto;padding:0 10px;white-space:nowrap;background:#eef5e2}#gap .gnut button:last-child{background:var(--dam);color:#fff}
 .gban{padding:10px 0;border-top:1px solid #d5dfca}.gban:first-child{border:0}.gban small{display:block;font-size:14px;color:#4b6149}.gban div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#gap .gban button,#gap .gtoi button{background:#eef5e2;min-height:38px;padding:0 11px;font-size:14px}#gap .gban button[aria-pressed=true]{background:var(--dam);color:#fff}.gtoi{display:flex;flex-wrap:wrap;gap:6px}
-#gvao{display:grid;gap:10px}#gvao p{margin:0;line-height:1.45}#gvao label{display:grid;gap:4px;font-weight:600;font-size:14px}#gvao input{border:1.5px solid #b9c8ab}#gap #gvao button{background:var(--dam);color:#fff}#gvao [role=alert]{min-height:1.4em;color:#b3231c;font-weight:600}
+.gvao{display:grid;gap:10px}.gvao p{margin:0;line-height:1.45}.gvao label{display:grid;gap:4px;font-weight:600;font-size:14px}.gvao input{border:1.5px solid #b9c8ab}#gap .gvao button{background:var(--dam);color:#fff}.gvao [role=alert]{min-height:1.4em;color:#b3231c;font-weight:600}
 #gcan{position:absolute;right:26px;bottom:90px;width:112px;height:112px;border-radius:50%;background:#ffffffa6;touch-action:none;display:none}#gcan::after{content:"";position:absolute;left:33px;top:33px;width:46px;height:46px;border-radius:50%;background:var(--dam);transform:translate(var(--x,0),var(--y,0))}@media(pointer:coarse){#gcan{display:block}}
 @media(max-width:900px){#gchu{width:min(300px,calc(100% - 130px))}#gduoi{left:10px;right:10px;bottom:10px}#gds{max-height:96px}#gthanh{gap:6px}#gthanh button{padding:0 11px;font-size:14px}.gbang{top:10px;right:10px;bottom:66px;width:min(300px,calc(100% - 20px))}#gphong{left:10px;top:10px;padding:8px 12px}#gphong b{font-size:17px}#gcan{right:14px;bottom:72px;width:96px;height:96px}#gcan::after{left:25px;top:25px}}
 @media(max-width:700px){#gap:has(#gbang:not([hidden])) :is(#gphong,#gchu,#gcan){display:none}.gbang{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:52%}#gcan{bottom:120px}}
 @media(max-width:700px){#gap:has(#gmac[aria-pressed=true]) .gbang{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:52%;max-height:none}.gdo{grid-template-columns:1fr 1fr}#gap .gdo button{min-height:44px;padding:4px 10px;font-size:14px;line-height:1.25}}
 @media(max-width:900px){.dibo:not(.angon) :is(#gphong,#gchu,#gthanh>button:not(#glam):not(#gve)){display:none}.dibo:not(.angon) #gcan{bottom:12px}.dibo #mon{z-index:1}}
 .dibo #dkdong{display:none}@media(max-width:700px){.dibo #dk .dau button{padding:0 9px;font-size:13px}}
+
+.gvao+.gvao{margin-top:18px;padding-top:16px;border-top:1px solid #b9c8ab}

@@ -62,6 +62,8 @@ KHOA=$(openssl rand -hex 32) node tools/gap_nhau/may_chu.mjs   # Node 20 trở l
 node --test tools/gap_nhau/thu.test.mjs
 ```
 
+**Vào bằng mã phòng (để thử):** đặt `MA_PHONG=<mã từ 6 ký tự>`. Ai nhập đúng mã và một cái tên thì vào chung một làng, không cần tài khoản. Làng này tách riêng khỏi làng của học sinh có tài khoản và được mở mic luôn, nên chỉ đưa mã cho người mình biết. Sai mã 20 lần một phút thì phải chờ; đổi mã thì người đang giữ vé cũ phải nhập lại. Đặt `TAI_KHOAN=tat` khi chưa muốn cho học sinh đăng nhập.
+
 Giữ nguyên `KHOA` giữa các lần chạy, nếu không mọi người phải đăng nhập lại. Mic cần https (hoặc localhost) và Chrome, Edge 94+, Firefox 130+, Safari 26+.
 
 Mở trang không có máy chủ này thì vẫn đi bộ một mình được. Thêm `?gapthu` để xem với sáu bạn giả lập.

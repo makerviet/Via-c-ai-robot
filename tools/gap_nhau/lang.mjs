@@ -12,11 +12,12 @@ export function taoLang({ mic = 'co-lon', baoCao = '', luat = LUAT } = {}) {
   const gui = (n, g) => { if (n.c.cho < 1 << 20) { n.c.guiSan(g); dem.ra += g.length; dem.tin++; } else n.c.ngat(1013); };
   const het = (L, o, tru) => { const g = dongGoi(J(o)); for (const n of L.nguoi.values()) if (n !== tru) gui(n, g); };
   const the = n => ({ id: n.id, ten: n.ten, vai: n.vai, d: n.d, x: n.x, y: n.y });
-  const moMic = L => mic === 'luon' || (mic === 'co-lon' && [...L.nguoi.values()].some(n => n.vai === 'lon'));
+  const moMic = L => mic === 'luon' || (L.kin && mic !== 'tat') || (mic === 'co-lon' && [...L.nguoi.values()].some(n => n.vai === 'lon'));
   const soatMic = L => { const m = moMic(L); if (m !== L.mic) { L.mic = m; het(L, { t: 'mic', mo: m }); } };
   function vao(c, ai, { d = '', so } = {}) {
     for (const L of lang.values()) for (const n of L.nguoi.values()) if (n.tk === ai.tk) { n.c.gui(J({ t: 'loi', ly: 'Tài khoản này vừa vào làng ở máy khác.' })); n.c.ngat(4001); }
-    let L = so && lang.get(so); if (!L || L.nguoi.size >= luat.lang) L = [...lang.values()].find(l => l.nguoi.size < luat.lang); if (!L) { let k = 1; while (lang.has(k)) k++; lang.set(k, L = { so: k, nguoi: new Map(), mic: false, nhip: 0 }); }
+    // người vào bằng mã phòng ở làng riêng (kin), không lẫn với học sinh có tài khoản
+    const kin = !!ai.kin, hop = l => l.kin === kin && l.nguoi.size < luat.lang; let L = so && lang.get(so); if (!L || !hop(L)) L = [...lang.values()].find(hop); if (!L) { let k = 1; while (lang.has(k)) k++; lang.set(k, L = { so: k, kin, nguoi: new Map(), mic: false, nhip: 0 }); }
     while (L.nguoi.has(soId)) soId = soId % 65535 + 1; const id = soId; soId = soId % 65535 + 1;
     const n = { c, id, tk: ai.tk, ten: ai.ten, vai: ai.vai, d: String(d).replace(/\D/g, '').slice(0, 20), x: 0, y: -6, th: 64, co: 0, doi: true, p: null, L, nghe: new Map(), tamTat: false, xChu: new Xo(5, .8), xTieng: new Xo(40, 20), xVi: new Xo(30, 15), xKhac: new Xo(10, 1), gan: [] };
     c.gui(J({ t: 'chao', id, ten: n.ten, vai: n.vai, lang: L.so, mic: L.mic, nguoi: [...L.nguoi.values()].map(the) })); het(L, { t: 'them', ...the(n) }); L.nguoi.set(id, n); for (const m of L.nguoi.values()) m.doi = true; soatMic(L);

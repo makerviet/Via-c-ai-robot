@@ -1,16 +1,19 @@
 // Máy chủ Làng Maker 3D: phát trang web, đăng nhập bằng tài khoản Thing Notebook, và ngôi làng chung qua WebSocket.
 // Chạy: KHOA=<chuỗi bí mật ≥ 32 ký tự> node tools/gap_nhau/may_chu.mjs     Không cần cài gói nào, cần Node 20 trở lên.
-// Biến: CONG (8796), NGHE (127.0.0.1), TRANG (sim/nong_trai), NOTEBOOK (https://notebook.thing.ai.vn), MIC (co-lon | luon | tat), BAO_CAO (tệp ghi lời báo của học sinh)
+// Biến: CONG (8796), NGHE (127.0.0.1), TRANG (sim/nong_trai), NOTEBOOK (https://notebook.thing.ai.vn), MIC (co-lon | luon | tat), BAO_CAO (tệp ghi lời báo của học sinh),
+//   MA_PHONG (mã từ 6 ký tự: vào bằng tên và mã, không cần tài khoản, ở làng riêng), TAI_KHOAN (tat: chưa cho đăng nhập tài khoản)
 import http from 'node:http'; import crypto from 'node:crypto'; import zlib from 'node:zlib'; import path from 'node:path'; import { readFile, stat } from 'node:fs/promises'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { nhanNoi } from './ws.mjs'; import { taoLang } from './lang.mjs';
+import { nhanNoi } from './ws.mjs'; import { taoLang, loc } from './lang.mjs';
 const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.cur': 'image/x-icon' }, NEN = new Set(['.html', '.js', '.css', '.json', '.svg']), SONG = 7 * 864e5;
 // tên hiện trong làng: chỉ hai tiếng cuối của họ tên, không đưa tên đăng nhập hay email ra cho bạn khác
 export const tenGoi = (who, tk) => { const t = [who.display_name, who.displayName, who.full_name, who.fullName, who.name].find(s => typeof s === 'string' && s.trim() && !s.includes('@')); return t ? t.trim().split(/\s+/).slice(-2).join(' ').slice(0, 24) : 'Bạn ' + crypto.createHash('sha1').update(tk).digest('hex').slice(0, 3).toUpperCase(); };
-export function taoMayChu({ khoa, trang, notebook = 'https://notebook.thing.ai.vn', mic, baoCao, luat, goi = fetch }) {
+export function taoMayChu({ khoa, trang, notebook = 'https://notebook.thing.ai.vn', mic, baoCao, luat, maPhong = '', taiKhoan = true, goi = fetch }) {
   if (!khoa || khoa.length < 32) throw Error('Thiếu KHOA (chuỗi bí mật từ 32 ký tự).');
+  if (maPhong && maPhong.length < 6) throw Error('MA_PHONG cần từ 6 ký tự.');
+  const maBam = s => crypto.createHash('sha256').update(s.trim().toLowerCase()).digest(), MA = maPhong && maBam(maPhong), kPhong = MA && MA.toString('base64url').slice(0, 12);
   const L = taoLang({ mic, baoCao, luat }), kho = new Map(), lan = new Map(), ky = s => crypto.createHmac('sha256', khoa).update(s).digest('base64url');
   const phieu = a => { const p = Buffer.from(JSON.stringify({ ...a, h: Date.now() + SONG })).toString('base64url'); return p + '.' + ky(p); };
-  const docPhieu = req => { const m = /(?:^|;\s*)lang_s=([\w-]+)\.([\w-]+)/.exec(req.headers.cookie ?? ''); if (!m) return null; const a = Buffer.from(m[2]), b = Buffer.from(ky(m[1])); if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null; try { const o = JSON.parse(Buffer.from(m[1], 'base64url')); return o.h > Date.now() ? o : null; } catch { return null; } };
+  const docPhieu = req => { const m = /(?:^|;\s*)lang_s=([\w-]+)\.([\w-]+)/.exec(req.headers.cookie ?? ''); if (!m) return null; const a = Buffer.from(m[2]), b = Buffer.from(ky(m[1])); if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null; try { const o = JSON.parse(Buffer.from(m[1], 'base64url')); return o.h > Date.now() && (o.kin ? o.kin === kPhong : taiKhoan) ? o : null; } catch { return null; } };
   const ip = req => String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress), cungTrang = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
   // cả lớp thường chung một địa chỉ mạng: mỗi phút 200 lượt, riêng sai mật khẩu 30 lượt; mỗi tài khoản 8 lượt
   const dem = (k, toi) => { const t = Date.now(); let o = lan.get(k); if (!o || o.h < t) lan.set(k, o = { n: 0, h: t + 60000 }); return ++o.n <= toi; }, don = setInterval(() => { const t = Date.now(); for (const [k, o] of lan) if (o.h < t) lan.delete(k); }, 60000); don.unref();
@@ -22,14 +25,19 @@ export function taoMayChu({ khoa, trang, notebook = 'https://notebook.thing.ai.v
     const who = await (await goi(notebook + '/api/auth/me', { headers: { cookie: ck.join('; ') }, signal: T() })).json(); if (typeof who?.kind !== 'string') return { ma: 401, loi: 'Sai tên đăng nhập hoặc mật khẩu Thing Notebook.' };
     const tk = String(who.username || u).toLowerCase(); return { ai: { tk, ten: tenGoi(who, tk), vai: who.kind === 'student' ? 'em' : ['mentor', 'admin', 'teacher'].includes(who.kind) ? 'lon' : 'em' } }; }
   async function api(req, res, p) {
-    if (p === '/api/gap/toi') { const a = docPhieu(req); return tra(res, 200, { gap: true, ai: a && { ten: a.ten, vai: a.vai }, dong: [...L.lang.values()].reduce((s, l) => s + l.nguoi.size, 0) }); }
+    if (p === '/api/gap/toi') { const a = docPhieu(req); return tra(res, 200, { gap: true, ma: !!MA, tk: taiKhoan, ai: a && { ten: a.ten, vai: a.vai }, dong: [...L.lang.values()].reduce((s, l) => s + l.nguoi.size, 0) }); }
     if (req.method !== 'POST' || !cungTrang(req)) return tra(res, 405, { loi: 'Không được phép.' });
     if (p === '/api/gap/ra') return tra(res, 200, {}, { 'set-cookie': 'lang_s=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax' });
-    if (p !== '/api/gap/vao') return tra(res, 404, { loi: 'Không có.' });
+    const ve = (ai, song = SONG) => tra(res, 200, { ai: { ten: ai.ten, vai: ai.vai } }, { 'set-cookie': `lang_s=${phieu(ai)}; Path=/; Max-Age=${song / 1000}; HttpOnly; SameSite=Lax${req.headers['cf-connecting-ip'] || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` });
+    if (p === '/api/gap/ma' && MA) { let b; try { b = JSON.parse(await than(req)); } catch { b = {}; } const ten = loc(b?.ten ?? '').slice(0, 24).trim(); if (!ten) return tra(res, 400, { loi: 'Nhập tên của em.' });
+      if ((lan.get('m' + ip(req))?.n ?? 0) >= 20 || (lan.get('m')?.n ?? 0) >= 200) return tra(res, 429, { loi: 'Thử quá nhiều lần, chờ một phút rồi thử lại.' });
+      if (!crypto.timingSafeEqual(maBam(String(b.ma ?? '')), MA)) { dem('m' + ip(req), 20); dem('m', 200); return tra(res, 401, { loi: 'Mã phòng chưa đúng.' }); }
+      return ve({ tk: 'ma-' + crypto.randomBytes(9).toString('base64url'), ten, vai: 'em', kin: kPhong }, 864e5); }
+    if (p !== '/api/gap/vao' || !taiKhoan) return tra(res, 404, { loi: 'Không có.' });
     let b; try { b = JSON.parse(await than(req)); } catch { b = {}; } const u = String(b.u ?? '').trim().toLowerCase(), m = String(b.p ?? ''); if (u.length < 2 || u.length > 254 || !m || m.length > 200) return tra(res, 400, { loi: 'Nhập tên đăng nhập và mật khẩu Thing Notebook.' });
     if (!dem('v' + ip(req), 200) || !dem('t' + ip(req) + u, 8) || (lan.get('s' + ip(req))?.n ?? 0) >= 30) return tra(res, 429, { loi: 'Thử quá nhiều lần, chờ một phút rồi thử lại.' });
     let k; try { k = await hoiNotebook(u, m); } catch { return tra(res, 503, { loi: 'Chưa kết nối được Thing Notebook, thử lại sau nhé.' }); } if (!k.ai) { if (k.ma === 401) dem('s' + ip(req), 30); return tra(res, k.ma, { loi: k.loi }); }
-    tra(res, 200, { ai: { ten: k.ai.ten, vai: k.ai.vai } }, { 'set-cookie': `lang_s=${phieu(k.ai)}; Path=/; Max-Age=${SONG / 1000}; HttpOnly; SameSite=Lax${req.headers['cf-connecting-ip'] || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` });
+    ve(k.ai);
   }
   // tệp tĩnh: nén sẵn một lần rồi giữ trong bộ nhớ; trình duyệt đã có bản cũ đúng thì chỉ trả 304
   async function tep(req, res, p) { let f; try { f = path.resolve(trang, '.' + path.posix.normalize(decodeURIComponent(p))); } catch { f = ''; } if (p.endsWith('/')) f = path.join(f, 'index.html'); const khong = () => { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Không tìm thấy'); }; if (!f.startsWith(path.resolve(trang) + path.sep) || (req.method !== 'GET' && req.method !== 'HEAD')) return khong(); let s; try { s = await stat(f); if (!s.isFile()) return khong(); } catch { return khong(); }
@@ -39,4 +47,4 @@ export function taoMayChu({ khoa, trang, notebook = 'https://notebook.thing.ai.v
   s.on('upgrade', (req, so) => { so.on('error', () => so.destroy()); const a = docPhieu(req), u = new URL(req.url, 'http://x'); if (u.pathname !== '/gap' || !cungTrang(req)) return so.end('HTTP/1.1 403 Forbidden\r\n\r\n'); if (!a) return so.end('HTTP/1.1 401 Unauthorized\r\n\r\n'); const c = nhanNoi(req, so); if (c) L.vao(c, a, { d: u.searchParams.get('d') ?? '', so: +u.searchParams.get('lang') || 0 }); });
   return { s, L, phieu, dong() { clearInterval(don); L.dong(); s.close(); s.closeAllConnections?.(); } };
 }
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) { const E = process.env, goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), m = taoMayChu({ khoa: E.KHOA, trang: E.TRANG || path.join(goc, 'sim/nong_trai'), notebook: E.NOTEBOOK, mic: E.MIC || 'co-lon', baoCao: E.BAO_CAO }), cong = +(E.CONG || 8796), nghe = E.NGHE || '127.0.0.1'; m.s.listen(cong, nghe, () => console.log(`Làng Maker 3D: http://${nghe}:${cong}`)); for (const k of ['SIGTERM', 'SIGINT']) process.on(k, () => { m.dong(); setTimeout(() => process.exit(0), 300); }); }
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) { const E = process.env, goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), m = taoMayChu({ khoa: E.KHOA, trang: E.TRANG || path.join(goc, 'sim/nong_trai'), notebook: E.NOTEBOOK, mic: E.MIC || 'co-lon', maPhong: E.MA_PHONG, taiKhoan: E.TAI_KHOAN !== 'tat', baoCao: E.BAO_CAO }), cong = +(E.CONG || 8796), nghe = E.NGHE || '127.0.0.1'; m.s.listen(cong, nghe, () => console.log(`Làng Maker 3D: http://${nghe}:${cong}`)); for (const k of ['SIGTERM', 'SIGINT']) process.on(k, () => { m.dong(); setTimeout(() => process.exit(0), 300); }); }

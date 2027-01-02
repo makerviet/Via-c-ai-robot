@@ -27,3 +27,15 @@ test('nhảy qua hàng rào: rào thấp qua được, tường, giếng, ao th�
   // robot không đổi: rào vẫn là khối đặc
   assert.ok(cachVat(10, -19.4) === 0 && cachVat(23, 7) === 0 && VATCAN.length > 90);
 });
+
+test('mã phòng: đúng mã thì vào, ở làng riêng có mic, không lẫn với tài khoản; đổi mã thì vé cũ hết hiệu lực', async t => {
+  const d = await dung({ maPhong: 'k7m4xp' }); t.after(() => d.m.dong());
+  const xin = (ten, ma) => fetch(d.url + '/api/gap/ma', { method: 'POST', body: JSON.stringify({ ten, ma }) }), ve = async ten => (await xin(ten, ' K7M4XP ')).headers.get('set-cookie').match(/lang_s=([^;]+)/)[1];
+  assert.equal((await xin('An', 'sai123')).status, 401); assert.equal((await xin('', 'k7m4xp')).status, 400);
+  const va = await ve('An'), a = await khach(d.cong, '/gap', va), b = await khach(d.cong, '/gap', await ve('An')), c = await d.vao('c', 'em', '&lang=1'); await cho(40);
+  assert.ok(a.tin.some(m => m.t === 'mic' && m.mo)); assert.equal(b.tin[0].mic, true); assert.equal(b.tin[0].nguoi.length, 1); assert.notEqual(c.tin[0].lang, a.tin[0].lang); assert.equal(c.tin[0].mic, false);
+  a.nghe = 0; a.nhi = p => p[0] === 2 && a.nghe++; a.gui(goiViTri(...LAB)); b.gui(goiViTri(LAB[0] + 1, LAB[1])); await cho(60); b.gui(goiTieng()); await cho(60); assert.equal(a.nghe, 1);
+  const e = await dung({ maPhong: 'mamoi99', taiKhoan: false }); t.after(() => e.m.dong()); await assert.rejects(khach(e.cong, '/gap', va), /401/); await assert.rejects(khach(e.cong, '/gap', e.ve('c')), /401/);
+  assert.equal((await fetch(e.url + '/api/gap/vao', { method: 'POST', body: '{"u":"an","p":"dung"}' })).status, 404);
+  for (let i = 0; i < 20; i++) await xin('x', 'sai' + i); assert.equal((await xin('An', 'k7m4xp')).status, 429);
+});

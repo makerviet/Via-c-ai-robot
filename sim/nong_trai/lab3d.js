@@ -3,27 +3,20 @@
 import * as THREE from 'three';
 import { PHO } from './ban_do.js';
 import { docLuoi } from './robot.js';
-import { V3, M4, ve, std, mat, ngoi, bien, maiHai, FONT } from './do.js';
+import { V3, M4, std, mat, FONT } from './do.js';
+import { voLab, manHinh, banPhim } from './vo_lab.js';
 const K = 2.5, LOP = .2, B = (w, h, d) => new THREE.BoxGeometry(w, h, d), T = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
 const o = (g, geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const e = new THREE.Mesh(geo, mat(m)); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); e.castShadow = e.receiveShadow = true; g.add(e); return e; };
 const TU = '#4f7d5a', GO = '#d9b184', THEP = std({ color: '#c3c8ce', metalness: .6, roughness: .35 }), DEN = '#2a2e33';
 export const TRAM_LAB = [{ ten: 'Chọn chi tiết', x: -3.25 }, { ten: 'Cắt lớp', x: -1.95 }, { ten: 'Máy in 3D', x: -.55 }, { ten: 'Làm sạch', x: .95 }, { ten: 'Đo kiểm', x: 2.15 }, { ten: 'Lắp vào robot', x: 3.35 }];
 export function labIn3D(scene, g, mini, CT) {
   const P = PHO.lab, w = P.y1 - P.y0, d = P.x1 - P.x0, z0 = -d / 2; // z0: tường trong, đối diện cửa
-  const nen = o(g, B(w, .06, d), std({ roughness: .8, map: ve(512, 512, (a, q) => { a.fillStyle = '#d8d3c6'; a.fillRect(0, 0, q, q); a.strokeStyle = '#bdb7a8'; a.lineWidth = 3; for (let i = 0; i <= 8; i++) { a.beginPath(); a.moveTo(i * 64, 0); a.lineTo(i * 64, q); a.moveTo(0, i * 64); a.lineTo(q, i * 64); a.stroke(); } }) }), 0, .03); nen.castShadow = false;
-  const TG = '#f6f2e6', h = 2.7, t = .14; o(g, B(w, h, t), TG, 0, h / 2, z0 + t / 2); for (const s of [-1, 1]) o(g, B(t, h, d), TG, s * (w / 2 - t / 2), h / 2); const cua = 1.7, c0 = (w - cua) / 2; for (const s of [-1, 1]) { const x = s * (cua / 2 + c0 / 2), q = d / 2 - t / 2; o(g, B(c0, .9, t), TG, x, .45, q); o(g, B(c0, .5, t), TG, x, h - .25, q); for (const e of [-1, 1]) o(g, B(.5, h, t), TG, x + e * (c0 / 2 - .25), h / 2, q); o(g, B(c0 - 1, 1.3, .03), std({ color: '#cfe6ea', roughness: .05, transparent: true, opacity: .25, depthWrite: false }), x, 1.55, q).castShadow = false; } o(g, B(cua, .5, t), TG, 0, h - .25, d / 2 - t / 2);
-  const mai = maiHai(scene, P.x0, P.x1, P.y0, P.y1, h, 1.3, ngoi([6, 2.4]), .5), bb = new THREE.Mesh(B(3.3, .5, .08), [0, 1, 2, 3].map(() => mat('#6d4b31')).concat(bien('LAB IN 3D', '#2f7d4f', '#ffffff', 1320, 200, `800 124px ${FONT}`), mat('#6d4b31'))); bb.position.set(0, 2.55, d / 2 + .12); bb.castShadow = true; g.add(bb);
-  // bàn dài sát tường và bảng dụng cụ
-  const yb = .88, zb = z0 + .14 + .42; o(g, B(w - .4, .06, .84), GO, 0, yb - .03, zb); o(g, B(w - .5, .8, .7), TU, 0, .43, zb - .03); for (let i = 0; i < 12; i++) { const x = (i - 5.5) * (w - .6) / 12; o(g, B(.62, .68, .02), '#5f9169', x, .44, zb + .33); o(g, B(.18, .02, .03), THEP, x, .7, zb + .35); }
-  o(g, B(w - .5, 1.05, .03), std({ roughness: .9, map: ve(2048, 264, (a, W, H) => { a.fillStyle = '#e9dcc0'; a.fillRect(0, 0, W, H); a.fillStyle = '#cdbb95'; for (let x = 12; x < W; x += 22) for (let y = 12; y < H; y += 22) { a.beginPath(); a.arc(x, y, 2.6, 0, 7); a.fill(); } a.textAlign = 'center'; a.textBaseline = 'middle'; TRAM_LAB.forEach((s, i) => { const x = (s.x + (w - .5) / 2) / (w - .5) * W; a.fillStyle = '#2f7d4f'; a.beginPath(); a.roundRect(x - 128, 12, 256, 48, 24); a.fill(); a.fillStyle = '#fff'; a.font = `800 27px ${FONT}`; a.fillText(`${i + 1}. ${s.ten}`, x, 37); }); }) }), 0, 1.98, z0 + .17);
+  const { mai, yb, zb } = voLab(scene, g, P, 'LAB IN 3D', '#2f7d4f', [TU, '#5f9169'], TRAM_LAB);
   const X = i => TRAM_LAB[i].x, nhom = (i, y = yb, z = zb) => { const q = new THREE.Group(); q.position.set(X(i), y, z); g.add(q); return q; };
   // lưới sáu chi tiết (mm, z lên) -> mét, phóng to K lần
   const luoi = CT.map(c => { const b = Uint8Array.from(atob(c.luoi), q => q.charCodeAt(0)).buffer, v = new Int16Array(b, 0, c.nv * 3), f = new Uint16Array(b.slice(c.nv * 6)), p = new Float32Array(c.nv * 3), s = K / 1000 / 500; for (let i = 0; i < c.nv; i++) { p[i * 3] = v[i * 3] * s; p[i * 3 + 1] = v[i * 3 + 2] * s; p[i * 3 + 2] = -v[i * 3 + 1] * s; } let q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p, 3)); q.setIndex(new THREE.BufferAttribute(f, 1)); q = q.toNonIndexed(); q.computeVertexNormals(); return q; });
   const cat = new THREE.Plane(new V3(0, -1, 0), 99), ctM = std({ color: '#f3ecd9', roughness: .55, side: THREE.DoubleSide }), inM = std({ color: '#f3ecd9', roughness: .6, side: THREE.DoubleSide, clippingPlanes: [cat], clipShadows: true }), chongM = std({ color: '#9db7c9', roughness: .8, transparent: true, opacity: .75, clippingPlanes: [cat] });
   const mon = (q, m = ctM) => o(q, luoi[0], m);
-  // màn hình vẽ lại được
-  const manHinh = (q, x, z, ry, W = .62, H = .4) => { const c = document.createElement('canvas'); c.width = 620; c.height = 400; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const s = new THREE.Group(); s.position.set(x, 0, z); s.rotation.y = ry; q.add(s); o(s, B(.22, .015, .16), DEN, 0, .01); o(s, B(.04, .16, .03), DEN, 0, .09, -.03); o(s, B(W + .03, H + .03, .025), DEN, 0, .16 + H / 2); o(s, new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }), 0, .16 + H / 2, .014).castShadow = false; return f => { f(c.getContext('2d'), 620, 400); tx.needsUpdate = true; }; };
-  const banPhim = (q, x, z) => { o(q, B(.38, .015, .13), '#e9ecef', x, .01, z); o(q, B(.34, .006, .1), '#b9bec4', x, .02, z); o(q, new THREE.SphereGeometry(.03, 14, 8).scale(.8, .45, 1.2), '#e9ecef', x + .27, .008, z); };
   // 1. bàn thiết kế: chi tiết xoay trên bệ
   const s1 = nhom(0), man1 = manHinh(s1, -.12, -.2, .12); banPhim(s1, -.16, .17); const be = new THREE.Group(); be.position.set(.42, 0, .08); s1.add(be); o(be, T(.13, .15, .05, 36), '#fbf6ea', 0, .025); o(be, new THREE.TorusGeometry(.13, .007, 8, 40), '#f6c728', 0, .05, 0, Math.PI / 2); const ba = mon(be); ba.position.y = .055;
   // 2. cắt lớp

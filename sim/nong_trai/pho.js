@@ -1,17 +1,17 @@
-// Phố Xưởng phía đông làng: sân FTC, sân FANROC, phòng lab in 3D và vỏ các nhà còn lại.
+// Phố Xưởng phía đông làng: sân FTC, sân FANROC, phòng lab in 3D và ba xưởng chế tác.
 // Kích thước hai sân đấu đọc từ dữ liệu sân của phần mềm Tre Việt FTC và TiFa; hình dựng ở đây là mô hình đơn giản, không phải bản để chấm điểm.
 import * as THREE from 'three';
 import { PHO } from './ban_do.js';
 import { rng } from './cay.js';
 import { V3, ve, std, mat, hop, cot, ngoi, bien, maiHai, FONT } from './do.js';
 import { labIn3D } from './lab3d.js';
+import { XUONG_LAB, dungXuong, luoiMini } from './xuong_lab.js';
 // vào: liên kết phần mềm thật. Không ghi mật khẩu hay mã đội ở đây.
 export const NHA = {
   ftc: { ten: 'Sân FTC', loai: 'Sân tập và thi đấu', mo: 'Sân đấu cỡ thật 3,6 × 3,6 m của mùa BIOBUZZ 2026–2027. Bấm nút để mở phần mềm mô phỏng Tre Việt: lái robot, đấu với máy hoặc với bạn, làm nhiệm vụ lập trình.', them: 'Mở bằng Chrome hoặc Edge trên máy tính. Trang sẽ hỏi mã đội, hãy hỏi thầy cô phụ trách.', link: [['Vào sân FTC', 'https://treviet.thing.io.vn/']] },
   fanroc: { ten: 'Sân và xưởng FANROC', loai: 'Sân tập và thi đấu', mo: 'Sân đấu cỡ thật 2,4 × 2,4 m, có bốn Ngọn Núi, hai Khu Chữa Cháy và Thang Cứu Hỏa. Bấm nút để mở phần mềm TiFa và tập trận.', them: 'TiFa cần đăng nhập bằng tài khoản Thing Notebook. Chưa có tài khoản thì tập lái và lập trình ThingBot trước ở nút thứ hai, không cần đăng nhập.', link: [['Vào sân FANROC', 'https://tifa.thing.io.vn/'], ['Tập với ThingBot', 'https://robot.edu.vn/mo-phong/']] },
   lab: { ten: 'Lab in 3D', loai: 'Phòng lab', mo: '', lab: true },
-  go: { ten: 'Xưởng gỗ', loai: 'Phòng lab, mới dựng vỏ nhà', mo: 'Nơi các bạn sẽ học đo, cưa, khoan, chà nhám và ghép mộng. Bên trong chưa làm.', them: 'Làng chưa có phần mềm mô phỏng nghề gỗ, nên phòng này sẽ dựng theo mẫu của Lab in 3D.' },
-  dientu: { ten: 'Xưởng điện tử', loai: 'Phòng lab, mới dựng vỏ nhà', mo: 'Nơi các bạn sẽ học đọc mạch, hàn linh kiện và cắm cảm biến cho robot. Bên trong chưa làm.', them: 'Trong lúc chờ, các bạn có thể thử cảm biến và động cơ trên mô phỏng ThingBot.', link: [['Tập với ThingBot', 'https://robot.edu.vn/mo-phong/']] },
+  ...Object.fromEntries(Object.values(XUONG_LAB).map(x => [x.k, { ten: x.ten[0] + x.ten.slice(1).toLowerCase(), loai: 'Phòng lab', mo: x.nhin, xl: true }])),
 };
 const B = (w, h, d) => new THREE.BoxGeometry(w, h, d), T = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
 const o = (g, geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const e = new THREE.Mesh(geo, mat(m)); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); e.castShadow = e.receiveShadow = true; g.add(e); return e; };
@@ -56,11 +56,8 @@ function fanroc(scene) {
   return { mai, g };
 }
 
-// ---------- nhà vỏ ----------
-function voNha(scene, k, ten, tuong, mauBien) { const g = nhom(scene, k), P = PHO[k], w = P.y1 - P.y0 - .8, d = P.x1 - P.x0 - .8, h = 2.6; o(g, B(w + .5, .14, d + .5), '#b9b1a0', 0, .07); o(g, B(w, h, d), tuong, 0, .1 + h / 2); maiHai(scene, P.x0 + .4, P.x1 - .4, P.y0 + .4, P.y1 - .4, h + .05, 1.3, ngoi([5, 2.2]), .55);
-  for (const x of [-w * .31, w * .31]) { o(g, B(1.25, 1.1, .06), '#6d4b31', x, 1.45, d / 2 + .01); o(g, B(1.1, .95, .07), std({ color: '#2f5a55', roughness: .15 }), x, 1.45, d / 2 + .02); o(g, B(.05, .95, .08), '#6d4b31', x, 1.45, d / 2 + .03); } o(g, B(1.5, 2, .07), '#7a5232', 0, 1.14, d / 2 + .01); o(g, B(.04, 2, .09), '#4f351f', 0, 1.14, d / 2 + .02); bangTen(g, ten, mauBien, '#ffffff', 2.9, 2.5, d / 2 + .16); const b = o(g, B(1.5, .42, .04), '#6d4b31', 0, 1.35, d / 2 + .09); b.material = [...Array(4).fill(mat('#6d4b31')), bien('ĐANG DỰNG BÊN TRONG', '#f6c728', '#17351f', 1200, 336, `800 92px ${FONT}`), mat('#6d4b31')]; return g; }
 export function dungPho(scene, mini, ct) {
-  const F = ftc(scene), N = fanroc(scene); voNha(scene, 'go', 'XƯỞNG GỖ', '#e7d3a6', '#7a4a26'); voNha(scene, 'dientu', 'XƯỞNG ĐIỆN TỬ', '#dfe7ea', '#1f4fa8');
-  const lab = labIn3D(scene, nhom(scene, 'lab'), mini, ct);
-  return { lab, nhin(cam, dich) { for (const [e, k] of [[F.mai, 'ftc'], [N.mai, 'fanroc']]) { const P = PHO[k]; e.visible = !(Math.abs(dich.x - (P.x0 + P.x1) / 2) < 2 && Math.abs(-dich.z - (P.y0 + P.y1) / 2) < 2 && cam.position.y > 2.4 && cam.position.distanceTo(dich) < 9); } lab.nhin(cam); } };
+  const F = ftc(scene), N = fanroc(scene);
+  const lab = labIn3D(scene, nhom(scene, 'lab'), mini, ct), lm = luoiMini(...mini), xl = Object.fromEntries(Object.keys(XUONG_LAB).map(k => [k, dungXuong(scene, nhom(scene, k), k, lm)]));
+  return { lab, xl, nhin(cam, dich) { for (const [e, k] of [[F.mai, 'ftc'], [N.mai, 'fanroc']]) { const P = PHO[k]; e.visible = !(Math.abs(dich.x - (P.x0 + P.x1) / 2) < 2 && Math.abs(-dich.z - (P.y0 + P.y1) / 2) < 2 && cam.position.y > 2.4 && cam.position.distanceTo(dich) < 9); } lab.nhin(cam); for (const x of Object.values(xl)) x.nhin(cam); } };
 }

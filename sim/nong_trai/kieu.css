@@ -71,3 +71,4 @@ nav button{flex:1 1 auto;padding:0 3px;font-size:clamp(12px,3.5vw,14.5px);white-
 @media(max-width:700px){#dk .dau{gap:7px}#dk:not(.gon) #dkten{display:none}#dk:not(.gon) .dau .doi{margin-right:auto}#dkgon{white-space:nowrap}#dk.gon:not([hidden]){gap:7px;padding-left:12px}#dk.gon #dkten{font-size:13px;margin:0}#dk.gon #dkdong{display:none}#dk.gon button{padding:0 10px;font-size:13px}}
 @media(min-width:701px){body .gbang{right:46px}}
 .muc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:4px 0 12px}.muc .doi{flex:1;min-width:230px}.muc .doi button{padding:0 8px;font-size:14px}.muc small{flex-basis:100%;min-height:1.4em}
+#mon.lab #mxanh.sai{background:#fde3dc;color:#6b1a12}#mlam a.phu{min-height:44px;font-size:14px}

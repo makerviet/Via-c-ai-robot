@@ -16,7 +16,7 @@ export const GIAN_LUA = { x0: 4.6, x1: 13.4, y0: 1.75, y1: 4.92 }; // gian trưn
 export const QUA = { x0: 4.6, x1: 9.2, y0: 16.7, y1: 18.9 }; // quầy lưu niệm cạnh xưởng
 export const XUONG = { x0: -2.8, x1: 2.8, y0: 15.2, y1: 19 };
 // Phố Xưởng phía đông; cua: 1 là cửa nhìn về đông, -1 là cửa nhìn về tây (đều quay ra phố ở x = 35)
-export const PHO = { ftc: { x0: 27.2, x1: 33, y0: 8, y1: 14, cua: 1 }, fanroc: { x0: 27.6, x1: 33, y0: 1.9, y1: 6.8, cua: 1 }, go: { x0: 27.2, x1: 33, y0: -10.6, y1: -4.6, cua: 1 }, dientu: { x0: 37, x1: 43, y0: 1.8, y1: 7, cua: -1 }, lab: { x0: 37.2, x1: 43.2, y0: -12.6, y1: -3.6, cua: -1 } };
+export const PHO = { ftc: { x0: 27.2, x1: 33, y0: 8, y1: 14, cua: 1 }, fanroc: { x0: 27.6, x1: 33, y0: 1.9, y1: 6.8, cua: 1 }, go: { x0: 27.2, x1: 33, y0: -12.4, y1: -4, cua: 1 }, dientu: { x0: 37.2, x1: 43.2, y0: 1.4, y1: 9.8, cua: -1 }, cokhi: { x0: 37.2, x1: 43.2, y0: 11, y1: 19.4, cua: -1 }, lab: { x0: 37.2, x1: 43.2, y0: -12.6, y1: -3.6, cua: -1 } };
 // Khu thí nghiệm năng lượng phía tây, 25 × 40 m. Mỗi trạm là một phần ghép riêng; gon: cỡ rút gọn đề xuất khi dựng thật (rộng, sâu, mét)
 export const THI_NGHIEM = { x0: -52, x1: -27, y0: -20, y1: 20, tram: [
   { id: 'dap', ten: 'Đạp xe phát điện', x0: -36.5, x1: -29.5, y0: 3, y1: 8.5, gon: [3, 2] },
@@ -55,8 +55,8 @@ export const VATCAN = [
   ...O_RAO, hop(BOM.x - .5, BOM.y - .4, BOM.x + .5, BOM.y + .4),
   // Phố Xưởng: thành sân, cột mái, tường và bàn trong lab
   ...['ftc', 'fanroc'].flatMap(k => { const p = PHO[k], x = (p.x0 + p.x1) / 2, y = (p.y0 + p.y1) / 2, r = k === 'ftc' ? 2.1 : 1.26; return [k === 'ftc' ? hop(x - 1.83, y - 2.1, x + 1.83, y + 2.1) : hop(x - 1.45, y - 2.32, x + r, y + 2.32), ...[p.x0, p.x1].flatMap(a => [p.y0, p.y1].map(b => hop(a - .15, b - .15, a + .15, b + .15)))]; }),
-  hop(PHO.go.x0, PHO.go.y0, PHO.go.x1, PHO.go.y1), hop(PHO.dientu.x0, PHO.dientu.y0, PHO.dientu.x1, PHO.dientu.y1),
-  ...(p => { const c = (p.y0 + p.y1) / 2; return [hop(p.x0, p.y0, p.x1, p.y0 + .14), hop(p.x0, p.y1 - .14, p.x1, p.y1), hop(p.x1 - 1, p.y0, p.x1, p.y1), hop(p.x0, p.y0, p.x0 + .14, c - .85), hop(p.x0, c + .85, p.x0 + .14, p.y1), ...[-2.5, 2.5].map(s => hop((p.x0 + p.x1) / 2 - 1.85, c + s - .86, (p.x0 + p.x1) / 2 - .5, c + s + .86))]; })(PHO.lab),
+  // phòng lab: ba mặt tường, mặt trước chừa cửa 1,7 m ở giữa, bàn dài sát tường trong, hai bàn nhóm. c là +1 khi cửa nhìn về đông
+  ...[PHO.lab, PHO.go, PHO.dientu, PHO.cokhi].flatMap(p => { const c = (p.y0 + p.y1) / 2, m = (p.x0 + p.x1) / 2, s = p.cua, tr = s < 0 ? p.x0 : p.x1, sau = s < 0 ? p.x1 : p.x0, h = (a, b, y0, y1) => hop(Math.min(a, b), y0, Math.max(a, b), y1), bn = (p.y1 - p.y0) / 2 - 2; return [hop(p.x0, p.y0, p.x1, p.y0 + .14), hop(p.x0, p.y1 - .14, p.x1, p.y1), h(sau + s, sau, p.y0, p.y1), h(tr, tr - s * .14, p.y0, c - .85), h(tr, tr - s * .14, c + .85, p.y1), ...[-bn, bn].map(q => h(m + s * 1.85, m + s * .5, c + q - .86, c + q + .86))]; }),
   ...THI_NGHIEM.tram.map(t => hop(t.x0, t.y0, t.x1, t.y1)), ...BE_CHO.map(b => hop(b.x - b.w / 2, b.y - b.d / 2, b.x + b.w / 2, b.y + b.d / 2)), ...[-1.75, 1.75].map(y => hop(-27.75, y - .12, -27.5, y + .12)),
   hop(-2.3, -19.7, -1.5, -18.9), hop(1.5, -19.7, 2.3, -18.9),
   ...CAU.map(([x, y]) => hop(x - .1, y - .1, x + .1, y + .1)), ...CHUM.map(([x, y]) => hop(x - .3, y - .3, x + .3, y + .3)), ...[-2.3, 2.3].map(x => hop(x - .07, XUONG.y0 - .69, x + .07, XUONG.y0 - .55)),

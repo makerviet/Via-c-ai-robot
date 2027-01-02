@@ -7,7 +7,9 @@ Bấm **Đi bộ trong làng** trên trang nông trại 3D.
 
 ![Hai bạn trong Lab in 3D](images/nong-trai/gap-nhau.jpg)
 
-![Chỉnh phong cách](images/nong-trai/phong-cach.jpg)
+![Thay đồ](images/nong-trai/phong-cach.jpg)
+
+**Thay đồ** làm theo cách của BlueSilk VR: mỗi mục một nút, bấm là sang lựa chọn kế tiếp, nhân vật mặc thử ngay. **Nhảy** bằng phím cách hoặc nút "Nhảy"; nhảy chưa giúp vượt qua hàng rào hay đồ vật.
 
 ## Ai nghe được ai
 

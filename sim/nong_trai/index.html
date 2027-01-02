@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nông trại Làng Maker</title>
-<meta name="claude:search" content="Nông trại 3D Làng Maker cho robot VIA C (VIA Cốm). Người xem dạo quanh vườn dâu, nhà tằm, vườn chanh, hoa hồng, đào, mai có robot làm việc, xem bản vẽ mặt bằng, rồi lập trình một robot bằng khối ThingBlock và lấy mã Python hoặc C++ cho ROS 2. Giao diện xanh cốm, cảnh 3D ban ngày; giống trò chơi nông trại kết hợp sân tập lập trình robot.">
+<meta name="claude:search" content="Nông trại 3D Làng Maker cho robot VIA C (VIA Cốm). Người xem dạo quanh vườn dâu, nhà tằm, vườn chanh, hoa hồng, đào, mai có robot làm việc, xem bản vẽ mặt bằng, xem gian tơ tằm Blue Silk và quầy lưu niệm VIA C mini, tự tay lái robot bằng bàn phím, rồi lập trình một robot bằng khối ThingBlock và lấy mã Python hoặc C++ cho ROS 2. Giao diện xanh cốm, cảnh 3D ban ngày; giống trò chơi nông trại kết hợp sân tập lập trình robot.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="kieu.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
@@ -13,10 +13,17 @@
 <main>
   <section id="canh" aria-label="Cảnh 3D nông trại">
     <canvas id="c"></canvas><div id="nhan"></div>
-    <header><img id="lm" src="logo/lang-maker.png" alt="Logo Làng Maker"><div><h1>Nông trại Làng Maker</h1><p id="tomtat">Năm robot VIA C chăm dâu, tằm, chanh và hoa.</p><p id="cung"><img src="logo/maker-viet.png" alt="Maker Việt"><img src="logo/thingedu.png" alt="ThingEdu"></p></div></header>
+    <header><img id="lm" src="logo/lang-maker.png" alt="Logo Làng Maker"><div><h1>Nông trại Làng Maker</h1><p id="tomtat">Sáu robot VIA C chăm dâu, tằm, chanh và hoa.</p><p id="cung"><img src="logo/maker-viet.png" alt="Maker Việt"><img src="logo/thingedu.png" alt="ThingEdu"></p></div></header>
+    <article id="mon" aria-live="polite" hidden><button id="mdong" aria-label="Đóng thẻ">✕</button><small id="mloai"></small><h2 id="mten"></h2><p id="mmo"></p><p id="mxanh"></p><p id="mthem" class="nho"></p><div><button id="mtruoc">Món trước</button><button id="msau">Món sau</button></div></article>
+    <section id="dk" aria-label="Chọn và lái robot" hidden>
+      <div class="dau"><b>Chọn robot</b><div class="doi" role="group" aria-label="Chế độ"><button id="tudong">Tự động</button><button id="laitay">Lái tay</button></div><button id="dkdong" aria-label="Thôi chọn robot">✕</button></div>
+      <div id="dschon" role="group" aria-label="Robot"></div>
+      <p id="trangthai"></p>
+      <div id="phim"><div id="banphim"><button data-p="tien" aria-label="Tiến">▲</button><button data-p="trai" aria-label="Quay trái">◀</button><button data-p="lui" aria-label="Lùi">▼</button><button data-p="phai" aria-label="Quay phải">▶</button></div><div><button id="viec"></button><p class="huong">Mũi tên hoặc W A S D để lái, E để làm việc, 1 đến 6 đổi robot, Esc để thôi. Chạy nhanh gấp 3 robot thật cho đỡ chờ.</p></div></div>
+    </section>
     <div id="nut">
       <div class="doi" role="group" aria-label="Mùa"><button id="tet" aria-pressed="true">Tết, hoa nở</button><button id="chap" aria-pressed="false">Tháng Chạp</button></div>
-      <button id="mai" aria-pressed="false">Mở mái nhà tằm</button><button id="toan">Toàn cảnh</button>
+      <button id="batlai" aria-pressed="false">Lái tay robot</button><button id="mai" aria-pressed="false">Mở mái nhà tằm</button><button id="toan">Toàn cảnh</button>
     </div>
     <div id="cho"><p>Đang dựng nông trại</p><progress id="tien" max="100" value="3"></progress></div>
   </section>
@@ -24,7 +31,7 @@
     <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
     <div id="p-thamquan" class="trang" role="tabpanel">
       <h2>Chọn một khu để bay tới</h2><ul id="khu"></ul>
-      <p class="nho">Robot trong cảnh là bản phổ biến hai tay thay được. Động tác hái lá và bắt sâu lấy từ mô phỏng trên bản vẽ; cách robot chạy trong vườn, lá và sâu biến mất là hoạt hình minh họa, chưa tính lực, bùn hay độ dốc.</p>
+      <p class="nho">Năm robot là bản phổ biến hai tay thay được, một robot là bản Full v0.4 thân gập. Bấm vào robot bất kỳ để chọn, rồi để nó tự làm hoặc tự tay lái. Động tác hái lá và bắt sâu lấy từ mô phỏng trên bản vẽ; cách robot chạy trong vườn, lá và sâu biến mất là hoạt hình minh họa, chưa tính lực, bùn hay độ dốc.</p>
     </div>
     <div id="p-laptrinh" class="trang" role="tabpanel" hidden>
       <div id="nv"></div>
@@ -40,7 +47,7 @@
       <h2>Vòng dâu tằm khép kín</h2><ol id="vong"><li>Vườn dâu cho lá</li><li>VIA C hái lá, chở về nhà tằm</li><li>Tằm ăn lá, nhả kén</li><li>Phân tằm và hoa tàn đem ủ</li><li>Phân ủ bón cho hoa, chanh và dâu</li></ol>
       <h2>Lối đi và tầm tay đã chừa cho robot</h2><table><tbody id="so"></tbody></table>
       <h2>Việc đón Tết Đinh Mùi (6/2/2027)</h2><dl><dt>Tuốt lá đào</dt><dd>23/12 đến 7/1, tức 30 đến 45 ngày trước Tết</dd><dt>Lặt lá mai</dt><dd>17 đến 22/1, tức 10 đến 15 tháng Chạp</dd></dl><p class="nho">Người trồng mai giữ cành bằng một tay, lấy lá bằng tay kia. VIA C hái lá dâu cũng theo cách đó, nên đây là việc mới hợp nhất để thử tiếp. Nguồn: <a href="https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm">Tuổi Trẻ</a>, <a href="https://voh.com.vn/meo-vat/cach-lat-la-mai-570620.html">VOH</a>.</p>
-      <h2>Cần chốt trước khi làm thật</h2><ul class="cham"><li>Kích thước khu đất và hướng gió ở Làng Maker.</li><li>Không phun thuốc trong trại: tằm ăn lá dính thuốc có thể chết. Vườn hồng vì thế đặt xa vườn dâu nhất.</li><li>Số robot. Năm con trong cảnh là để minh họa đủ các khu.</li><li>Đầu kéo tỉa hoa và khay rải lá cho tằm chưa có thiết kế.</li></ul>
+      <h2>Cần chốt trước khi làm thật</h2><ul class="cham"><li>Kích thước khu đất và hướng gió ở Làng Maker.</li><li>Không phun thuốc trong trại: tằm ăn lá dính thuốc có thể chết. Vườn hồng vì thế đặt xa vườn dâu nhất.</li><li>Số robot. Sáu con trong cảnh là để minh họa đủ các khu.</li><li>Đầu kéo tỉa hoa và khay rải lá cho tằm chưa có thiết kế.</li></ul>
     </div>
   </aside>
 </main>

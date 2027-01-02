@@ -1,16 +1,30 @@
 // Bộ máy mô phỏng: robot chạy xích (không có vật lý, chỉ động học và chặn va chạm), lệnh theo tên, chương trình khối, nhiệm vụ.
 // Lệnh ở đây trùng tên với lệnh trên topic /task của ROS 2, nên khối kéo thả, Python và C++ điều khiển cùng một thứ.
 import { DIEM, TRAM, VATCAN, NHA_TAM, U_PHAN, timDuong, cachVat, cayCua, VUON } from './ban_do.js';
-import { NGHI, KHOP } from './robot.js';
-export const VMAX = .4, WMAX = 1.2, BK = .3; // m/s như docs/SIMULATION.md; rad/s; bán kính va chạm (m)
+import { NGHI, NGHI_F, KHOP } from './robot.js';
+export const VMAX = .4, WMAX = 1.2, BK = .3, LAI = 3; // m/s như docs/SIMULATION.md; rad/s; bán kính va chạm (m)
 const kep = (v, a, b) => Math.min(b, Math.max(a, v)), goc = a => Math.atan2(Math.sin(a), Math.cos(a)), em = s => s * s * (3 - 2 * s);
 export class Loi extends Error {}
 
 export class Robot {
-  constructor(tg, i, ten, x, y, th = 0) { Object.assign(this, { tg, i, ten, dau0: { x, y, th }, pose: { ...NGHI } }); this.lamLai(); }
-  lamLai() { const d = this.dau0; Object.assign(this, { x: d.x, y: d.y, th: d.th, v: 0, w: 0, qL: 0, qR: 0, la: 0, sau: 0, hoa: 0, pin: 86, viec: '', dang: null, cmd: null, cmdT: -9, va: 0, sac: false, vet: [] }); this.pose = { ...NGHI }; this.dem = { la: 0, sau: 0, hoa: 0, nong: 0, tuot: new Set(), di: 0, cham: 0 }; this.khopDat = null; }
+  constructor(tg, i, ten, x, y, th = 0, full = false) { Object.assign(this, { tg, i, ten, full, nghi: full ? NGHI_F : NGHI, dau0: { x, y, th } }); this.lamLai(); }
+  lamLai() { const d = this.dau0; Object.assign(this, { x: d.x, y: d.y, th: d.th, v: 0, w: 0, qL: 0, qR: 0, la: 0, sau: 0, hoa: 0, pin: 86, viec: '', dang: null, cmd: null, cmdT: -9, va: 0, sac: false, vet: [], phu: null, ban: false, tay: false, phim: { v: 0, w: 0 }, lv: 0, lw: 0 }); this.pose = { ...this.nghi }; this.dem = { la: 0, sau: 0, hoa: 0, nong: 0, tuot: new Set(), di: 0, cham: 0 }; this.khopDat = null; }
   // chuyển động một nhịp, chặn khi chạm vật cản
-  chay(v, w, dt) { v = kep(v, -VMAX, VMAX) * this.tg.nhanh; w = kep(w, -WMAX, WMAX) * this.tg.nhanh; const th = this.th + w * dt, x = this.x + v * Math.cos(th) * dt, y = this.y + v * Math.sin(th) * dt; this.th = goc(th); if (cachVat(x, y) < BK - (this.sac || this.vaoTram ? .1 : 0) && cachVat(x, y) < cachVat(this.x, this.y)) { if (!this.cham) this.dem.cham++; this.cham = true; this.v = 0; } else { if (Math.abs(v) > 0) this.cham = false; this.x = x; this.y = y; this.v = v; this.dem.di += Math.abs(v) * dt; } this.w = w; const s = .222; this.qL += (this.v - w * s) * dt * 1000; this.qR += (this.v + w * s) * dt * 1000; this.pin = Math.max(5, this.pin - (Math.abs(this.v) + .1) * dt * .004); if (Math.abs(this.v) > .02) this.sac = false; }
+  chay(v, w, dt, k = this.tg.nhanh) { v = kep(v, -VMAX, VMAX) * k; w = kep(w, -WMAX, WMAX) * k; const ll = this.tg.robot[this.tg.lai]; if (ll && ll !== this && Math.hypot(ll.x - this.x, ll.y - this.y) < .95 && (ll.x - this.x) * Math.cos(this.th) * Math.sign(v) + (ll.y - this.y) * Math.sin(this.th) * Math.sign(v) > 0) v = 0; const th = this.th + w * dt, x = this.x + v * Math.cos(th) * dt, y = this.y + v * Math.sin(th) * dt; this.th = goc(th); if (cachVat(x, y) < BK - (this.sac || this.vaoTram ? .1 : 0) && cachVat(x, y) < cachVat(this.x, this.y)) { if (!this.cham) this.dem.cham++; this.cham = true; this.v = 0; } else { if (Math.abs(v) > 0) this.cham = false; this.x = x; this.y = y; this.v = v; this.dem.di += Math.abs(v) * dt; } this.w = w; const s = .222; this.qL += (this.v - w * s) * dt * 1000; this.qR += (this.v + w * s) * dt * 1000; this.pin = Math.max(5, this.pin - (Math.abs(this.v) + .1) * dt * .004); if (Math.abs(this.v) > .02) this.sac = false; }
+  // --- người lái bằng phím: chạy nhanh gấp LAI lần robot thật cho đỡ lâu, vẫn chặn va chạm ---
+  buocLai(dt) {
+    if (this.phu) { try { if (this.phu.next(this.ban ? dt * 2 : dt).done) this.xongViec(); } catch (e) { if (!(e instanceof Loi)) throw e; this.xongViec(); this.phu = this.ve_nghi(); } }
+    const p = this.ban ? { v: 0, w: 0 } : this.phim; this.lv += kep(p.v * VMAX * LAI - this.lv, -3 * dt, 3 * dt); this.lw += kep(p.w * 1.5 - this.lw, -8 * dt, 8 * dt);
+    const t = TRAM.find(t => Math.abs(this.x - t.x) < .35 && Math.abs(this.y - t.y) < 1.7), dx = this.lv * Math.cos(this.th) * dt, dy = this.lv * Math.sin(this.th) * dt; this.vaoTram = !!t;
+    if (this.tg.robot.some(r => r !== this && Math.hypot(r.x - this.x - dx, r.y - this.y - dy) < .62 && Math.hypot(r.x - this.x - dx, r.y - this.y - dy) < Math.hypot(r.x - this.x, r.y - this.y))) this.lv = 0;
+    this.chay(this.lv / LAI, this.lw / LAI, dt, LAI);
+    if (this.cham && this.lv) { const k = [[this.x + dx, this.y], [this.x, this.y + dy]].find(([x, y]) => cachVat(x, y) >= BK); if (k) [this.x, this.y] = k; else this.lv = 0; } // trượt dọc theo vật cản
+    if (t && !this.lv && Math.hypot(this.x - t.x, this.y - t.y) < .25 && Math.abs(goc(this.th + Math.PI / 2)) < .3) this.sac = true;
+  }
+  xongViec() { this.phu = null; this.ban = false; this.mon = null; this.viec = 'bạn đang lái'; }
+  // việc làm được ở chỗ đang đứng, hoặc null
+  viecGan() { const V = this.tg.cay; return DK.thay_sau.f(this) ? 'bat_sau' : this.la && DK.nong_doi.f(this) ? 'cho_tam_an' : this.gan(V.vuon.dau.cay, 1.25, c => V.conLa(c) > 14) ? 'hai_la' : DK.thay_hoa_tan.f(this) ? 'tia_hoa' : !V.muaTet && this.gan([...V.vuon.dao.cay, ...V.vuon.mai.cay], 1.9, c => V.conLa(c) > c.la.length * .25) ? 'tuot_la' : this.full && this.gan([...V.vuon.dao.cay, ...V.vuon.mai.cay], 2.2) ? 'kham_cay' : this.hoa && Math.hypot(this.x - (U_PHAN.x0 + U_PHAN.x1) / 2, this.y - 14.5) < 2.6 ? 'do_phan' : null; }
+  lamViec() { const op = this.ban ? null : this.viecGan(); if (!op) return; this.phu = this[op](); this.ban = true; this.viec = LENH[op].noi(); }
   // --- lệnh di chuyển (generator: mỗi nhịp nhận dt) ---
   *huongToi(a) { for (;;) { const e = goc(a - this.th); if (Math.abs(e) < .012) { this.th = goc(a); break; } this.chay(0, kep(e * 3, -1, 1) + Math.sign(e) * .08, yield); } this.v = this.w = 0; }
   *toi(p) { let ket = 0; for (;;) { const dx = p.x - this.x, dy = p.y - this.y, d = Math.hypot(dx, dy); if (d < .05) break; const e = goc(Math.atan2(dy, dx) - this.th), dt = yield; if (Math.abs(e) > .5) this.chay(0, Math.sign(e) * .9, dt); else this.chay(Math.min(VMAX, d * 1.6 + .06) * Math.cos(e), e * 2.4, dt); if (this.cham && (ket += dt) > 2) throw new Loi('bị vật cản chặn đường'); } this.v = this.w = 0; }
@@ -24,7 +38,7 @@ export class Robot {
     const S = this.tg.dongTac[ten].filter(q => q[0] >= t0 && q[0] < t1), het = Math.max(...S.map(q => q[0] + q[1])), dau = { ...this.pose }, last = {}; let t = t0; const seg = S.map(q => ({ a: q[0], b: q[0] + q[1], k: q[2], to: q[3] })), xc = this.pose.xoay_cot;
     while (t < het) { const truoc = t; t = Math.min(het, t + (yield) * 1.5 * this.tg.nhanh); for (const s of seg) { if (t < s.a || s.xong) continue; if (s.tu === undefined) s.tu = last[s.k] ?? dau[s.k]; const f = em(Math.min(1, (t - s.a) / (s.b - s.a))), v = s.tu + (s.to - s.tu) * f; if (s.k !== 'xoay_cot') this.pose[s.k] = v; last[s.k] = v; if (t >= s.b) s.xong = true; } this.pose.xoay_cot = t < t0 + 1.8 ? xc + (xoay - xc) * em((t - t0) / 1.8) : t < ve ? xoay : xoay * (1 - em(Math.min(1, (t - ve) / 1.2))); for (const [k, f] of sk) if (truoc < k && t >= k) f(); }
   }
-  *ve_nghi() { this.mon = null; yield* this.toiDang({ ...NGHI }, 1.1); }
+  *ve_nghi() { this.mon = null; yield* this.toiDang({ ...this.nghi }, this.full ? 1.6 : 1.1); }
   gan(ds, tam, loc = () => true) { let b = null, bd = tam; for (const o of ds) { if (!loc(o)) continue; const d = Math.hypot(o.x - this.x, o.y - this.y); if (d < bd) { bd = d; b = o; } } return b; }
   gocToi(o) { return kep(goc(Math.atan2(o.y - this.y, o.x - this.x) - this.th) * 180 / Math.PI, -175, 175); }
   // --- việc nhà nông ---
@@ -34,6 +48,7 @@ export class Robot {
   *cho_tam_an() { const n = this.gan(this.tg.nha.nong, 1.7, o => !o.no && Math.abs(o.y - this.y) < 1.7 && trongNha(this)); if (!n) throw new Loi(trongNha(this) ? 'nong tằm ở gần đều đã có lá' : 'phải vào nhà tằm mới cho tằm ăn được'); if (!this.la) throw new Loi('giỏ hết lá dâu'); this.mon = 'la'; yield* this.vuon_tay(this.gocToi(n), n.z + .12, () => { this.mon = null; this.la--; this.dem.nong++; this.tg.nha.dat(n, true); }); yield* this.ve_nghi(); }
   *tia_hoa() { const V = this.tg.cay, c = this.gan(V.vuon.hong.cay, 1.2, c => c.tan.length); if (!c) throw new Loi('không thấy bông hồng tàn ở gần'); yield* this.vuon_tay(this.gocToi(c), .6, () => { const k = V.tiaHoa(c); this.hoa += k; this.dem.hoa += k; }); yield* this.ve_nghi(); }
   *tuot_la() { const V = this.tg.cay; if (V.muaTet) throw new Loi('cây đang nở hoa, chuyển sang “Tháng Chạp” rồi mới tuốt lá'); const c = this.gan([...V.vuon.dao.cay, ...V.vuon.mai.cay], 1.9, c => V.conLa(c) > c.la.length * .25); if (!c) throw new Loi('không có cây đào, mai còn lá ở gần'); yield* this.kichBan('hai_la', this.gocToi(c), { ve: 10, sk: [7.4, 8, 8.6, 9.2].map(t => [t, () => V.haiLa(c, Math.ceil(c.la.length * .2))]) }); this.dem.tuot.add(c.id); yield* this.ve_nghi(); }
+  *kham_cay() { const V = this.tg.cay, c = this.gan([...V.vuon.dao.cay, ...V.vuon.mai.cay, ...V.vuon.dau.cay], 2.2), x = c ? this.gocToi(c) : 0; yield* this.toiDang({ xoay_cot: x, nang: 330, cui_dau: 30 }, 2); yield* this.toiDang({ xoay_dau: 25 }, .7); yield* this.toiDang({ xoay_dau: -25 }, 1.1); yield* this.toiDang({ xoay_dau: 0, nang: 690, cui_dau: -6 }, 2.2); yield* this.toiDang({ xoay_cot: x * .6 }, .8); yield* this.ve_nghi(); } // cúi soi gốc rồi vươn lên soi ngọn
   *do_phan() { if (Math.hypot(this.x - (U_PHAN.x0 + U_PHAN.x1) / 2, this.y - 14.5) > 2.6) throw new Loi('phải đứng cạnh chỗ ủ phân'); yield* this.toiDang({ xoay_cot: 0, cui_dau: 30 }, 1.2); this.hoa = 0; yield* this.ve_nghi(); }
   *ve_tram() { const t = this.gan(TRAM, 1e9, t => !this.tg.robot.some(r => r !== this && Math.hypot(r.x - t.x, r.y - t.y) < 1)); if (!t) throw new Loi('cả hai trạm đều bận'); yield* this.ve_nghi(); yield* this.di_toi({ x: t.x, y: t.y - 1.6, t: -Math.PI / 2 }); this.vaoTram = true; try { yield* this.di_thang(-1.6); } finally { this.vaoTram = false; } this.sac = true; }
   // chạy một lệnh dạng chữ: "di_toi luong_dau_3", "di_thang 1.5", "hai_la"
@@ -59,6 +74,7 @@ export const LENH = {
   quay: { ten: 'quay', tham: 'so', mac: 90, dv: 'độ', noi: () => 'đang quay' },
   hai_la: { ten: 'hái lá dâu', noi: () => 'đang hái lá dâu' }, bat_sau: { ten: 'bắt sâu', noi: () => 'đang bắt sâu' },
   cho_tam_an: { ten: 'cho tằm ăn', noi: () => 'đang cho tằm ăn' }, tia_hoa: { ten: 'tỉa hoa tàn', noi: () => 'đang tỉa hoa tàn' }, tuot_la: { ten: 'tuốt lá đào, mai', noi: () => 'đang tuốt lá' },
+  kham_cay: { ten: 'khám cây', an: true, noi: () => 'đang khám cây' },
   do_phan: { ten: 'đổ vào chỗ ủ phân', noi: () => 'đang đổ chỗ ủ phân' }, ve_tram: { ten: 'về trạm sạc', noi: () => 'đang về trạm sạc' }, doi: { ten: 'đợi', tham: 'so', mac: 1, dv: 'giây', noi: () => 'đang đợi' },
 };
 export const DK = { thay_sau: { ten: 'thấy sâu ở gần', f: r => !!r.gan(r.tg.cay.sau, 1.35, s => s.con) }, thay_hoa_tan: { ten: 'thấy hoa tàn ở gần', f: r => !!r.gan(r.tg.cay.vuon.hong.cay, 1.2, c => c.tan.length) }, con_la: { ten: 'giỏ còn lá', f: r => r.la > 0 }, nong_doi: { ten: 'có nong tằm đói ở gần', f: r => trongNha(r) && !!r.gan(r.tg.nha.nong, 1.7, o => !o.no && Math.abs(o.y - r.y) < 1.7) } };
@@ -77,20 +93,26 @@ export const NHIEM_VU = [
   { id: 'm7', ten: 'Về trạm sạc', cap: 'Tự hành', de: 'Cho robot tự lùi vào trạm sạc.', dat: r => r.sac, do_: r => r.sac ? 'đang sạc' : 'chưa vào trạm', mau: [L('ve_tram')] },
 ];
 export class TheGioi {
-  constructor(cay, nha, dongTac) { Object.assign(this, { cay, nha, dongTac, nhanh: 1, t: 0 }); 
-    this.robot = [new Robot(this, 0, 'VIA C của bạn', 0, -1.2, Math.PI / 2), new Robot(this, 1, 'VIA C hái dâu', DIEM.luong_dau_7.x, 6.2, Math.PI / 2), new Robot(this, 2, 'VIA C vườn chanh', DIEM.luong_chanh_1.x, -5.3, -Math.PI / 2), new Robot(this, 3, 'VIA C vườn hoa', DIEM.luong_hong_4.x, -5.2, -Math.PI / 2), new Robot(this, 4, 'VIA C trực sạc', TRAM[1].x, TRAM[1].y, -Math.PI / 2)];
+  constructor(cay, nha, dongTac) { Object.assign(this, { cay, nha, dongTac, nhanh: 1, t: 0, lai: null }); 
+    this.robot = [new Robot(this, 0, 'VIA C của bạn', 0, -1.2, Math.PI / 2), new Robot(this, 1, 'VIA C hái dâu', DIEM.luong_dau_7.x, 6.2, Math.PI / 2), new Robot(this, 2, 'VIA C vườn chanh', DIEM.luong_chanh_1.x, -5.3, -Math.PI / 2), new Robot(this, 3, 'VIA C vườn hoa', DIEM.luong_hong_4.x, -5.2, -Math.PI / 2), new Robot(this, 4, 'VIA C trực sạc', TRAM[1].x, TRAM[1].y, -Math.PI / 2), new Robot(this, 5, 'VIA C Full', DIEM.luong_mai_2.x, -4.1, -Math.PI / 2, true)];
     this.robot[4].sac = true; this.robot[4].viec = 'đang sạc'; this.duDinh(); }
-  duDinh() { const vong = function* (r, ds) { for (;;) { try { yield* r.chuongTrinh(ds()); } catch (e) { if (!(e instanceof Loi)) throw e; yield* r.ve_nghi(); yield* r.doi(1); } } }; let a = 7, n = 0; const R = this.robot;
+  duDinh() { const vong = (r, ds) => { r.lamNen = function* () { yield* r.ve_nghi(); yield* chay(r, ds); }; return chay(r, ds); }, chay = function* (r, ds) { for (;;) { try { yield* r.chuongTrinh(ds()); } catch (e) { if (!(e instanceof Loi)) throw e; yield* r.ve_nghi(); yield* r.doi(1); } } }; let a = 7, n = 0; const R = this.robot;
     R[1].nen = vong(R[1], () => [...(n++ ? [L('di_toi', `luong_dau_${a = a % 10 + 1}`)] : []), L('lap', 3, [L('hai_la'), L('di_thang', 1)]), L('di_toi', n % 2 ? 'nha_tam_2' : 'nha_tam_1'), L('lap', 7, [L('neu', 'nong_doi', [L('neu', 'con_la', [L('cho_tam_an')])]), L('di_thang', .9)])]);
     let c = 0; R[2].nen = vong(R[2], () => { if (this.cay.sau.filter(s => s.con && s.cay.vuon === 'chanh').length < 3) for (const s of this.cay.sau) if (!s.con) { s.con = true; this.cay.hienSau(s); } return [...(c++ ? [L('di_toi', `luong_chanh_${c % 4 + 1}`)] : []), L('lap', 11, [L('neu', 'thay_sau', [L('bat_sau')]), L('di_thang', 1)])]; });
-    let d = 3; R[3].nen = vong(R[3], () => { const k = d; d = d % 5 + 1; return [...(k !== 3 ? [L('di_toi', `luong_hong_${k + 1 > 5 ? 1 : k + 1}`)] : []), L('lap', 11, [L('neu', 'thay_hoa_tan', [L('tia_hoa')]), L('di_thang', 1)])]; }); }
-  lamLai() { this.cay.lamLai(); this.nha.lamLai(); for (const r of this.robot) r.lamLai(); this.robot[4].sac = true; this.robot[4].viec = 'đang sạc'; this.duDinh(); }
+    let d = 3, h = 0; R[3].nen = vong(R[3], () => { const k = d; d = d % 5 + 1; return [...(h++ ? [L('di_toi', `luong_hong_${k + 1 > 5 ? 1 : k + 1}`)] : []), L('lap', 11, [L('neu', 'thay_hoa_tan', [L('tia_hoa')]), L('di_thang', 1)])]; });
+    let m = 2, g = 0; R[5].nen = vong(R[5], () => { const k = m; m = m % 3 + 1; return [...(g++ ? [L('di_toi', `luong_mai_${k}`)] : []), L('lap', 5, [L('di_thang', 2.2), L(this.cay.muaTet ? 'kham_cay' : 'tuot_la')])]; });
+    const s = R[4]; s.nen = null; s.lamNen = function* () { for (;;) { try { yield* s.ve_nghi(); s.viec = LENH.ve_tram.noi(); yield* s.ve_tram(); s.viec = 'đang sạc'; return; } catch (e) { if (!(e instanceof Loi)) throw e; yield* s.doi(2); } } }; }
+  // người lái nhận robot số i; i = null là thôi lái. Robot được trả lại sẽ làm tiếp việc của nó từ chỗ đang đứng.
+  nhanLai(i) { if (i === this.lai) return; const c = this.robot[this.lai]; if (c) { Object.assign(c, { v: 0, w: 0, lv: 0, lw: 0, phim: { v: 0, w: 0 }, ban: false, mon: null, vaoTram: false, viec: c.sac ? 'đang sạc' : '' }); c.phu = c.i ? null : c.ve_nghi(); if (c.i && !(c.i === 4 && c.sac)) c.nen = c.lamNen(); }
+    this.lai = i; const r = this.robot[i]; if (!r) return; if (!i) this.dung('đã chuyển sang lái bằng phím'); Object.assign(r, { duong: null, mon: null, vaoTram: false, v: 0, w: 0, tay: true, viec: 'bạn đang lái', phu: r.ve_nghi() }); }
+  lamLai() { this.lai = null; this.cay.lamLai(); this.nha.lamLai(); for (const r of this.robot) r.lamLai(); this.robot[4].sac = true; this.robot[4].viec = 'đang sạc'; this.duDinh(); }
   // chạy chương trình trên robot số 0
-  batDau(gen, xong) { const r = this.robot[0]; r.dang = gen; r.xong = xong; }
-  dung(loi = null) { const r = this.robot[0]; if (!r.dang) return; r.dang = null; r.v = r.w = 0; r.viec = ''; r.duong = null; r.mon = null; const f = r.xong; r.xong = null; r.pose = { ...NGHI }; f?.(loi ?? 'đã dừng'); }
-  buoc(dt) { this.t += dt; for (const r of this.robot) { const gen = r.i ? r.nen : r.dang; if (gen) { try { const k = gen.next(dt); if (k.done) { if (!r.i) { r.dang = null; r.viec = ''; const f = r.xong; r.xong = null; f?.(null); } else r.nen = null; } } catch (e) { if (!(e instanceof Loi) || r.i) throw e; r.dang = null; r.viec = ''; r.v = r.w = 0; r.duong = null; r.mon = null; r.pose = { ...NGHI }; const f = r.xong; r.xong = null; f?.(e.message); } }
+  batDau(gen, xong) { const r = this.robot[0]; if (!this.lai && this.lai !== null) this.nhanLai(null); if (r.tay) { r.tay = false; r.dem = { la: 0, sau: 0, hoa: 0, nong: 0, tuot: new Set(), di: 0, cham: 0 }; } r.phu = null; r.dang = gen; r.xong = xong; }
+  dung(loi = null) { const r = this.robot[0]; if (!r.dang) return; r.dang = null; r.v = r.w = 0; r.viec = ''; r.duong = null; r.mon = null; const f = r.xong; r.xong = null; r.pose = { ...r.nghi }; f?.(loi ?? 'đã dừng'); }
+  buoc(dt) { this.t += dt; for (const r of this.robot) { const lai = r.i === this.lai, gen = r.i ? r.nen : r.dang; if (lai && !(r.cmd && !r.phim.v && !r.phim.w)) r.buocLai(dt); else if (gen && !lai) { try { const k = gen.next(dt); if (k.done) { if (!r.i) { r.dang = null; r.viec = ''; const f = r.xong; r.xong = null; f?.(null); } else r.nen = null; } } catch (e) { if (!(e instanceof Loi) || r.i) throw e; r.dang = null; r.viec = ''; r.v = r.w = 0; r.duong = null; r.mon = null; r.pose = { ...r.nghi }; const f = r.xong; r.xong = null; f?.(e.message); } }
       else if (!r.i && r.cmd) { if (this.t - r.cmdT > .5) { r.v = r.w = 0; r.cmd = null; } else r.chay(r.cmd.v, r.cmd.w, dt); }
-      if (!r.i && r.khopDat && !r.dang) for (const k in r.khopDat) { const d = r.khopDat[k] - r.pose[k], m = (k === 'nang' ? 120 : 90) * dt; r.pose[k] += kep(d, -m, m); }
+      if (!lai && !r.i && r.phu && !r.dang && r.phu.next(dt).done) r.phu = null;
+      if (!r.i && r.khopDat && !r.dang && !r.phu) for (const k in r.khopDat) { const d = r.khopDat[k] - r.pose[k], m = (k === 'nang' ? 120 : 90) * dt; r.pose[k] += kep(d, -m, m); }
       if (r.sac) r.pin = Math.min(100, r.pin + dt * 1.2 * this.nhanh); } }
 }
 // lidar 2D: 180 tia quanh robot, tính trên thân cây và hộp

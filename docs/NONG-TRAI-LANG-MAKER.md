@@ -1,8 +1,33 @@
 # Nông trại 3D Làng Maker
 
-Một nông trại 52 × 40 m trên trình duyệt, có nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc và năm robot VIA C bản phổ biến đang làm việc. Robot có vòng đỏ dưới chân ở sân làng là của người học.
+Một nông trại 52 × 40 m trên trình duyệt, có nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc, gian trưng bày Blue Silk, quầy lưu niệm và sáu robot VIA C: năm robot bản phổ biến, một VIA C Full (v0.4, hai tay, thân gập). Robot có vòng đỏ dưới chân ở sân làng là của người học.
 
 ![Toàn cảnh nông trại](images/nong-trai/toan-canh.jpg)
+
+## Tự động hoặc lái tay
+
+Bấm **Lái tay robot**, chọn một trong sáu robot, rồi chọn **Tự động** hoặc **Lái tay**. Cũng có thể bấm thẳng vào robot trong cảnh.
+
+| Phím | Việc |
+| --- | --- |
+| Mũi tên hoặc W A S D | Tiến, lùi, quay |
+| 1 đến 6 | Đổi robot |
+| E | Làm việc ở chỗ đang đứng: hái lá, bắt sâu, tỉa hoa, khám cây... |
+| Esc | Thôi lái, robot tự làm tiếp |
+
+Điện thoại có nút bấm thay phím. Khi lái tay robot chạy nhanh gấp 3 robot thật. Robot đang được lái không tính điểm bài.
+
+![Lái tay VIA C Full trong vườn mai](images/nong-trai/lai-tay.jpg)
+
+## Nhà tằm, Blue Silk và quầy lưu niệm
+
+![Nhà tằm](images/nong-trai/nha-tam.jpg)
+
+Con tằm có đủ đầu, ba đôi chân ngực, bốn đôi chân bụng, chân đuôi và sừng đuôi, vẽ to hơn thật để dễ nhìn. Gian Blue Silk trưng bày 10 sản phẩm và tư liệu của đội, bấm số để đọc. Quầy lưu niệm có VIA C mini cao 20 cm; vỏ hộp chỉ là minh họa.
+
+![Gian Blue Silk](images/nong-trai/blue-silk.jpg)
+
+![Quầy lưu niệm](images/nong-trai/luu-niem.jpg)
 
 ## Ba cách lập trình, cùng một bộ lệnh
 
@@ -64,7 +89,8 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 
 - 7 bài nhiệm vụ chạy đạt bằng khối ThingBlock, bằng mã Python và mã C++ do trang sinh ra, không va chạm. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
-- Robot nền chạy liên tục 50 phút giả lập không kẹt; robot vườn hoa có 10 lần chạm vật cản nhẹ.
+- Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Sau khi thêm các khu mới, 7 bài khối đạt lại; qua ROS 2 thử lại bài 1 và 7.
+- Ở bản năm robot, robot nền chạy liên tục 50 phút giả lập không kẹt; robot vườn hoa có 10 lần chạm vật cản nhẹ.
 
 ## Giới hạn
 
@@ -75,6 +101,6 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 
 ## Mã nguồn
 
-`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`.
+`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`. `full.json` (VIA C Full) và `mini.json` (VIA C mini) sinh bằng `tools/nong_trai/pack_full_mini.py` từ lưới 3D của dự án, chưa có trong repo. Nhà tằm ở `tam.js`, gian trưng bày và quầy lưu niệm ở `gian.js`.
 
-Vùng khối ThingBlock nằm ở `sim/nong_trai/thingblock/` (Apache 2.0, giữ nguyên giấy phép gốc); cập nhật bằng `tools/nong_trai/dong_goi_thingblock.sh`. `sinh_ma.js` đổi khối thành Python và C++. Logo trong `sim/nong_trai/logo/` là ảnh gốc thu nhỏ của Làng Maker, Maker Việt và ThingEdu; logo thuộc về các đơn vị đó, không theo giấy phép của mã nguồn.
+Vùng khối ThingBlock nằm ở `sim/nong_trai/thingblock/` (Apache 2.0, giữ nguyên giấy phép gốc); cập nhật bằng `tools/nong_trai/dong_goi_thingblock.sh`. `sinh_ma.js` đổi khối thành Python và C++. Logo trong `sim/nong_trai/logo/` là ảnh gốc thu nhỏ của Làng Maker, Maker Việt và ThingEdu; huy hiệu Blue Silk là của đội Blue Silk; logo thuộc về các đơn vị đó, không theo giấy phép của mã nguồn.

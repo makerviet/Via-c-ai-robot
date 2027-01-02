@@ -7,7 +7,7 @@ import { LENH, DK, SO } from './mo_phong.js';
 // ---------- gói khối VIA C (cùng dạng manifest, blocks, toolbox với gói ngoại vi của ThingBlock) ----------
 const MAU = '#C8322B', DAU = '#9E241E';
 const so = (v, loai = 'math_number') => ({ shadow: { type: loai, fields: { NUM: v } } });
-const lenh = Object.entries(LENH).filter(([op]) => op !== 'doi'); // “đợi” đã có sẵn trong nhóm Điều khiển của ThingBlock
+const lenh = Object.entries(LENH).filter(([op]) => op !== 'doi' && !LENH[op].an); // “đợi” đã có sẵn trong nhóm Điều khiển của ThingBlock
 function registerBlocks(Blockly) {
   const dinhNghia = (type, json) => { Blockly.Blocks[type] = { init() { this.jsonInit({ colour: MAU, ...json }); } }; };
   for (const [op, l] of lenh) {

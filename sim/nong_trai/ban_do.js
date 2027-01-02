@@ -12,6 +12,8 @@ export const VUON = [
   vuon('chanh', 'Vườn chanh', 'chanh', 15.9, 5, 1.9, -17.2, -4.9, 1.3, 0.72, { tan: 0.34, goc: 0.05 }),
 ];
 export const NHA_TAM = { x0: 4, x1: 14, y0: 5, y1: 13, loi: [7.5, 10.5], ke: [6, 9, 12], keX: [5.5, 13], sau: 0.9, tang: [0.42, 0.78, 1.14] };
+export const GIAN_LUA = { x0: 4.6, x1: 13.4, y0: 1.75, y1: 4.92 }; // gian trưng bày Blue Silk, liền tường nam nhà tằm
+export const QUA = { x0: 4.6, x1: 9.2, y0: 16.7, y1: 18.9 }; // quầy lưu niệm cạnh xưởng
 export const XUONG = { x0: -2.8, x1: 2.8, y0: 15.2, y1: 19 };
 export const AO = { x: 20.3, y: 13.6, rx: 4.6, ry: 4.2 };
 export const U_PHAN = { x0: 10.6, x1: 14, y0: 15.6, y1: 17.2 };
@@ -30,6 +32,7 @@ export const VATCAN = [
   hop(N.x0 - .08, N.y0, N.x0 + .08, N.loi[0] - cua), hop(N.x0 - .08, N.loi[0] + cua, N.x0 + .08, N.loi[1] - cua), hop(N.x0 - .08, N.loi[1] + cua, N.x0 + .08, N.y1),
   hop(XUONG.x0, XUONG.y0, XUONG.x1, XUONG.y1), hop(U_PHAN.x0, U_PHAN.y0, U_PHAN.x1, U_PHAN.y1), hop(AO.x - AO.rx, AO.y - AO.ry, AO.x + AO.rx, AO.y + AO.ry),
   ...TRAM.flatMap(t => [hop(t.x - .32, t.y + .3, t.x + .32, t.y + .62), hop(t.x - .5, t.y - .42, t.x - .42, t.y + .6), hop(t.x + .42, t.y - .42, t.x + .5, t.y + .6)]),
+  hop(GIAN_LUA.x0 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x0 + .05, GIAN_LUA.y1), hop(GIAN_LUA.x1 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x1 + .05, GIAN_LUA.y1), hop(5, 4.05, 13.1, GIAN_LUA.y1), hop(5.65, 2.35, 6.95, 3.25), hop(8.5, 2.35, 9.5, 3.15), hop(11.2, 2.35, 12.2, 3.15), hop(QUA.x0, QUA.y0, QUA.x1, QUA.y1), hop(13.25, 5.2, 13.9, 5.8), hop(13.25, 12.2, 13.9, 12.8), hop(4.2, 12.25, 4.7, 12.8),
   hop(-2.3, -19.7, -1.5, -18.9), hop(1.5, -19.7, 2.3, -18.9),
 ];
 // Địa điểm có tên: dùng chung cho khối lệnh, Python và C++.

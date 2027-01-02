@@ -40,12 +40,14 @@ export const HANG = VUON.flatMap(v => v.hang.map((x, i) => ({ vuon: v.id, i, x, 
 export const cayCua = v => v.hang.flatMap((x, h) => Array.from({ length: Math.floor((v.y1 - v.y0) / v.buoc + 1e-6) + 1 }, (_, k) => ({ x, y: v.y0 + k * v.buoc, h, k })));
 
 const hop = (x0, y0, x1, y1) => ({ x0, y0, x1, y1 });
+// cây cau [x, y, cao], chum nước, giếng: vừa để vẽ, vừa để chặn đường đi
+export const CAU = [[-3.9, 19.8, 6.2], [3.9, 19.6, 6.8], [15.2, 19.6, 6], [16.3, 18.7, 7.2], [25.4, 8, 6.4], [25.2, 18.8, 7], [-3.2, -19.6, 5.6], [3.2, -19.6, 5.9], [14.2, 3.2, 5.4], [28.4, 17.6, 6.8], [31.6, 18.2, 6], [28.6, -14.2, 6.4], [32, -16, 5.8], [39, -15.4, 6.6], [42.6, -16.4, 6], [-28.2, 18.2, 6.2], [-28.4, -17, 6.6], [-40.9, 7.4, 5.8], [-40.9, -7, 6.1], [-51.2, 7.4, 6.8], [-51.2, -6.4, 7]], CHUM = [[3.4, 14.2], [-3.2, 14.4], [3.3, 13.2]], GIENG = { x: -2.9, y: -4.4, r: .75 };
 const N = NHA_TAM, cua = 0.85;
 export const VATCAN = [
   ...N.ke.map(y => hop(N.keX[0], y - N.sau / 2, N.keX[1], y + N.sau / 2)),
   hop(N.x0, N.y0 - .08, N.x1, N.y0 + .08), hop(N.x0, N.y1 - .08, N.x1, N.y1 + .08), hop(N.x1 - .08, N.y0, N.x1 + .08, N.y1),
   hop(N.x0 - .08, N.y0, N.x0 + .08, N.loi[0] - cua), hop(N.x0 - .08, N.loi[0] + cua, N.x0 + .08, N.loi[1] - cua), hop(N.x0 - .08, N.loi[1] + cua, N.x0 + .08, N.y1),
-  hop(XUONG.x0, XUONG.y0, XUONG.x1, XUONG.y1), hop(U_PHAN.x0, U_PHAN.y0, U_PHAN.x1, U_PHAN.y1), hop(AO.x - AO.rx, AO.y - AO.ry, AO.x + AO.rx, AO.y + AO.ry),
+  ...(X => { const t = .12, c = .85; return [hop(X.x0, X.y1 - .78, X.x1, X.y1), hop(X.x0, X.y0, X.x0 + t, X.y1), hop(X.x1 - t, X.y0, X.x1, X.y1), hop(X.x0, X.y0, -c, X.y0 + t), hop(c, X.y0, X.x1, X.y0 + t), ...[-1, 1].flatMap(s => [hop(Math.min(s * c, s * (c + .1)), X.y0 - .8, Math.max(s * c, s * (c + .1)), X.y0), hop(Math.min(s * X.x1, s * (X.x1 - .5)), 15.58, Math.max(s * X.x1, s * (X.x1 - .5)), 17.12)]), ...[-1.75, 0, 1.75].map(x => hop(x - .33, 17.15, x + .33, 17.8))]; })(XUONG), hop(U_PHAN.x0, U_PHAN.y0, U_PHAN.x1, U_PHAN.y1), hop(AO.x - AO.rx, AO.y - AO.ry, AO.x + AO.rx, AO.y + AO.ry),
   ...TRAM.flatMap(t => [hop(t.x - .32, t.y + .3, t.x + .32, t.y + .62), hop(t.x - .5, t.y - .42, t.x - .42, t.y + .6), hop(t.x + .42, t.y - .42, t.x + .5, t.y + .6)]),
   hop(GIAN_LUA.x0 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x0 + .05, GIAN_LUA.y1), hop(GIAN_LUA.x1 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x1 + .05, GIAN_LUA.y1), hop(5, 4.05, 13.1, GIAN_LUA.y1), hop(5.65, 2.35, 6.95, 3.25), hop(8.5, 2.35, 9.5, 3.15), hop(11.2, 2.35, 12.2, 3.15), hop(QUA.x0, QUA.y0, QUA.x1, QUA.y1), hop(13.25, 5.2, 13.9, 5.8), hop(13.25, 12.2, 13.9, 12.8), hop(4.2, 12.25, 4.7, 12.8),
   hop(CHUONG.x0, CHUONG.y0, CHUONG.x1, CHUONG.y1), hop(BOM.x - .5, BOM.y - .4, BOM.x + .5, BOM.y + .4),
@@ -55,6 +57,9 @@ export const VATCAN = [
   ...(p => { const c = (p.y0 + p.y1) / 2; return [hop(p.x0, p.y0, p.x1, p.y0 + .14), hop(p.x0, p.y1 - .14, p.x1, p.y1), hop(p.x1 - 1, p.y0, p.x1, p.y1), hop(p.x0, p.y0, p.x0 + .14, c - .85), hop(p.x0, c + .85, p.x0 + .14, p.y1), ...[-2.5, 2.5].map(s => hop((p.x0 + p.x1) / 2 - 1.85, c + s - .86, (p.x0 + p.x1) / 2 - .5, c + s + .86))]; })(PHO.lab),
   ...THI_NGHIEM.tram.map(t => hop(t.x0, t.y0, t.x1, t.y1)), ...BE_CHO.map(b => hop(b.x - b.w / 2, b.y - b.d / 2, b.x + b.w / 2, b.y + b.d / 2)), ...[-1.75, 1.75].map(y => hop(-27.75, y - .12, -27.5, y + .12)),
   hop(-2.3, -19.7, -1.5, -18.9), hop(1.5, -19.7, 2.3, -18.9),
+  ...CAU.map(([x, y]) => hop(x - .1, y - .1, x + .1, y + .1)), ...CHUM.map(([x, y]) => hop(x - .3, y - .3, x + .3, y + .3)), ...[-2.3, 2.3].map(x => hop(x - .07, XUONG.y0 - .69, x + .07, XUONG.y0 - .55)),
+  hop(DAT.x0, -19.8, -2.3, -19), hop(2.3, -19.8, DAT.x1, -19), // hàng rào phía nam
+  ...[-41.2, -35, -30.5].flatMap(x => [-1.6, 1.6].map(y => hop(x - .1, y - .1, x + .1, y + .1))), hop(-36.6, 2.6, -36.5, 4.9), ...[4.6, 13.4].map(x => hop(x - .1, 1.75, x + .1, 1.95)), // cột, vách khu năng lượng; cột gian lụa
 ];
 // Địa điểm có tên: dùng chung cho khối lệnh, Python và C++.
 export const DIEM = { san: { ten: 'sân làng', x: 0, y: 0 }, nha_tam_1: { ten: 'nhà tằm, lối 1', x: 5.4, y: N.loi[0], t: 0 }, nha_tam_2: { ten: 'nhà tằm, lối 2', x: 5.4, y: N.loi[1], t: 0 }, u_phan: { ten: 'chỗ ủ phân', x: 12.3, y: 14.5, t: Math.PI / 2 }, xuong: { ten: 'xưởng Maker', x: 0, y: 13.6, t: Math.PI / 2 }, cong: { ten: 'cổng làng', x: 0, y: -17.4, t: Math.PI / 2 }, san_ftc: { ten: 'sân FTC', x: 34, y: 11, t: Math.PI }, san_fanroc: { ten: 'sân FANROC', x: 34, y: 4.35, t: Math.PI }, lab_in_3d: { ten: 'lab in 3D', x: 40.6, y: -8.1, t: 0 }, khu_nang_luong: { ten: 'nhà trữ điện', x: -41.6, y: 0, t: Math.PI }, tram_nang: { ten: 'trạm đón nắng', x: -38.2, y: 14.25, t: 0 }, doi_gio: { ten: 'đồi gió', x: -41.2, y: 14, t: Math.PI }, guong_nuoc: { ten: 'guồng nước', x: -41.2, y: -13, t: Math.PI } };
@@ -68,6 +73,7 @@ const cachHop = (o, x, y) => Math.hypot(Math.max(o.x0 - x, 0, x - o.x1), Math.ma
 export function cachVat(x, y) { // khoảng cách từ điểm tới vật cản gần nhất
   let d = Math.min(x - DAT.x0, DAT.x1 - x, y - DAT.y0, DAT.y1 - y);
   for (const o of VATCAN) d = Math.min(d, cachHop(o, x, y));
+  d = Math.min(d, Math.hypot(x - GIENG.x, y - GIENG.y) - GIENG.r);
   for (const v of VUON) { if (y < v.y0 - 1 || y > v.y1 + 1) continue; for (const h of v.hang) if (Math.abs(h - x) < 1) d = Math.min(d, Math.hypot(h - x, Math.max(v.y0 - y, 0, y - v.y1)) - v.goc - .06); }
   return d;
 }

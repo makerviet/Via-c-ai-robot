@@ -133,7 +133,7 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
 - Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Tay cầm mới thử bằng tín hiệu giả lập, chưa cắm tay cầm thật.
 - Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 8 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
-- Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng khoảng 40 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
+- Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng trong 10 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
 
 ## Giới hạn
 

@@ -58,7 +58,7 @@ function fanroc(scene) {
 
 // ---------- nhà vỏ ----------
 function voNha(scene, k, ten, tuong, mauBien) { const g = nhom(scene, k), P = PHO[k], w = P.y1 - P.y0 - .8, d = P.x1 - P.x0 - .8, h = 2.6; o(g, B(w + .5, .14, d + .5), '#b9b1a0', 0, .07); o(g, B(w, h, d), tuong, 0, .1 + h / 2); maiHai(scene, P.x0 + .4, P.x1 - .4, P.y0 + .4, P.y1 - .4, h + .05, 1.3, ngoi([5, 2.2]), .55);
-  for (const x of [-w * .31, w * .31]) { o(g, B(1.25, 1.1, .06), '#6d4b31', x, 1.45, d / 2 + .01); o(g, B(1.1, .95, .07), std({ color: '#2f5a55', roughness: .15 }), x, 1.45, d / 2 + .02); o(g, B(.05, .95, .08), '#6d4b31', x, 1.45, d / 2 + .03); } o(g, B(1.5, 2, .07), '#7a5232', 0, 1.14, d / 2 + .01); o(g, B(.04, 2, .09), '#4f351f', 0, 1.14, d / 2 + .02); bangTen(g, ten, mauBien, '#ffffff', 2.9, 2.5, d / 2 + .16); return g; }
+  for (const x of [-w * .31, w * .31]) { o(g, B(1.25, 1.1, .06), '#6d4b31', x, 1.45, d / 2 + .01); o(g, B(1.1, .95, .07), std({ color: '#2f5a55', roughness: .15 }), x, 1.45, d / 2 + .02); o(g, B(.05, .95, .08), '#6d4b31', x, 1.45, d / 2 + .03); } o(g, B(1.5, 2, .07), '#7a5232', 0, 1.14, d / 2 + .01); o(g, B(.04, 2, .09), '#4f351f', 0, 1.14, d / 2 + .02); bangTen(g, ten, mauBien, '#ffffff', 2.9, 2.5, d / 2 + .16); const b = o(g, B(1.5, .42, .04), '#6d4b31', 0, 1.35, d / 2 + .09); b.material = [...Array(4).fill(mat('#6d4b31')), bien('ĐANG DỰNG BÊN TRONG', '#f6c728', '#17351f', 1200, 336, `800 92px ${FONT}`), mat('#6d4b31')]; return g; }
 export function dungPho(scene, mini, ct) {
   const F = ftc(scene), N = fanroc(scene); voNha(scene, 'go', 'XƯỞNG GỖ', '#e7d3a6', '#7a4a26'); voNha(scene, 'dientu', 'XƯỞNG ĐIỆN TỬ', '#dfe7ea', '#1f4fa8');
   const lab = labIn3D(scene, nhom(scene, 'lab'), mini, ct);

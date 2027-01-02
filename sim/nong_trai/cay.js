@@ -6,15 +6,18 @@ import { VUON, cayCua } from './ban_do.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, Q = THREE.Quaternion, UP = new V3(0, 1, 0);
 export const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const GIO = { value: 0 };
-export const dung = (m, amp) => { m.onBeforeCompile = s => { s.uniforms.uT = GIO; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+export const dung = (m, amp) => { const uLon = m.userData.uLon = { value: 1 }; m.onBeforeCompile = s => { s.uniforms.uT = GIO; s.uniforms.uLon = uLon; s.vertexShader = 'uniform float uT, uLon;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
 #ifdef USE_INSTANCING
- vec3 ip=instanceMatrix[3].xyz; float ph=ip.x*1.7+ip.z*1.3; float k=${amp.toFixed(3)}*length(position)*(sin(uT*1.6+ph)+.5*sin(uT*3.7+ph*2.7)); transformed+=vec3(k*.6,k*.5,k*.4);
+ transformed*=uLon; vec3 ip=instanceMatrix[3].xyz; float ph=ip.x*1.7+ip.z*1.3; float k=${amp.toFixed(3)}*length(position)*(sin(uT*1.6+ph)+.5*sin(uT*3.7+ph*2.7)); transformed+=vec3(k*.6,k*.5,k*.4);
 #endif`); }; return m; };
 export class Tui { // gom nhiều bản sao thành một InstancedMesh
-  constructor(g, m, bong = true) { this.g = g; this.m = m; this.bong = bong; this.i = []; }
+  constructor(g, m, bong = true) { this.g = g; this.m = m; this.bong = bong; this.i = []; this.p = null; }
+  // tron: xếp ngẫu nhiên, để nhìn từ xa chỉ cần vẽ một phần lá (vẽ to hơn một chút) mà cây vẫn đủ dáng
+  tron() { const r = rng(77), n = this.i.length, p = this.p = Uint32Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; } return this; }
+  ve(f) { if (!this.p) return; this.im.count = Math.ceil(this.i.length * f); this.m.userData.uLon.value = Math.min(1.7, 1 / Math.sqrt(f)); }
   add(m, c) { this.i.push([m, c]); return this.i.length - 1; }
-  xong(cha) { if (!this.i.length) return this; const im = this.im = new THREE.InstancedMesh(this.g, this.m, this.i.length), c = new THREE.Color(); this.i.forEach(([m, k], n) => { im.setMatrixAt(n, m); if (k !== undefined) im.setColorAt(n, c.set(k)); }); im.castShadow = this.bong; im.receiveShadow = true; im.computeBoundingSphere(); cha.add(im); return this; }
-  hien(n, co) { this.im.setMatrixAt(n, co ? this.i[n][0] : KHONG); this.im.instanceMatrix.needsUpdate = true; }
+  xong(cha) { if (!this.i.length) return this; const im = this.im = new THREE.InstancedMesh(this.g, this.m, this.i.length), c = new THREE.Color(); this.i.forEach(([m, k], i) => { const n = this.p ? this.p[i] : i; im.setMatrixAt(n, m); if (k !== undefined) im.setColorAt(n, c.set(k)); }); im.castShadow = this.bong; im.receiveShadow = true; im.computeBoundingSphere(); cha.add(im); return this; }
+  hien(n, co) { this.im.setMatrixAt(this.p ? this.p[n] : n, co ? this.i[n][0] : KHONG); this.im.instanceMatrix.needsUpdate = true; }
 }
 const KHONG = new M4().makeScale(0, 0, 0);
 const geo = (P, I, C) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P.flat(), 3)); if (C) g.setAttribute('color', new THREE.Float32BufferAttribute(C.flat(), 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
@@ -37,7 +40,7 @@ export function trongCay(scene) {
   const vuon = {}; const tim = (x, y, z, q, s) => new M4().compose(new V3(x, y, z), q, new V3(s, s, s));
   for (const v of VUON) {
     const g = new THREE.Group(); scene.add(g); const T = { go: new Tui(TRU, std({ roughness: .95 })) }, cay = [], add = (t, m, c) => T[t].add(m, c);
-    if (v.id === 'dau') { T.la = new Tui(la(.42, .22, .58), LA()); T.qua = new Tui(TRON, std({ roughness: .4 }), false); }
+    if (v.id === 'dau') { T.la = new Tui(la(.42, .22, .58), LA()); T.qua = new Tui(new THREE.IcosahedronGeometry(1, 0), std({ roughness: .4 }), false); }
     if (v.id === 'chanh') { T.loi = new Tui(TRON, std()); T.la = new Tui(la(.26, .3, .66), LA({ roughness: .36 })); T.qua = new Tui(QUA, std({ roughness: .4 })); }
     if (v.id === 'hong') { T.la = new Tui(la(.34, .3, .62), LA()); T.hoa = new Tui(hong, HOA()); T.tan = new Tui(hong, HOA()); }
     if (v.id === 'dao') { T.la = new Tui(la(.15, .3, .66), LA()); T.hoa = new Tui(hoa(5, .34, .28, [1, .82, .4], 2), HOA()); T.nu = new Tui(TRON, std(), false); }
@@ -50,7 +53,7 @@ export function trongCay(scene) {
       if (v.id === 'dao' || v.id === 'mai') { const dao = v.id === 'dao', { S, D } = canh(r, v.id), h = Math.max(...S.map(s => s[1][1])), f = v.cao * (.92 + r() * .12) / h, Z = a => a.map(x => x * f); for (const s of S) add('go', W(tru(Z(s[0]), Z(s[1]), s[2], s[3])), dao ? '#5b4236' : '#6f5f4c'); for (const [p, u] of D) { const o = p.clone().multiplyScalar(f), a = r() * 6.28, d = new V3(Math.cos(a), r() * .9 - .1, Math.sin(a)).addScaledVector(u, .3).normalize(), e = o.clone().addScaledVector(d, .012); if (r() < .86) k.hoa.push(add('hoa', W(tim(e.x, e.y, e.z, huong(d, r() * 6), (dao ? .033 : .04) + r() * .01)), dao ? sac(['#f06a92', '#f58bab', '#ea4d7c'][Math.floor(r() * 3)], r) : sac(['#ffdd2e', '#ffe65c', '#ffd21a'][Math.floor(r() * 3)], r, .04))); for (let j = 0; j < (dao ? 2 : 2); j++) { const b = r() * 6.28; k.la.push(add('la', W(tim(o.x, o.y, o.z, huong(new V3(Math.cos(b), .1 + r() * .7 - (dao ? .3 : 0), Math.sin(b)).addScaledVector(u, .5), r() * 6), dao ? .13 + r() * .04 : .1 + r() * .035)), sac(dao ? '#5d8f3a' : '#4f8a37', r))); } k.nu.push(add('nu', W(new M4().compose(e, new Q(), new V3(.011, .014, .011))), dao ? '#d8517a' : '#b9c74a')); } }
       cay.push(k);
     });
-    for (const t of Object.values(T)) t.xong(g); vuon[v.id] = { ...v, g, T, cay };
+    for (const t of Object.values(T)) { if (t.m.userData.uLon) t.tron(); t.xong(g); } vuon[v.id] = { ...v, g, T, cay };
   }
   // sâu xanh bám trên chanh và hồng
   const sg = new THREE.CapsuleGeometry(.011, .05, 3, 8); sg.rotateZ(Math.PI / 2); const sau = new Tui(sg, std({ roughness: .5, emissive: '#3c5a00', emissiveIntensity: .5 })), r = rng(5); const S = [];
@@ -58,6 +61,8 @@ export function trongCay(scene) {
     const X = new V3(), Y = new V3(), Z = new V3(); M.extractBasis(X, Y, Z); X.normalize(); Y.normalize(); Z.normalize(); if (Z.y < 0) { Z.negate(); X.negate(); } O.set(0, .5, .05).applyMatrix4(M).addScaledVector(Z, .012); Object.assign(p, { x: O.x, y: -O.z, z: O.y }); const s = { ...p, cay: c, con: true, i: sau.add(new M4().makeBasis(Y, Z, new V3().crossVectors(Y, Z)).scale(new V3(1.3, 1.3, 1.3)).setPosition(O), '#9ed22f') }; c.sau = s; S.push(s); } }
   sau.xong(scene);
   const V = { vuon, sau: S, muaTet: true,
+    // càng xa vườn càng vẽ ít lá; phan: phần lá giữ lại của mức hình đang chọn
+    nhin(cam, phan) { for (const v of Object.values(vuon)) { const x = Math.max(v.hang[0] - cam.position.x, 0, cam.position.x - v.hang.at(-1)), y = Math.max(v.y0 + cam.position.z, 0, -cam.position.z - v.y1), d = Math.hypot(x, y, cam.position.y * .8), f = Math.max(.3, Math.min(1, 1.1 - (d - 5) / 24)) * phan; if (Math.abs(f - (v.f ?? 9)) < .015) continue; v.f = f; for (const t of Object.values(v.T)) t.ve(f); } },
     datMua(tet) { V.muaTet = tet; for (const id of ['dao', 'mai']) { const { T } = vuon[id]; T.hoa.im.visible = tet; T.nu.im.visible = !tet; T.la.im.visible = !tet; } },
     haiLa(c, n) { const t = vuon[c.vuon].T.la; const con = c.la.filter(i => i >= 0).slice(-n); for (const i of con) { t.hien(i, false); c.la[c.la.indexOf(i)] = -1 - i; } c.daHai += con.length; return con.length; },
     conLa: c => c.la.reduce((s, i) => s + (i >= 0), 0), batSau(s) { s.con = false; sau.hien(s.i, false); }, hienSau(s) { sau.hien(s.i, true); }, tiaHoa(c) { const n = c.tan.length; for (const i of c.tan) vuon.hong.T.tan.hien(i, false); c.tanCat = c.tan; c.tan = []; return n; },

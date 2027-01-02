@@ -15,6 +15,8 @@ Bấm **Lái tay robot**, chọn một trong sáu robot, rồi chọn **Tự đ�
 | E | Làm việc ở chỗ đang đứng: hái lá, bắt sâu, tỉa hoa, khám cây... |
 | Esc | Thôi lái, robot tự làm tiếp |
 
+Muốn nhìn cảnh rộng hơn thì bấm **Thu gọn** trên bảng lái và **Ẩn menu** ở mép phải; bàn phím và tay cầm vẫn lái được.
+
 Điện thoại có nút bấm thay phím. Khi lái tay robot chạy nhanh gấp 3 robot thật. Robot đang được lái không tính điểm bài.
 
 ![Lái tay VIA C Full trong vườn mai](images/nong-trai/lai-tay.jpg)
@@ -30,6 +32,22 @@ Cắm tay cầm vào máy tính rồi bấm một nút bất kỳ là dùng đư
 | Start | Bắt đầu lái |
 
 Robot không đi xuyên nhau: thấy robot khác phía trước thì dừng chờ, nhường đường hoặc tìm lối vòng. Lái tay cũng bị chặn lại như vậy.
+
+## Chạy mượt trên máy yếu
+
+Trang chỉ cần Chrome hoặc Edge, không phải cài gì. Mục **Hình ảnh** ở đầu thẻ Tham quan có ba mức Nhẹ, Vừa, Đẹp và nút **Tự chọn** (mặc định): trang tự đo số hình mỗi giây, chậm thì hạ một mức, máy chạy đều 30 giây thì thử nâng lại một lần.
+
+| | Trước | Nay, mức Đẹp | Nay, mức Nhẹ |
+| --- | --- | --- | --- |
+| Lệnh vẽ trung bình mỗi khung, nhìn toàn cảnh | khoảng 3.200 | khoảng 580 | khoảng 460 |
+| Lệnh vẽ trung bình mỗi khung, trong vườn dâu | khoảng 980 | khoảng 310 | khoảng 190 |
+| Tam giác trung bình mỗi khung, nhìn toàn cảnh | khoảng 3,5 triệu | khoảng 2,1 triệu | khoảng 1,5 triệu |
+
+Cách làm nằm ở `muot.js`: gom đồ đứng yên cùng vật liệu thành ít lưới (khối nào bị dời, ẩn, đổi màu thì tự tách ra), bỏ món quá nhỏ ở xa. `cay.js` vẽ bớt lá khi nhìn từ xa. Số trên đếm bằng trình duyệt thử; số hình mỗi giây trên từng loại máy thật chưa đo.
+
+## Vào nhà và vật cản
+
+Xưởng Maker có cửa mở, bên trong có bàn thợ, kệ đồ và robot ở ba chặng lắp (`xuong.js`). Xưởng gỗ và xưởng điện tử mới có vỏ, treo bảng “Đang dựng bên trong”. Giếng, chum nước, cây cau, cột, hàng rào phía nam và robot đều chặn người đi bộ; danh sách ở `VATCAN` trong `ban_do.js`.
 
 ## Vườn thông minh và vòng Vườn – Ao – Chuồng
 
@@ -174,7 +192,7 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 - 9 bài nhiệm vụ chạy đạt bằng khối ThingBlock, không va chạm. Bản hiện tại thử lại qua ROS 2, cả Python và C++, với bài 1, 8 và 9; các bài 2 đến 7 đã đạt qua ROS 2 ở bản trước. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
 - Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Tay cầm mới thử bằng tín hiệu giả lập, chưa cắm tay cầm thật.
-- Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 19 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
+- Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 27 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
 - Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng trong 10 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
 
 - Khu thí nghiệm năng lượng: đã thử đủ sáu thí nghiệm, lắp cả sáu món ra vườn và chạy thử sáu cách cho ngày không điện lưới. Chín bài lập trình chạy lại đạt trên trình duyệt, không va chạm; bài 1, 8, 9 chạy lại đạt qua ROS 2 trên đất mới. Chưa thử trên điện thoại thật và chưa thử với trẻ em.

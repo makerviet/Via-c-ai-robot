@@ -9,7 +9,7 @@ Bấm **Đi bộ trong làng** trên trang nông trại 3D.
 
 ![Thay đồ](images/nong-trai/phong-cach.jpg)
 
-**Thay đồ** làm theo cách của BlueSilk VR: mỗi mục một nút, bấm là sang lựa chọn kế tiếp, nhân vật mặc thử ngay. **Nhảy** bằng phím cách hoặc nút "Nhảy"; nhảy chưa giúp vượt qua hàng rào hay đồ vật.
+**Thay đồ** làm theo cách của BlueSilk VR: mỗi mục một nút, bấm là sang lựa chọn kế tiếp, nhân vật mặc thử ngay. **Nhảy** bằng phím cách hoặc nút "Nhảy"; nhảy lên và qua được hàng rào dâm bụt phía nam và rào sân gà. Nhà, cột, cây, giếng, ao, bảng hiệu và robot vẫn chặn. Robot không nhảy, với robot rào vẫn là vật cản.
 
 ## Ai nghe được ai
 

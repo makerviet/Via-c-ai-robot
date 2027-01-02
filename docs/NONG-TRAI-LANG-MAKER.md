@@ -47,7 +47,7 @@ Cách làm nằm ở `muot.js`: gom đồ đứng yên cùng vật liệu thành
 
 ## Vào nhà và vật cản
 
-Xưởng Maker có cửa mở, bên trong có bàn thợ, kệ đồ và robot ở ba chặng lắp (`xuong.js`). Xưởng gỗ và xưởng điện tử mới có vỏ, treo bảng “Đang dựng bên trong”. Giếng, chum nước, cây cau, cột, hàng rào phía nam và robot đều chặn người đi bộ; danh sách ở `VATCAN` trong `ban_do.js`.
+Xưởng Maker có cửa mở, bên trong có bàn thợ, kệ đồ và robot ở ba chặng lắp (`xuong.js`). Xưởng gỗ, xưởng điện tử và xưởng cơ khí cũng vào được, mỗi xưởng là một phòng lab sáu trạm (`xuong_lab.js`, khung phòng ở `vo_lab.js`): xưởng gỗ làm hộp đựng lá dâu, xưởng điện tử làm cảm biến nhà tằm cắm ThingBot, xưởng cơ khí làm trụ nhôm nâng tay robot. Chọn sai thì hỏng ở trạm sau và được chỉ về trạm cần sửa; chọn không an toàn thì máy không chạy. Bộ máy là đề xuất, chờ danh sách máy thật của xưởng. Giếng, chum nước, cây cau, cột, hàng rào phía nam và robot đều chặn người đi bộ; danh sách ở `VATCAN` trong `ban_do.js`.
 
 ## Vườn thông minh và vòng Vườn – Ao – Chuồng
 
@@ -115,11 +115,13 @@ Mỗi trạm là một phần ghép riêng, có cỡ rút gọn và danh sách v
 | Sân FTC | Sân cỡ thật, nút mở phần mềm Tre Việt |
 | Sân và xưởng FANROC | Sân cỡ thật, nút mở phần mềm TiFa |
 | Lab in 3D | Sáu trạm thực hành: chọn chi tiết, cắt lớp, in, làm sạch, đo, lắp |
-| Xưởng gỗ, xưởng điện tử | Mới dựng vỏ nhà |
+| Xưởng gỗ, điện tử, cơ khí | Đã có sáu trạm mỗi xưởng; bộ máy là đề xuất, chưa theo máy thật |
 
 ![Phố Xưởng](images/nong-trai/pho-xuong.jpg)
 
 ![Máy in trong Lab in 3D](images/nong-trai/lab-in-3d.jpg)
+
+![Ba xưởng gỗ, điện tử, cơ khí](images/nong-trai/ba-xuong-lab.jpg)
 
 ## Nhà tằm, Blue Silk và quầy lưu niệm
 

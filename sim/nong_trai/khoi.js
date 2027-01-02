@@ -65,10 +65,11 @@ function doc(b) {
 
 // ---------- bài mẫu (chương trình) thành khối ----------
 const KHOI = { lap: 'control_repeat', mai: 'control_forever', neu: 'control_if', den_khi: 'control_repeat_until', trong_khi: 'control_while', cho_den: 'control_wait_until', doi: 'control_wait' };
+const khoiBieu = v => { if (typeof v === 'string') return { type: 'viaC_' + v }; const [t, [, a, b]] = Object.entries(HAI).find(([, h]) => h[0] === v.p), o = x => typeof x === 'number' ? so(x) : { block: khoiBieu(x) }; return { type: t, inputs: { [a]: o(v.a), [b]: o(v.b) } }; };
 function xep(D) {
   return D.reduceRight((sau, { op, v, trong }) => {
     const l = LENH[op], b = { type: KHOI[op] ?? 'viaC_' + op, inputs: {} };
-    if (op === 'doi') b.inputs.DURATION = so(v, 'math_positive_number'); else if (op === 'lap') b.inputs.TIMES = so(v, 'math_whole_number'); else if (l?.tham === 'diem') b.fields = { V: v }; else if (l?.tham) b.inputs.V = so(v); else if (typeof v === 'string') b.inputs.CONDITION = { block: { type: 'viaC_' + v } };
+    if (op === 'doi') b.inputs.DURATION = so(v, 'math_positive_number'); else if (op === 'lap') b.inputs.TIMES = so(v, 'math_whole_number'); else if (l?.tham === 'diem') b.fields = { V: v }; else if (l?.tham) b.inputs.V = so(v); else if (v !== undefined) b.inputs.CONDITION = { block: khoiBieu(v) };
     if (trong?.length) b.inputs.SUBSTACK = { block: xep(trong) };
     if (sau) b.next = { block: sau };
     return b;

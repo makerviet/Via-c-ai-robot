@@ -18,6 +18,7 @@ export const XUONG = { x0: -2.8, x1: 2.8, y0: 15.2, y1: 19 };
 // Phố Xưởng phía đông; cua: 1 là cửa nhìn về đông, -1 là cửa nhìn về tây (đều quay ra phố ở x = 35)
 export const PHO = { ftc: { x0: 27.2, x1: 33, y0: 8, y1: 14, cua: 1 }, fanroc: { x0: 27.6, x1: 33, y0: 1.9, y1: 6.8, cua: 1 }, go: { x0: 27.2, x1: 33, y0: -10.6, y1: -4.6, cua: 1 }, baotang: { x0: 37, x1: 43.6, y0: 8, y1: 18, cua: -1 }, dientu: { x0: 37, x1: 43, y0: 1.8, y1: 7, cua: -1 }, lab: { x0: 37.2, x1: 43.2, y0: -12.6, y1: -3.6, cua: -1 } };
 export const AO = { x: 20.3, y: 13.6, rx: 4.6, ry: 4.2 };
+export const CHUONG = { x0: 21.7, x1: 25.5, y0: 5.2, y1: 8.4 }, BOM = { x: 15.9, y: 9 }; // chuồng gà và nhà bơm cạnh ao
 export const U_PHAN = { x0: 10.6, x1: 14, y0: 15.6, y1: 17.2 };
 export const TRAM = [{ x: 17, y: 3.7 }, { x: 20, y: 3.7 }];
 export const DUONG = [[0, -19.6, 0, 14.6, 2.4], [-25.6, 0, 25.6, 0, 2.4], [-25, 3.1, 0, 3.1, 1.6], [-25, 18.9, -3.4, 18.9, 1.4], [-3.4, 3, -3.4, 18.9, 1.4], [0, 7.5, 4, 7.5, 1.4], [0, 10.5, 4, 10.5, 1.4],
@@ -35,6 +36,7 @@ export const VATCAN = [
   hop(XUONG.x0, XUONG.y0, XUONG.x1, XUONG.y1), hop(U_PHAN.x0, U_PHAN.y0, U_PHAN.x1, U_PHAN.y1), hop(AO.x - AO.rx, AO.y - AO.ry, AO.x + AO.rx, AO.y + AO.ry),
   ...TRAM.flatMap(t => [hop(t.x - .32, t.y + .3, t.x + .32, t.y + .62), hop(t.x - .5, t.y - .42, t.x - .42, t.y + .6), hop(t.x + .42, t.y - .42, t.x + .5, t.y + .6)]),
   hop(GIAN_LUA.x0 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x0 + .05, GIAN_LUA.y1), hop(GIAN_LUA.x1 - .05, GIAN_LUA.y0 + .2, GIAN_LUA.x1 + .05, GIAN_LUA.y1), hop(5, 4.05, 13.1, GIAN_LUA.y1), hop(5.65, 2.35, 6.95, 3.25), hop(8.5, 2.35, 9.5, 3.15), hop(11.2, 2.35, 12.2, 3.15), hop(QUA.x0, QUA.y0, QUA.x1, QUA.y1), hop(13.25, 5.2, 13.9, 5.8), hop(13.25, 12.2, 13.9, 12.8), hop(4.2, 12.25, 4.7, 12.8),
+  hop(CHUONG.x0, CHUONG.y0, CHUONG.x1, CHUONG.y1), hop(BOM.x - .5, BOM.y - .4, BOM.x + .5, BOM.y + .4),
   // Phố Xưởng: thành sân, cột mái, tường và bàn trong lab
   ...['ftc', 'fanroc'].flatMap(k => { const p = PHO[k], x = (p.x0 + p.x1) / 2, y = (p.y0 + p.y1) / 2, r = k === 'ftc' ? 2.1 : 1.26; return [k === 'ftc' ? hop(x - 1.83, y - 2.1, x + 1.83, y + 2.1) : hop(x - 1.45, y - 2.32, x + r, y + 2.32), ...[p.x0, p.x1].flatMap(a => [p.y0, p.y1].map(b => hop(a - .15, b - .15, a + .15, b + .15)))]; }),
   hop(PHO.go.x0, PHO.go.y0, PHO.go.x1, PHO.go.y1), hop(PHO.dientu.x0, PHO.dientu.y0, PHO.dientu.x1, PHO.dientu.y1), hop(PHO.baotang.x0, PHO.baotang.y0, PHO.baotang.x1, PHO.baotang.y1),

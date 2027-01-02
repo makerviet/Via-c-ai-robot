@@ -28,11 +28,12 @@
     <div id="cho"><p>Đang dựng nông trại</p><progress id="tien" max="100" value="3"></progress></div>
   </section>
   <aside>
-    <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
+    <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-vuon" aria-selected="false">Vườn</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
     <div id="p-thamquan" class="trang" role="tabpanel">
       <h2>Phố Xưởng: sân đấu và phòng lab</h2><ul id="pho" class="khu"></ul><h2>Nông trại</h2><ul id="khu" class="khu"></ul>
       <p class="nho">Năm robot là bản phổ biến hai tay thay được, một robot là bản Full v0.4 thân gập. Bấm vào robot bất kỳ để chọn, rồi để nó tự làm hoặc tự tay lái. Động tác hái lá và bắt sâu lấy từ mô phỏng trên bản vẽ; cách robot chạy trong vườn, lá và sâu biến mất là hoạt hình minh họa, chưa tính lực, bùn hay độ dốc.</p>
     </div>
+    <div id="p-vuon" class="trang" role="tabpanel" hidden></div>
     <div id="p-laptrinh" class="trang" role="tabpanel" hidden>
       <div id="nv"></div>
       <div class="doi" id="kieu" role="group" aria-label="Cách lập trình"><button data-k="khoi" aria-pressed="true">Khối</button><button data-k="py" aria-pressed="false">Python</button><button data-k="cpp" aria-pressed="false">C++</button></div>

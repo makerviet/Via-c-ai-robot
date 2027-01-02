@@ -82,9 +82,14 @@ public:
   void tia_hoa() {lenh("tia_hoa");}
   void tuot_la() {lenh("tuot_la");}
   void do_phan() {lenh("do_phan");}
+  void tuoi(double giay = 8) {lenh("tuoi " + chuoi(giay));}
+  void keo_luoi() {lenh("keo_luoi");}
+  void mo_luoi() {lenh("mo_luoi");}
+  void bat_den() {lenh("bat_den");}
+  void tat_den() {lenh("tat_den");}
   void ve_tram() {lenh("ve_tram");}
 
-  // thay_sau, thay_hoa_tan, con_la hoặc nong_doi
+  // thay_sau, thay_hoa_tan, con_la, nong_doi, dat_kho hoặc nang_gat
   bool kiem_tra(const std::string & dieu_kien) const
   {
     const auto v = doc(vuon_, dieu_kien);
@@ -92,7 +97,7 @@ public:
     return v == "true";
   }
 
-  // gio_la, hu_sau, hoa_tan hoặc pin (phần trăm)
+  // gio_la, hu_sau, hoa_tan, pin, do_am hoặc anh_sang (ba số cuối là phần trăm)
   double gia_tri(const std::string & ten) const
   {
     const auto v = doc(vuon_, ten);

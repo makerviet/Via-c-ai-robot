@@ -1,6 +1,6 @@
 # Nông trại 3D Làng Maker
 
-Một nông trại 52 × 40 m trên trình duyệt, có nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc, gian trưng bày Blue Silk, quầy lưu niệm và sáu robot VIA C: năm robot bản phổ biến, một VIA C Full (v0.4, hai tay, thân gập). Robot có vòng đỏ dưới chân ở sân làng là của người học.
+Một nông trại 70 × 40 m trên trình duyệt, có vườn thông minh, ao cá, chuồng gà, nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc, gian trưng bày Blue Silk, quầy lưu niệm, Phố Xưởng và sáu robot VIA C: năm robot bản phổ biến, một VIA C Full (v0.4, hai tay, thân gập). Robot có vòng đỏ dưới chân ở sân làng là của người học.
 
 ![Toàn cảnh nông trại](images/nong-trai/toan-canh.jpg)
 
@@ -19,6 +19,48 @@ Bấm **Lái tay robot**, chọn một trong sáu robot, rồi chọn **Tự đ�
 
 ![Lái tay VIA C Full trong vườn mai](images/nong-trai/lai-tay.jpg)
 
+Cắm tay cầm vào máy tính rồi bấm một nút bất kỳ là dùng được:
+
+| Tay cầm | Việc |
+| --- | --- |
+| Cần trái hoặc phím chữ thập | Tiến, lùi, quay |
+| A | Làm việc ở chỗ đang đứng |
+| LB, RB | Đổi robot |
+| B | Thôi lái |
+| Start | Bắt đầu lái |
+
+Robot không đi xuyên nhau: thấy robot khác phía trước thì dừng chờ, nhường đường hoặc tìm lối vòng. Lái tay cũng bị chặn lại như vậy.
+
+## Vườn thông minh và vòng Vườn – Ao – Chuồng
+
+Thẻ **Vườn** điều khiển từng vườn: lưới che, đèn, tưới nhỏ giọt bằng nước ao, độ ẩm đất, ánh sáng, giờ trong ngày. Vườn có thể tự tưới và tự kéo lưới khi cho ngày trôi.
+
+![Vườn chanh buổi trưa, đã kéo lưới và mở tưới](images/nong-trai/vuon-thong-minh.jpg)
+
+![Ban đêm bật đèn vườn](images/nong-trai/vuon-toi.jpg)
+
+Rau lá nuôi gà, phân gà đem ủ rồi bón vườn hoặc thả xuống ao, nước ao tưới lại cho vườn. Các em đổi số gà, số cá, chỗ đưa phân, rồi cho ngày trôi để xem hệ giữ được cân bằng hay không. Ví dụ 30 con gà thả hết phân xuống ao thì sau vài ngày cá thiếu oxy.
+
+**Mọi con số trong mô hình này là giả định**, chọn để thấy quan hệ nhân quả. Không dùng để tính cho vườn thật.
+
+![Ao cá, chuồng gà và sơ đồ vòng khép kín](images/nong-trai/vac.jpg)
+
+Robot phối hợp với vườn qua các lệnh tưới, kéo lưới, mở lưới, bật đèn, tắt đèn và hai cảm biến độ ẩm đất, ánh sáng. Robot **VIA C chăm nước** ở trạm sạc tự ra tưới khi thấy vườn khô.
+
+## Phố Xưởng
+
+| Nhà | Bên trong |
+| --- | --- |
+| Sân FTC | Sân cỡ thật, nút mở phần mềm Tre Việt |
+| Sân và xưởng FANROC | Sân cỡ thật, nút mở phần mềm TiFa |
+| Lab in 3D | Sáu trạm thực hành: chọn chi tiết, cắt lớp, in, làm sạch, đo, lắp |
+| Xưởng gỗ, xưởng điện tử | Mới dựng vỏ nhà |
+| Bảo tàng khoa học | Nhà thu nhỏ, nút mở bản thử của bảo tàng (làm riêng, hiện chỉ người có quyền xem mở được) |
+
+![Phố Xưởng](images/nong-trai/pho-xuong.jpg)
+
+![Máy in trong Lab in 3D](images/nong-trai/lab-in-3d.jpg)
+
 ## Nhà tằm, Blue Silk và quầy lưu niệm
 
 ![Nhà tằm](images/nong-trai/nha-tam.jpg)
@@ -33,7 +75,7 @@ Con tằm có đủ đầu, ba đôi chân ngực, bốn đôi chân bụng, ch�
 
 | Người học | Công cụ | Trạng thái |
 | --- | --- | --- |
-| Trẻ em | **ThingBlock**: vùng khối của ThingBlock chạy ngay trên trang, thêm nhóm khối VIA C | Chạy được, 7 bài đều đạt |
+| Trẻ em | **ThingBlock**: vùng khối của ThingBlock chạy ngay trên trang, thêm nhóm khối VIA C | Chạy được, 9 bài đều đạt |
 | Học sinh cấp 3, sinh viên | Python qua ROS 2 | Đã chạy thử trên ROS 2 Jazzy |
 | Học sinh cấp 3, sinh viên | C++ qua ROS 2 | Đã chạy thử trên ROS 2 Jazzy |
 
@@ -72,7 +114,7 @@ Bài Python của bạn chạy thẳng bằng `python bai_cua_toi.py`. Bài C++ 
 | Tay máy | `/joint_command` | `sensor_msgs/JointState` | nhận, radian; cột nâng `nang` tính bằng mét |
 | Nhiệm vụ | `/task` | `std_msgs/String`, ví dụ `di_toi luong_dau_3` | nhận; `dung` để dừng |
 | Nhiệm vụ | `/task_status` | JSON: `seq`, `task`, `state` (`idle`, `running`, `done`, `failed`), `message` | phát |
-| Chọn bài | `/mission` | `std_msgs/String`: `m1` tới `m7` | nhận |
+| Chọn bài | `/mission` | `std_msgs/String`: `m1` tới `m9` | nhận |
 | Định vị | `/odom` và TF `map → odom → base_footprint → base_link` | `nav_msgs/Odometry` | phát |
 | Lidar | `/scan` | `sensor_msgs/LaserScan` | phát |
 | Camera | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage`, 320 × 240 | phát |
@@ -83,24 +125,25 @@ Bài Python của bạn chạy thẳng bằng `python bai_cua_toi.py`. Bài C++ 
 
 Hệ trục theo chuẩn ROS: x về phía đông, y về phía bắc, gốc ở giữa sân làng.
 
-Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`, `quay`, `doi`, `hai_la`, `bat_sau`, `cho_tam_an`, `tia_hoa`, `tuot_la`, `do_phan`, `ve_tram`. Điều kiện cho `kiem_tra`: `thay_sau`, `thay_hoa_tan`, `con_la`, `nong_doi`. Số đọc bằng `gia_tri`: `gio_la`, `hu_sau`, `hoa_tan`, `pin`. Tên các địa điểm nằm ở `DIEM` trong `sim/nong_trai/ban_do.js`.
+Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`, `quay`, `doi`, `hai_la`, `bat_sau`, `cho_tam_an`, `tia_hoa`, `tuot_la`, `do_phan`, `tuoi`, `keo_luoi`, `mo_luoi`, `bat_den`, `tat_den`, `ve_tram`. Điều kiện cho `kiem_tra`: `thay_sau`, `thay_hoa_tan`, `con_la`, `nong_doi`, `dat_kho`, `nang_gat`. Số đọc bằng `gia_tri`: `gio_la`, `hu_sau`, `hoa_tan`, `pin`, `do_am`, `anh_sang`. Tên các địa điểm nằm ở `DIEM` trong `sim/nong_trai/ban_do.js`.
 
 ## Đã kiểm tra gì
 
-- 7 bài nhiệm vụ chạy đạt bằng khối ThingBlock, bằng mã Python và mã C++ do trang sinh ra, không va chạm. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
+- 9 bài nhiệm vụ chạy đạt bằng khối ThingBlock, không va chạm. Bản hiện tại thử lại qua ROS 2, cả Python và C++, với bài 1, 8 và 9; các bài 2 đến 7 đã đạt qua ROS 2 ở bản trước. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
-- Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Sau khi thêm các khu mới, 7 bài khối đạt lại; qua ROS 2 thử lại bài 1 và 7.
-- Ở bản năm robot, robot nền chạy liên tục 50 phút giả lập không kẹt; robot vườn hoa có 10 lần chạm vật cản nhẹ.
+- Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Tay cầm mới thử bằng tín hiệu giả lập, chưa cắm tay cầm thật.
+- Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 8 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
+- Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng khoảng 40 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
 
 ## Giới hạn
 
 - Robot chỉ có động học: không tính lực, bùn, dốc hay trượt xích. Lá, sâu và hoa biến mất theo kịch bản khi tay tới nơi.
 - Động tác **hái lá** và **bắt sâu** lấy từ mô phỏng trên bản vẽ. Cho tằm ăn, tỉa hoa, tuốt lá đào và mai **mới là ý tưởng**; đầu kéo và khay rải lá chưa có thiết kế.
 - Mốc và nhãn do giả lập trả thẳng, không phải kết quả nhận dạng từ ảnh.
-- Chưa thử với Nav2, chưa thử trên robot thật. Kích thước đất là đề xuất, chưa đo.
+- Chưa thử với Nav2, chưa thử trên robot thật. Van tưới, lưới và đèn nhận lệnh trực tiếp trong mô phỏng, chưa có thiết kế phần cứng. Kích thước đất là đề xuất, chưa đo.
 
 ## Mã nguồn
 
-`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`. `full.json` (VIA C Full) và `mini.json` (VIA C mini) sinh bằng `tools/nong_trai/pack_full_mini.py` từ lưới 3D của dự án, chưa có trong repo. Nhà tằm ở `tam.js`, gian trưng bày và quầy lưu niệm ở `gian.js`.
+`sim/nong_trai/` là trang web, không cần bước biên dịch. Sửa mặt bằng ở `ban_do.js`: cảnh 3D, tìm đường và bản vẽ đều đọc từ đó. `robot.json` và `tram.json` sinh từ file STEP trong `hardware/ban-dau/step/` bằng `tools/nong_trai/`. `full.json` (VIA C Full) và `mini.json` (VIA C mini) sinh bằng `tools/nong_trai/pack_full_mini.py` từ lưới 3D của dự án, chưa có trong repo. Nhà tằm ở `tam.js`, gian trưng bày và quầy lưu niệm ở `gian.js`, vườn thông minh ở `vuon.js` và `vuon_gd.js`, Phố Xưởng ở `pho.js`, lab in 3D ở `lab3d.js`.
 
 Vùng khối ThingBlock nằm ở `sim/nong_trai/thingblock/` (Apache 2.0, giữ nguyên giấy phép gốc); cập nhật bằng `tools/nong_trai/dong_goi_thingblock.sh`. `sinh_ma.js` đổi khối thành Python và C++. Logo trong `sim/nong_trai/logo/` là ảnh gốc thu nhỏ của Làng Maker, Maker Việt và ThingEdu; huy hiệu Blue Silk là của đội Blue Silk; logo thuộc về các đơn vị đó, không theo giấy phép của mã nguồn.

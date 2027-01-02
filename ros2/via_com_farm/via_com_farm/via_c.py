@@ -93,17 +93,33 @@ class ViaC:
     def do_phan(self):
         self.lenh("do_phan")
 
+    def tuoi(self, giay=8):
+        """Tưới khu vườn đang đứng trong số giây cho trước."""
+        self.lenh(f"tuoi {giay}")
+
+    def keo_luoi(self):
+        self.lenh("keo_luoi")
+
+    def mo_luoi(self):
+        self.lenh("mo_luoi")
+
+    def bat_den(self):
+        self.lenh("bat_den")
+
+    def tat_den(self):
+        self.lenh("tat_den")
+
     def ve_tram(self):
         self.lenh("ve_tram")
 
     def kiem_tra(self, dieu_kien):
-        """thay_sau, thay_hoa_tan, con_la hoặc nong_doi."""
+        """thay_sau, thay_hoa_tan, con_la, nong_doi, dat_kho hoặc nang_gat."""
         if not isinstance(self._vuon.get(dieu_kien), bool):
             raise LoiRobot(f"không có điều kiện “{dieu_kien}”")
         return self._vuon[dieu_kien]
 
     def gia_tri(self, ten):
-        """gio_la, hu_sau, hoa_tan hoặc pin (phần trăm)."""
+        """gio_la, hu_sau, hoa_tan, pin, do_am hoặc anh_sang (ba số cuối là phần trăm)."""
         v = self._vuon.get(ten)
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             raise LoiRobot(f"không có giá trị “{ten}”")

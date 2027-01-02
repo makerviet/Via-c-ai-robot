@@ -65,7 +65,7 @@ export class Robot {
   *kham_cay() { const V = this.tg.cay, c = this.gan([...V.vuon.dao.cay, ...V.vuon.mai.cay, ...V.vuon.dau.cay], 2.2), x = c ? this.gocToi(c) : 0; yield* this.toiDang({ xoay_cot: x, nang: 330, cui_dau: 30 }, 2); yield* this.toiDang({ xoay_dau: 25 }, .7); yield* this.toiDang({ xoay_dau: -25 }, 1.1); yield* this.toiDang({ xoay_dau: 0, nang: 690, cui_dau: -6 }, 2.2); yield* this.toiDang({ xoay_cot: x * .6 }, .8); yield* this.ve_nghi(); } // cúi soi gốc rồi vươn lên soi ngọn
   // việc với vườn thông minh: cúi nhìn đất, rồi ra lệnh cho van tưới, lưới che, đèn của vườn đang đứng
   *bao(f) { const k = this.khu(); if (!k) throw new Loi('phải đứng trong một khu vườn'); yield* this.toiDang({ xoay_cot: 0, cui_dau: 30 }, .9); k.tuDong = false; f(k); yield* this.ve_nghi(); return k; }
-  *tuoi(s = 8) { if (this.tg.vuon.S.nuoc < 3) throw new Loi('ao hết nước để tưới'); const k = yield* this.bao(k => k.tuoi = 90); try { yield* this.doi(Math.max(0, +s || 0)); } finally { k.tuoi = 0; } }
+  *tuoi(s = 8) { if (this.tg.vuon.S.nuoc < 3) throw new Loi('ao hết nước để tưới'); if (!this.tg.vuon.coBom()) throw new Loi('máy bơm đang không có điện'); const k = yield* this.bao(k => k.tuoi = 90); try { yield* this.doi(Math.max(0, +s || 0)); } finally { k.tuoi = 0; } }
   *keo_luoi() { const k = yield* this.bao(k => k.luoiDat = 1); while (k.luoi < .98) yield; }
   *mo_luoi() { const k = yield* this.bao(k => k.luoiDat = 0); while (k.luoi > .02) yield; }
   *bat_den() { yield* this.bao(k => k.den = true); }

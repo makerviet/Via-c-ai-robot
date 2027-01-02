@@ -12,7 +12,6 @@ export const NHA = {
   lab: { ten: 'Lab in 3D', loai: 'Phòng lab', mo: '', lab: true },
   go: { ten: 'Xưởng gỗ', loai: 'Phòng lab, mới dựng vỏ nhà', mo: 'Nơi các bạn sẽ học đo, cưa, khoan, chà nhám và ghép mộng. Bên trong chưa làm.', them: 'Làng chưa có phần mềm mô phỏng nghề gỗ, nên phòng này sẽ dựng theo mẫu của Lab in 3D.' },
   dientu: { ten: 'Xưởng điện tử', loai: 'Phòng lab, mới dựng vỏ nhà', mo: 'Nơi các bạn sẽ học đọc mạch, hàn linh kiện và cắm cảm biến cho robot. Bên trong chưa làm.', them: 'Trong lúc chờ, các bạn có thể thử cảm biến và động cơ trên mô phỏng ThingBot.', link: [['Tập với ThingBot', 'https://robot.edu.vn/mo-phong/']] },
-  baotang: { ten: 'Bảo tàng khoa học', loai: 'Bản thử đầu tiên', mo: 'Bảo tàng riêng cho các bạn nhỏ, có sáu thí nghiệm khoa học để tự tay làm. Bấm nút để bước vào bên trong.', them: 'Nhà trong làng là bản thu nhỏ, bảo tàng thật rộng 46 m mặt tiền. Bản thử này chưa được duyệt và hiện chỉ mở được bằng tài khoản có quyền xem.', link: [['Vào bảo tàng', 'https://claude.ai/artifact/LjhrqveRwePVtmKTQLebNg']] },
 };
 const B = (w, h, d) => new THREE.BoxGeometry(w, h, d), T = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
 const o = (g, geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const e = new THREE.Mesh(geo, mat(m)); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); e.castShadow = e.receiveShadow = true; g.add(e); return e; };
@@ -60,18 +59,8 @@ function fanroc(scene) {
 // ---------- nhà vỏ ----------
 function voNha(scene, k, ten, tuong, mauBien) { const g = nhom(scene, k), P = PHO[k], w = P.y1 - P.y0 - .8, d = P.x1 - P.x0 - .8, h = 2.6; o(g, B(w + .5, .14, d + .5), '#b9b1a0', 0, .07); o(g, B(w, h, d), tuong, 0, .1 + h / 2); maiHai(scene, P.x0 + .4, P.x1 - .4, P.y0 + .4, P.y1 - .4, h + .05, 1.3, ngoi([5, 2.2]), .55);
   for (const x of [-w * .31, w * .31]) { o(g, B(1.25, 1.1, .06), '#6d4b31', x, 1.45, d / 2 + .01); o(g, B(1.1, .95, .07), std({ color: '#2f5a55', roughness: .15 }), x, 1.45, d / 2 + .02); o(g, B(.05, .95, .08), '#6d4b31', x, 1.45, d / 2 + .03); } o(g, B(1.5, 2, .07), '#7a5232', 0, 1.14, d / 2 + .01); o(g, B(.04, 2, .09), '#4f351f', 0, 1.14, d / 2 + .02); bangTen(g, ten, mauBien, '#ffffff', 2.9, 2.5, d / 2 + .16); return g; }
-// nhà bảo tàng thu nhỏ: tường vôi vàng, chân gạch đỏ, mái ngói, tum cao ở giữa
-function baoTang(scene) {
-  const g = nhom(scene, 'baotang'), P = PHO.baotang, w = P.y1 - P.y0 - 1.2, d = P.x1 - P.x0 - 1.6, V = '#efc65a', G = '#a9442c', K = '#fff6df', mai = (x, z, W, D, y, h, t) => { const e = o(g, T(t, 1, h, 4), G, 0, 0); e.geometry.rotateY(Math.PI / 4); e.scale.set(W / 1.4142, 1, D / 1.4142); e.position.set(x, y + h / 2, z); e.material = ngoi([5, 1.5]); return e; };
-  const khoi = (x, z, W, D, H) => { o(g, B(W + .12, .55, D + .12), G, x, .33, z); o(g, B(W, H, D), V, x, .05 + H / 2, z); o(g, B(W + .2, .12, D + .2), K, x, H, z); };
-  o(g, B(w + 1, .1, d + 1.4), '#cfc6b2', 0, .05); khoi(0, -.3, w, d - .6, 2.5); mai(0, -.3, w + .7, d + .1, 2.55, 1, .5); khoi(0, 0, 2.9, d, 4.1); mai(0, 0, 3.7, d + .7, 4.15, .95, .3); khoi(0, -.1, 1.5, 1.5, 5.6); mai(0, -.1, 2.1, 2.1, 5.65, .95, .02); o(g, new THREE.SphereGeometry(.12, 14, 10), '#f6c728', 0, 6.65, -.1);
-  const F = d / 2; o(g, B(1.3, 1.6, .06), '#5b3a22', 0, .95, F + .03); const vom = o(g, T(.65, .65, .06, 28), '#7fb4cf', 0, 1.75, F + .03, Math.PI / 2); vom.scale.z = .8; for (const x of [-.72, .72]) o(g, B(.14, 1.85, .14), K, x, .97, F + .06); o(g, B(.03, 1.6, .08), K, 0, .95, F + .04); for (let i = 0; i < 3; i++) o(g, B(1.9 + i * .3, .1, .3), '#b9b1a0', 0, .25 - i * .07, F + .2 + i * .22);
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const x = s * (1.95 + i * .95), z = F - .6; o(g, B(.62, 1.15, .05), K, x, 1.45, z + .02); o(g, B(.5, 1.02, .06), '#4f8f86', x, 1.45, z + .03); o(g, B(.03, 1.02, .08), K, x, 1.45, z + .03); } for (const x of [-.45, .45]) { const e = o(g, T(.2, .2, .06, 20), '#7fb4cf', x, 5.05, .66, Math.PI / 2); e.position.x = x * .9; }
-  bangTen(g, 'BẢO TÀNG KHOA HỌC', '#17351f', '#ffe9a8', 2.8, 3.05, F + .06);
-}
-
 export function dungPho(scene, mini, ct) {
-  const F = ftc(scene), N = fanroc(scene); voNha(scene, 'go', 'XƯỞNG GỖ', '#e7d3a6', '#7a4a26'); voNha(scene, 'dientu', 'XƯỞNG ĐIỆN TỬ', '#dfe7ea', '#1f4fa8'); baoTang(scene);
+  const F = ftc(scene), N = fanroc(scene); voNha(scene, 'go', 'XƯỞNG GỖ', '#e7d3a6', '#7a4a26'); voNha(scene, 'dientu', 'XƯỞNG ĐIỆN TỬ', '#dfe7ea', '#1f4fa8');
   const lab = labIn3D(scene, nhom(scene, 'lab'), mini, ct);
   return { lab, nhin(cam, dich) { for (const [e, k] of [[F.mai, 'ftc'], [N.mai, 'fanroc']]) { const P = PHO[k]; e.visible = !(Math.abs(dich.x - (P.x0 + P.x1) / 2) < 2 && Math.abs(-dich.z - (P.y0 + P.y1) / 2) < 2 && cam.position.y > 2.4 && cam.position.distanceTo(dich) < 9); } lab.nhin(cam); } };
 }

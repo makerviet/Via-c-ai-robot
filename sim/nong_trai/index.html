@@ -28,11 +28,12 @@
     <div id="cho"><p>Đang dựng nông trại</p><progress id="tien" max="100" value="3"></progress></div>
   </section>
   <aside>
-    <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-vuon" aria-selected="false">Vườn</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
+    <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-nangluong" aria-selected="false">Năng lượng</button><button role="tab" id="t-vuon" aria-selected="false">Vườn</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
     <div id="p-thamquan" class="trang" role="tabpanel">
       <h2>Phố Xưởng: sân đấu và phòng lab</h2><ul id="pho" class="khu"></ul><h2>Nông trại</h2><ul id="khu" class="khu"></ul>
       <p class="nho">Năm robot là bản phổ biến hai tay thay được, một robot là bản Full v0.4 thân gập. Bấm vào robot bất kỳ để chọn, rồi để nó tự làm hoặc tự tay lái. Động tác hái lá và bắt sâu lấy từ mô phỏng trên bản vẽ; cách robot chạy trong vườn, lá và sâu biến mất là hoạt hình minh họa, chưa tính lực, bùn hay độ dốc.</p>
     </div>
+    <div id="p-nangluong" class="trang" role="tabpanel" hidden></div>
     <div id="p-vuon" class="trang" role="tabpanel" hidden></div>
     <div id="p-laptrinh" class="trang" role="tabpanel" hidden>
       <div id="nv"></div>
@@ -44,7 +45,7 @@
       <p id="bao" role="status"></p>
     </div>
     <div id="p-banve" class="trang" role="tabpanel" hidden>
-      <h2>Mặt bằng 70 × 40 m</h2><div id="mb"></div><p class="nho">Số đo là đề xuất, chưa đo đất thật.</p>
+      <h2>Mặt bằng 96 × 40 m</h2><div id="mb"></div><p class="nho">Số đo là đề xuất, chưa đo đất thật.</p>
       <h2>Vòng dâu tằm khép kín</h2><ol id="vong"><li>Vườn dâu cho lá</li><li>VIA C hái lá, chở về nhà tằm</li><li>Tằm ăn lá, nhả kén</li><li>Phân tằm và hoa tàn đem ủ</li><li>Phân ủ bón cho hoa, chanh và dâu</li></ol>
       <h2>Lối đi và tầm tay đã chừa cho robot</h2><table><tbody id="so"></tbody></table>
       <h2>Việc đón Tết Đinh Mùi (6/2/2027)</h2><dl><dt>Tuốt lá đào</dt><dd>23/12 đến 7/1, tức 30 đến 45 ngày trước Tết</dd><dt>Lặt lá mai</dt><dd>17 đến 22/1, tức 10 đến 15 tháng Chạp</dd></dl><p class="nho">Người trồng mai giữ cành bằng một tay, lấy lá bằng tay kia. VIA C hái lá dâu cũng theo cách đó, nên đây là việc mới hợp nhất để thử tiếp. Nguồn: <a href="https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm">Tuổi Trẻ</a>, <a href="https://voh.com.vn/meo-vat/cach-lat-la-mai-570620.html">VOH</a>.</p>

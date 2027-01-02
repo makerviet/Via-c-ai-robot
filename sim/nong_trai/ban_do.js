@@ -1,6 +1,6 @@
 // Bản đồ nông trại Làng Maker. Đơn vị mét, trục theo chuẩn ROS: x về đông, y về bắc, gốc ở giữa sân.
 // Mọi thứ (cảnh 3D, tránh vật cản, lidar, bản vẽ mặt bằng) đều đọc từ tệp này: sửa số ở đây là đổi cả nông trại.
-export const DAT = { x0: -26, x1: 44, y0: -20, y1: 20 };
+export const DAT = { x0: -52, x1: 44, y0: -20, y1: 20 };
 
 // Mỗi vườn: các hàng chạy theo hướng bắc nam, robot đi giữa hai hàng.
 const vuon = (id, ten, cay, x, so, cach, y0, y1, buoc, cao, them = {}) => ({ id, ten, cay, hang: Array.from({ length: so }, (_, i) => +(x + i * cach).toFixed(2)), cach, y0, y1, buoc, cao, ...them });
@@ -16,13 +16,25 @@ export const GIAN_LUA = { x0: 4.6, x1: 13.4, y0: 1.75, y1: 4.92 }; // gian trưn
 export const QUA = { x0: 4.6, x1: 9.2, y0: 16.7, y1: 18.9 }; // quầy lưu niệm cạnh xưởng
 export const XUONG = { x0: -2.8, x1: 2.8, y0: 15.2, y1: 19 };
 // Phố Xưởng phía đông; cua: 1 là cửa nhìn về đông, -1 là cửa nhìn về tây (đều quay ra phố ở x = 35)
-export const PHO = { ftc: { x0: 27.2, x1: 33, y0: 8, y1: 14, cua: 1 }, fanroc: { x0: 27.6, x1: 33, y0: 1.9, y1: 6.8, cua: 1 }, go: { x0: 27.2, x1: 33, y0: -10.6, y1: -4.6, cua: 1 }, baotang: { x0: 37, x1: 43.6, y0: 8, y1: 18, cua: -1 }, dientu: { x0: 37, x1: 43, y0: 1.8, y1: 7, cua: -1 }, lab: { x0: 37.2, x1: 43.2, y0: -12.6, y1: -3.6, cua: -1 } };
+export const PHO = { ftc: { x0: 27.2, x1: 33, y0: 8, y1: 14, cua: 1 }, fanroc: { x0: 27.6, x1: 33, y0: 1.9, y1: 6.8, cua: 1 }, go: { x0: 27.2, x1: 33, y0: -10.6, y1: -4.6, cua: 1 }, dientu: { x0: 37, x1: 43, y0: 1.8, y1: 7, cua: -1 }, lab: { x0: 37.2, x1: 43.2, y0: -12.6, y1: -3.6, cua: -1 } };
+// Khu thí nghiệm năng lượng phía tây, 25 × 40 m. Mỗi trạm là một phần ghép riêng; gon: cỡ rút gọn đề xuất khi dựng thật (rộng, sâu, mét)
+export const THI_NGHIEM = { x0: -52, x1: -27, y0: -20, y1: 20, tram: [
+  { id: 'dap', ten: 'Đạp xe phát điện', x0: -36.5, x1: -29.5, y0: 3, y1: 8.5, gon: [3, 2] },
+  { id: 'nang', ten: 'Đón nắng', x0: -36.5, x1: -29.5, y0: 11, y1: 17.5, gon: [2, 2] },
+  { id: 'gio', ten: 'Đồi gió', x0: -51, x1: -42.5, y0: 9.5, y1: 18.5, gon: [3, 2] },
+  { id: 'nuoc', ten: 'Guồng nước', x0: -51, x1: -42.5, y0: -18.5, y1: -7.5, gon: [4, 2] },
+  { id: 'khi', ten: 'Khí từ phân gà', x0: -36.5, x1: -29.5, y0: -17.5, y1: -11, gon: [3, 2] },
+  { id: 'kho', ten: 'Nhà trữ điện', x0: -50.5, x1: -43, y0: -5, y1: 5, gon: [2, 1.5] },
+  { id: 'che_tac', ten: 'Góc chế tác', x0: -36.5, x1: -29.5, y0: -8.5, y1: -3.2, gon: [4, 3] },
+] };
+// Bệ chờ cạnh vườn: chỗ lắp thứ các em vừa thử xong
+export const BE_CHO = [{ id: 'nang', x: -26.5, y: 7.5, w: 1.5, d: 3.6 }, { id: 'kho', x: -26.5, y: 13, w: 1.3, d: 1.5 }, { id: 'nuoc', x: -26.5, y: -6.6, w: 1.5, d: 1.5 }, { id: 'dap', x: -26.5, y: -11, w: 1.2, d: 1.9 }, { id: 'gio', x: -26.5, y: -15.5, w: 1, d: 1 }];
 export const AO = { x: 20.3, y: 13.6, rx: 4.6, ry: 4.2 };
 export const CHUONG = { x0: 21.7, x1: 25.5, y0: 5.2, y1: 8.4 }, BOM = { x: 15.9, y: 9 }; // chuồng gà và nhà bơm cạnh ao
 export const U_PHAN = { x0: 10.6, x1: 14, y0: 15.6, y1: 17.2 };
 export const TRAM = [{ x: 17, y: 3.7 }, { x: 20, y: 3.7 }];
-export const DUONG = [[0, -19.6, 0, 14.6, 2.4], [-25.6, 0, 25.6, 0, 2.4], [-25, 3.1, 0, 3.1, 1.6], [-25, 18.9, -3.4, 18.9, 1.4], [-3.4, 3, -3.4, 18.9, 1.4], [0, 7.5, 4, 7.5, 1.4], [0, 10.5, 4, 10.5, 1.4],
-  [-25, -3.1, 25, -3.1, 1.6], [-25, -18.7, 25, -18.7, 1.4], [17, 0, 17, 4, 1.4], [20, 0, 20, 4, 1.4], [0, 14.4, 12.3, 14.4, 1.4], [14.9, 0, 14.9, 14.4, 1.4], [25, 0, 35, 0, 2.4], [25, -18.7, 35, -18.7, 1.4], [35, -18.7, 35, 18, 2.6], ...Object.values(PHO).map(p => [35, (p.y0 + p.y1) / 2, p.cua > 0 ? p.x1 - .2 : p.x0 + .2, (p.y0 + p.y1) / 2, 1.8])];
+export const DUONG = [[0, -19.6, 0, 14.6, 2.4], [-42.8, 0, 25.6, 0, 2.4], [-25, 3.1, 0, 3.1, 1.6], [-25, 18.9, -3.4, 18.9, 1.4], [-3.4, 3, -3.4, 18.9, 1.4], [0, 7.5, 4, 7.5, 1.4], [0, 10.5, 4, 10.5, 1.4],
+  [-25, -3.1, 25, -3.1, 1.6], [-25, -18.7, 25, -18.7, 1.4], [17, 0, 17, 4, 1.4], [20, 0, 20, 4, 1.4], [0, 14.4, 12.3, 14.4, 1.4], [14.9, 0, 14.9, 14.4, 1.4], [25, 0, 35, 0, 2.4], [25, -18.7, 35, -18.7, 1.4], [35, -18.7, 35, 18, 2.6], [-39.5, -18.7, -39.5, 18.9, 1.8], [-39.5, 18.9, -25, 18.9, 1.4], [-39.5, -18.7, -25, -18.7, 1.4], ...THI_NGHIEM.tram.filter(t => t.id !== 'kho').map(t => [-39.5, (t.y0 + t.y1) / 2, t.x0 > -40 ? t.x0 + .6 : t.x1 - .6, (t.y0 + t.y1) / 2, 1.4]), ...Object.values(PHO).map(p => [35, (p.y0 + p.y1) / 2, p.cua > 0 ? p.x1 - .2 : p.x0 + .2, (p.y0 + p.y1) / 2, 1.8])];
 
 export const HANG = VUON.flatMap(v => v.hang.map((x, i) => ({ vuon: v.id, i, x, y0: v.y0, y1: v.y1, buoc: v.buoc })));
 export const cayCua = v => v.hang.flatMap((x, h) => Array.from({ length: Math.floor((v.y1 - v.y0) / v.buoc + 1e-6) + 1 }, (_, k) => ({ x, y: v.y0 + k * v.buoc, h, k })));
@@ -39,12 +51,13 @@ export const VATCAN = [
   hop(CHUONG.x0, CHUONG.y0, CHUONG.x1, CHUONG.y1), hop(BOM.x - .5, BOM.y - .4, BOM.x + .5, BOM.y + .4),
   // Phố Xưởng: thành sân, cột mái, tường và bàn trong lab
   ...['ftc', 'fanroc'].flatMap(k => { const p = PHO[k], x = (p.x0 + p.x1) / 2, y = (p.y0 + p.y1) / 2, r = k === 'ftc' ? 2.1 : 1.26; return [k === 'ftc' ? hop(x - 1.83, y - 2.1, x + 1.83, y + 2.1) : hop(x - 1.45, y - 2.32, x + r, y + 2.32), ...[p.x0, p.x1].flatMap(a => [p.y0, p.y1].map(b => hop(a - .15, b - .15, a + .15, b + .15)))]; }),
-  hop(PHO.go.x0, PHO.go.y0, PHO.go.x1, PHO.go.y1), hop(PHO.dientu.x0, PHO.dientu.y0, PHO.dientu.x1, PHO.dientu.y1), hop(PHO.baotang.x0, PHO.baotang.y0, PHO.baotang.x1, PHO.baotang.y1),
+  hop(PHO.go.x0, PHO.go.y0, PHO.go.x1, PHO.go.y1), hop(PHO.dientu.x0, PHO.dientu.y0, PHO.dientu.x1, PHO.dientu.y1),
   ...(p => { const c = (p.y0 + p.y1) / 2; return [hop(p.x0, p.y0, p.x1, p.y0 + .14), hop(p.x0, p.y1 - .14, p.x1, p.y1), hop(p.x1 - 1, p.y0, p.x1, p.y1), hop(p.x0, p.y0, p.x0 + .14, c - .85), hop(p.x0, c + .85, p.x0 + .14, p.y1), ...[-2.5, 2.5].map(s => hop((p.x0 + p.x1) / 2 - 1.85, c + s - .86, (p.x0 + p.x1) / 2 - .5, c + s + .86))]; })(PHO.lab),
+  ...THI_NGHIEM.tram.map(t => hop(t.x0, t.y0, t.x1, t.y1)), ...BE_CHO.map(b => hop(b.x - b.w / 2, b.y - b.d / 2, b.x + b.w / 2, b.y + b.d / 2)), ...[-1.75, 1.75].map(y => hop(-27.75, y - .12, -27.5, y + .12)),
   hop(-2.3, -19.7, -1.5, -18.9), hop(1.5, -19.7, 2.3, -18.9),
 ];
 // Địa điểm có tên: dùng chung cho khối lệnh, Python và C++.
-export const DIEM = { san: { ten: 'sân làng', x: 0, y: 0 }, nha_tam_1: { ten: 'nhà tằm, lối 1', x: 5.4, y: N.loi[0], t: 0 }, nha_tam_2: { ten: 'nhà tằm, lối 2', x: 5.4, y: N.loi[1], t: 0 }, u_phan: { ten: 'chỗ ủ phân', x: 12.3, y: 14.5, t: Math.PI / 2 }, xuong: { ten: 'xưởng Maker', x: 0, y: 13.6, t: Math.PI / 2 }, cong: { ten: 'cổng làng', x: 0, y: -17.4, t: Math.PI / 2 }, san_ftc: { ten: 'sân FTC', x: 34, y: 11, t: Math.PI }, san_fanroc: { ten: 'sân FANROC', x: 34, y: 4.35, t: Math.PI }, lab_in_3d: { ten: 'lab in 3D', x: 40.6, y: -8.1, t: 0 } };
+export const DIEM = { san: { ten: 'sân làng', x: 0, y: 0 }, nha_tam_1: { ten: 'nhà tằm, lối 1', x: 5.4, y: N.loi[0], t: 0 }, nha_tam_2: { ten: 'nhà tằm, lối 2', x: 5.4, y: N.loi[1], t: 0 }, u_phan: { ten: 'chỗ ủ phân', x: 12.3, y: 14.5, t: Math.PI / 2 }, xuong: { ten: 'xưởng Maker', x: 0, y: 13.6, t: Math.PI / 2 }, cong: { ten: 'cổng làng', x: 0, y: -17.4, t: Math.PI / 2 }, san_ftc: { ten: 'sân FTC', x: 34, y: 11, t: Math.PI }, san_fanroc: { ten: 'sân FANROC', x: 34, y: 4.35, t: Math.PI }, lab_in_3d: { ten: 'lab in 3D', x: 40.6, y: -8.1, t: 0 }, khu_nang_luong: { ten: 'nhà trữ điện', x: -41.6, y: 0, t: Math.PI }, tram_nang: { ten: 'trạm đón nắng', x: -38.2, y: 14.25, t: 0 }, doi_gio: { ten: 'đồi gió', x: -41.2, y: 14, t: Math.PI }, guong_nuoc: { ten: 'guồng nước', x: -41.2, y: -13, t: Math.PI } };
 for (const v of VUON) for (let i = 0; i < v.hang.length - 1; i++) { const bac = v.y0 > 0; DIEM[`luong_${v.id}_${i + 1}`] = { ten: `${v.ten.toLowerCase()}, luống ${i + 1}`, x: +((v.hang[i] + v.hang[i + 1]) / 2).toFixed(2), y: bac ? v.y0 + .5 : v.y1 - .3, t: bac ? Math.PI / 2 : -Math.PI / 2 }; }
 export const vungCua = v => ({ x0: v.hang[0] - v.cach / 2, x1: v.hang.at(-1) + v.cach / 2, y0: v.y0 - .5, y1: v.y1 + .5 });
 export const dienTich = v => { const a = vungCua(v); return (a.x1 - a.x0) * (a.y1 - a.y0); };

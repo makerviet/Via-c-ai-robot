@@ -1,6 +1,6 @@
 # Nông trại 3D Làng Maker
 
-Một nông trại 70 × 40 m trên trình duyệt, có vườn thông minh, ao cá, chuồng gà, nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc, gian trưng bày Blue Silk, quầy lưu niệm, Phố Xưởng và sáu robot VIA C: năm robot bản phổ biến, một VIA C Full (v0.4, hai tay, thân gập). Robot có vòng đỏ dưới chân ở sân làng là của người học.
+Một nông trại 96 × 40 m trên trình duyệt, có khu thí nghiệm năng lượng, vườn thông minh, ao cá, chuồng gà, nhà tằm, vườn dâu, vườn chanh, hoa hồng, hoa đào, hoa mai, trạm sạc, gian trưng bày Blue Silk, quầy lưu niệm, Phố Xưởng và sáu robot VIA C: năm robot bản phổ biến, một VIA C Full (v0.4, hai tay, thân gập). Robot có vòng đỏ dưới chân ở sân làng là của người học.
 
 ![Toàn cảnh nông trại](images/nong-trai/toan-canh.jpg)
 
@@ -47,6 +47,34 @@ Rau lá nuôi gà, phân gà đem ủ rồi bón vườn hoặc thả xuống ao
 
 Robot phối hợp với vườn qua các lệnh tưới, kéo lưới, mở lưới, bật đèn, tắt đèn và hai cảm biến độ ẩm đất, ánh sáng. Robot **VIA C chăm nước** ở trạm sạc tự ra tưới khi thấy vườn khô.
 
+## Khu thí nghiệm năng lượng
+
+Nằm ngay phía tây vườn dâu và vườn đào, rộng 25 × 40 m, tức 1.000 m². Đây không phải chỗ trưng bày: các em tự thử, thấy cách nào hay thì đem lắp ra vườn.
+
+![Khu thí nghiệm năng lượng](images/nong-trai/nang-luong-khu.jpg)
+
+| Trạm | Các em thử gì | Đem ra vườn |
+| --- | --- | --- |
+| 1. Đạp xe phát điện | Chân mình nuôi được đèn, quạt, bơm hay ấm nước | Xe đạp bơm nước |
+| 2. Đón nắng | Xoay, ngửa tấm pin, đổi giờ trong ngày, nhìn vòi nước phun cao hay thấp | Hai tấm pin giữ đúng góc đã chọn |
+| 3. Đồi gió | Số cánh, độ nghiêng cánh, sức gió | Cột gió |
+| 4. Guồng nước | Cửa nước và số ống tre, đưa nước lên cao không cần điện | Bồn nước trên cao, vườn tưới bằng nước tự chảy |
+| 5. Khí từ phân gà | Tỉ lệ phân, nước, rau, đậy kín hay hở | Khí sưởi gà con ban đêm |
+| 6. Nhà trữ điện | Mấy khối pin, bật món nào để đèn sáng tới sáng | Kho pin |
+| 7. Góc chế tác | Nơi tự tay làm đồ thật, nối với các xưởng của làng | |
+
+Tên khái niệm và lời giải thích chỉ hiện sau khi các em đã tự làm được. Không chấm điểm, không xếp hạng.
+
+![Guồng nước](images/nong-trai/nang-luong-guong-nuoc.jpg)
+
+Thử thách cuối là **một ngày không điện lưới**, từ 6 giờ sáng tới 6 giờ hôm sau. Biểu đồ cho thấy lúc nào bơm đứng, vườn tối, robot hay gà con thiếu điện, để các em sửa rồi thử lại. Có nhiều cách làm vườn sống trọn ngày.
+
+![Một ngày không điện lưới](images/nong-trai/nang-luong-mot-ngay.jpg)
+
+Bình thường vườn vẫn nối điện lưới, nên các bài lập trình tưới và chăm vườn không bị ảnh hưởng.
+
+Mỗi trạm là một phần ghép riêng, có cỡ rút gọn và danh sách vật liệu đề xuất trong mục **Dựng thật**, để nơi nhỏ chọn vài trạm, nơi rộng dựng cả khu. **Công suất và sản lượng là giả định**, phải tính và đo lại khi làm thật. Trạm khí và phần pin phải có người lớn lắp.
+
 ## Phố Xưởng
 
 | Nhà | Bên trong |
@@ -55,7 +83,6 @@ Robot phối hợp với vườn qua các lệnh tưới, kéo lưới, mở lư
 | Sân và xưởng FANROC | Sân cỡ thật, nút mở phần mềm TiFa |
 | Lab in 3D | Sáu trạm thực hành: chọn chi tiết, cắt lớp, in, làm sạch, đo, lắp |
 | Xưởng gỗ, xưởng điện tử | Mới dựng vỏ nhà |
-| Bảo tàng khoa học | Nhà thu nhỏ, nút mở bản thử của bảo tàng (làm riêng, hiện chỉ người có quyền xem mở được) |
 
 ![Phố Xưởng](images/nong-trai/pho-xuong.jpg)
 
@@ -134,6 +161,8 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 - Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Tay cầm mới thử bằng tín hiệu giả lập, chưa cắm tay cầm thật.
 - Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 8 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
 - Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng trong 10 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
+
+- Khu thí nghiệm năng lượng: đã thử đủ sáu thí nghiệm, lắp cả sáu món ra vườn và chạy thử sáu cách cho ngày không điện lưới. Chín bài lập trình chạy lại đạt trên trình duyệt, không va chạm; chưa chạy lại qua ROS 2. Chưa thử trên điện thoại thật và chưa thử với trẻ em.
 
 ## Giới hạn
 

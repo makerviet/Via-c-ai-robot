@@ -7,7 +7,6 @@ import { V3, M4, Q, UP, ve as vai, std, mat, hop, cot, ngoi, bien, bienLogo, mai
 import { nhaTam } from './tam.js';
 import { dungPho } from './pho.js';
 import { gianLua, quayQua } from './gian.js';
-const NEN_TE = '#16202c'; // logo ThingEdu chữ trắng, phải nằm trên nền sẫm
 // bảng gỗ hai cột mang logo, đọc được cả hai mặt
 function bang(scene, x, y, ry, w, h, cao, mat_) { const G = new THREE.Group(), go = '#6d4b31', m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .08), [mat(go), mat(go), mat(go), mat(go), mat_, mat_]); m.position.y = cao; m.castShadow = true; G.add(m); hop(G, w + .14, .07, .16, 0, 0, cao + h / 2 + .035, go); for (const s of [-1, 1]) cot(G, .06, cao + h / 2, s * (w / 2 + .04), 0, (cao + h / 2) / 2, '#8d6a43'); G.position.set(x, 0, -y); G.rotation.y = ry; scene.add(G); }
 
@@ -32,12 +31,12 @@ function dat(scene) {
 function xuong(scene, lg) {
   const X = XUONG, cx = 0, cy = (X.y0 + X.y1) / 2, w = X.x1 - X.x0, d = X.y1 - X.y0; hop(scene, w + .5, .16, d + .5, cx, cy, .08, '#b9b1a0'); hop(scene, w, 2.5, d, cx, cy, 1.35, '#f0dfb4'); maiHai(scene, X.x0, X.x1, X.y0, X.y1, 2.6, 1.5, ngoi([5, 2.2]));
   for (const x of [-1.75, 1.75]) { hop(scene, 1.25, 1.15, .06, x, X.y0 - .02, 1.4, '#6d4b31'); hop(scene, 1.1, 1, .07, x, X.y0 - .03, 1.4, std({ color: '#2f5a55', roughness: .15 })); hop(scene, .05, 1, .08, x, X.y0 - .04, 1.4, '#6d4b31'); } hop(scene, 1.3, 2, .07, 0, X.y0 - .02, 1.15, '#7a5232'); hop(scene, .04, 2, .09, 0, X.y0 - .03, 1.15, '#4f351f');
-  const b = new THREE.Mesh(new THREE.BoxGeometry(3.4, .5, .08), [mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), bien('XƯỞNG MAKER', '#c8322b', '#ffe9a8', 1360, 200), mat('#6d4b31')]); b.position.set(0, 2.5, -(X.y0 - .75)); b.castShadow = true; scene.add(b); const lg_ = bienLogo('#ffffff', 1360, 224, [[lg.mv, .72], [lg.te, .46, NEN_TE]]), b2 = new THREE.Mesh(new THREE.BoxGeometry(3.4, .56, .08), [mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), lg_, mat('#6d4b31')]); b2.position.set(0, 3.04, -(X.y0 - .75)); b2.castShadow = true; scene.add(b2); for (const x of [-2.3, 2.3]) cot(scene, .07, 2.5, x, X.y0 - .62, 1.25, '#8d6a43');
+  const b = new THREE.Mesh(new THREE.BoxGeometry(3.4, .5, .08), [mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), bien('XƯỞNG MAKER', '#c8322b', '#ffe9a8', 1360, 200), mat('#6d4b31')]); b.position.set(0, 2.5, -(X.y0 - .75)); b.castShadow = true; scene.add(b); const lg_ = bienLogo('#ffffff', 1360, 224, [[lg.mv, .72], [lg.te, .5]]), b2 = new THREE.Mesh(new THREE.BoxGeometry(3.4, .56, .08), [mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), mat('#6d4b31'), lg_, mat('#6d4b31')]); b2.position.set(0, 3.04, -(X.y0 - .75)); b2.castShadow = true; scene.add(b2); for (const x of [-2.3, 2.3]) cot(scene, .07, 2.5, x, X.y0 - .62, 1.25, '#8d6a43');
 }
 function cong(scene, lg) {
   const g = '#b8623f'; for (const x of [-1.9, 1.9]) { hop(scene, .72, 3, .72, x, -19.3, 1.5, g); hop(scene, .92, .14, .92, x, -19.3, 3.05, '#e9d9ae'); hop(scene, .92, .3, .92, x, -19.3, .15, '#8f4a30'); maiHai(scene, x - .5, x + .5, -19.7, -18.9, 3.12, .5, ngoi([1.4, .8]), .18); }
   const M = bienLogo('#ffffff', 1100, 256, [[lg.lm, .82]], 'LÀNG MAKER'), b = new THREE.Mesh(new THREE.BoxGeometry(3.1, .72, .24), [mat(g), mat(g), mat(g), mat(g), M, M]); b.position.set(0, 2.62, 19.3); b.castShadow = true; scene.add(b); maiHai(scene, -1.6, 1.6, -19.55, -19.05, 3, .55, ngoi([3, .8]), .22);
-  bang(scene, 5.3, -19.75, 0, 4.6, .95, 1.55, bienLogo('#ffffff', 1860, 384, [[lg.mv, .6], [lg.te, .36, NEN_TE]]));
+  bang(scene, 5.3, -19.75, 0, 4.6, .95, 1.55, bienLogo('#ffffff', 1860, 384, [[lg.mv, .6], [lg.te, .42]]));
 }
 function ao(scene) {
   const n = 48, sh = new THREE.Shape(), p = k => { const a = k / n * 6.2832, f = 1 + .05 * Math.sin(a * 3) + .03 * Math.cos(a * 5); return [Math.cos(a) * AO.rx * f * .97, Math.sin(a) * AO.ry * f * .97]; }; for (let i = 0; i <= n; i++) i ? sh.lineTo(...p(i)) : sh.moveTo(...p(0));

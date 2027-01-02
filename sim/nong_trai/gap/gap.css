@@ -29,3 +29,4 @@
 @media(max-width:700px){#gap:has(#gbang:not([hidden])) :is(#gphong,#gchu,#gcan){display:none}.gbang{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:52%}#gcan{bottom:120px}}
 @media(max-width:700px){#gap:has(#gmac[aria-pressed=true]) .gbang{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:52%;max-height:none}.gdo{grid-template-columns:1fr 1fr}#gap .gdo button{min-height:44px;padding:4px 10px;font-size:14px;line-height:1.25}}
 @media(max-width:900px){.dibo:not(.angon) :is(#gphong,#gchu,#gthanh>button:not(#glam):not(#gve)){display:none}.dibo:not(.angon) #gcan{bottom:12px}.dibo #mon{z-index:1}}
+.dibo #dkdong{display:none}@media(max-width:700px){.dibo #dk .dau button{padding:0 9px;font-size:13px}}

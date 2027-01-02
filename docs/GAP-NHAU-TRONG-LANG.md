@@ -11,6 +11,8 @@ Bấm **Đi bộ trong làng** trên trang nông trại 3D.
 
 **Thay đồ** làm theo cách của BlueSilk VR: mỗi mục một nút, bấm là sang lựa chọn kế tiếp, nhân vật mặc thử ngay. **Nhảy** bằng phím cách hoặc nút "Nhảy"; nhảy lên và qua được hàng rào dâm bụt phía nam và rào sân gà. Nhà, cột, cây, giếng, ao, bảng hiệu và robot vẫn chặn. Robot không nhảy, với robot rào vẫn là vật cản.
 
+**Làm nhiệm vụ khi đang đi bộ:** bảng thẻ tự thu lại cho rộng, bấm "Mở menu" ở mép phải là mở ra, không phải thoát đi bộ. Đứng cạnh robot, phòng lab, trạm năng lượng hay vườn thì có nút đỏ (phím E) mở đúng việc ở đó. Khi chạy bài hoặc lái robot, máy quay theo robot; "Về nhân vật", "Đi bộ tiếp" hoặc phím đi là quay lại. Lúc gõ chữ hay xếp khối, phím không điều khiển nhân vật.
+
 ## Ai nghe được ai
 
 | Ở đâu | Nhắn chữ | Nói bằng mic |

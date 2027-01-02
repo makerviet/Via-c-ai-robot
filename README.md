@@ -57,6 +57,7 @@ Nông trang ảo giữ đúng cách kết nối của giả lập VIA B, nên b�
 
 ```
 sim/web/        Nông trang ảo 3D chạy trên trình duyệt
+sim/bao_tang/   Bảo tàng khoa học Làng Maker: sáu thí nghiệm 3D cho trẻ em
 sim/maps/       Bản đồ vườn (tệp JSON, tự sửa hoặc tự tạo được)
 examples/       Bài "Hello Cốm!" bằng Python
 tools/          Công cụ chạy giả lập và ghi dữ liệu

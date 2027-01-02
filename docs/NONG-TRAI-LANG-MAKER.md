@@ -15,6 +15,8 @@ Bấm **Lái tay robot**, chọn một trong sáu robot, rồi chọn **Tự đ�
 | E | Làm việc ở chỗ đang đứng: hái lá, bắt sâu, tỉa hoa, khám cây... |
 | Esc | Thôi lái, robot tự làm tiếp |
 
+Muốn nhìn cảnh rộng hơn thì bấm **Thu gọn** trên bảng lái và **Ẩn menu** ở mép phải; bàn phím và tay cầm vẫn lái được.
+
 Điện thoại có nút bấm thay phím. Khi lái tay robot chạy nhanh gấp 3 robot thật. Robot đang được lái không tính điểm bài.
 
 ![Lái tay VIA C Full trong vườn mai](images/nong-trai/lai-tay.jpg)

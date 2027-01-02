@@ -16,7 +16,7 @@
     <header><img id="lm" src="logo/lang-maker.png" alt="Logo Làng Maker"><div><h1>Nông trại Làng Maker</h1><p id="tomtat">Sáu robot VIA C chăm dâu, tằm, chanh và hoa.</p><p id="cung"><img src="logo/maker-viet.png" alt="Maker Việt"><img src="logo/thingedu.png" alt="ThingEdu"></p></div></header>
     <article id="mon" aria-live="polite" hidden><button id="mdong" aria-label="Đóng thẻ">✕</button><small id="mloai"></small><h2 id="mten"></h2><p id="mmo"></p><p id="mxanh"></p><p id="mthem" class="nho"></p><div id="mlam"></div><div id="mchuyen"><button id="mtruoc">Món trước</button><button id="msau">Món sau</button></div></article>
     <section id="dk" aria-label="Chọn và lái robot" hidden>
-      <div class="dau"><b>Chọn robot</b><div class="doi" role="group" aria-label="Chế độ"><button id="tudong">Tự động</button><button id="laitay">Lái tay</button></div><button id="dkdong" aria-label="Thôi chọn robot">✕</button></div>
+      <div class="dau"><b id="dkten">Chọn robot</b><div class="doi" role="group" aria-label="Chế độ"><button id="tudong">Tự động</button><button id="laitay">Lái tay</button></div><button id="dkgon" aria-expanded="true">Thu gọn</button><button id="dkdong" aria-label="Thôi chọn robot">✕</button></div>
       <div id="dschon" role="group" aria-label="Robot"></div>
       <p id="trangthai"></p>
       <div id="phim"><div id="banphim"><button data-p="tien" aria-label="Tiến">▲</button><button data-p="trai" aria-label="Quay trái">◀</button><button data-p="lui" aria-label="Lùi">▼</button><button data-p="phai" aria-label="Quay phải">▶</button></div><div><button id="viec"></button><p class="huong">Mũi tên hoặc W A S D để lái, E để làm việc, 1 đến 6 đổi robot, Esc để thôi. Chạy nhanh gấp 3 robot thật cho đỡ chờ.</p><p id="tcam" class="huong" hidden>Đã nhận tay cầm: cần trái để lái, A làm việc, LB và RB đổi robot, B để thôi.</p></div></div>
@@ -25,9 +25,10 @@
       <div class="doi" role="group" aria-label="Mùa"><button id="tet" aria-pressed="true">Tết, hoa nở</button><button id="chap" aria-pressed="false">Tháng Chạp</button></div>
       <button id="batlai" aria-pressed="false">Lái tay robot</button><button id="mai" aria-pressed="false">Mở mái nhà tằm</button><button id="toan">Toàn cảnh</button>
     </div>
+    <button id="anmenu" aria-expanded="true" aria-controls="menu"></button>
     <div id="cho"><p>Đang dựng nông trại</p><progress id="tien" max="100" value="3"></progress></div>
   </section>
-  <aside>
+  <aside id="menu">
     <nav role="tablist"><button role="tab" id="t-thamquan" aria-selected="true">Tham quan</button><button role="tab" id="t-nangluong" aria-selected="false">Năng lượng</button><button role="tab" id="t-vuon" aria-selected="false">Vườn</button><button role="tab" id="t-laptrinh" aria-selected="false">Lập trình</button><button role="tab" id="t-banve" aria-selected="false">Bản vẽ</button></nav>
     <div id="p-thamquan" class="trang" role="tabpanel">
       <h2>Phố Xưởng: sân đấu và phòng lab</h2><ul id="pho" class="khu"></ul><h2>Nông trại</h2><ul id="khu" class="khu"></ul>

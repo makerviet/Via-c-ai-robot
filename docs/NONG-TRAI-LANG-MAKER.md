@@ -47,6 +47,21 @@ Rau lá nuôi gà, phân gà đem ủ rồi bón vườn hoặc thả xuống ao
 
 Robot phối hợp với vườn qua các lệnh tưới, kéo lưới, mở lưới, bật đèn, tắt đèn và hai cảm biến độ ẩm đất, ánh sáng. Robot **VIA C chăm nước** ở trạm sạc tự ra tưới khi thấy vườn khô.
 
+## Từ làng ảo tới làng Maker thật
+
+Làng là bản mẫu, mỗi khu là một phần ghép có kích thước. Thẻ **Bản vẽ** cho chọn bốn cỡ đất hoặc nhập diện tích đang có, rồi xem sơ đồ xếp thử, danh sách khu và khung đất đúng cỡ trong cảnh 3D.
+
+| Mức | Cỡ đất |
+| --- | --- |
+| Một phòng | 8 × 8 m, 64 m² |
+| Sân trường | 20 × 15 m, 300 m² |
+| Nông trại nhỏ | 40 × 25 m, 1.000 m² |
+| Cả làng | 96 × 40 m, 3.840 m² |
+
+Bốn mức, các khu rút gọn và cách xếp là **đề xuất**, chưa đo ở địa điểm nào. Mã ở `quy_mo.js`.
+
+![Chọn cỡ đất và xem khung đất trong làng](images/nong-trai/quy-mo.jpg)
+
 ## Khu thí nghiệm năng lượng
 
 Nằm ngay phía tây vườn dâu và vườn đào, rộng 25 × 40 m, tức 1.000 m². Đây không phải chỗ trưng bày: các em tự thử, thấy cách nào hay thì đem lắp ra vườn.
@@ -159,10 +174,10 @@ Lệnh cho `/task`, cũng là tên hàm của lớp `ViaC`: `di_toi`, `di_thang`
 - 9 bài nhiệm vụ chạy đạt bằng khối ThingBlock, không va chạm. Bản hiện tại thử lại qua ROS 2, cả Python và C++, với bài 1, 8 và 9; các bài 2 đến 7 đã đạt qua ROS 2 ở bản trước. Thêm hai chương trình thử vòng lặp, nếu không thì, phép toán và số ngẫu nhiên, cũng đạt bằng cả ba cách.
 - `/cmd_vel`, `/goal_pose`, `/joint_command`, TF, ảnh camera, và các lệnh sai đều đã thử với ROS 2 Jazzy trên Linux.
 - Lái tay bằng phím và nút trên điện thoại, đổi robot, trả về tự động đã thử trên trình duyệt. Tay cầm mới thử bằng tín hiệu giả lập, chưa cắm tay cầm thật.
-- Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 8 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
+- Sáu robot đi ngẫu nhiên khắp nông trại 25 phút giả lập: không xuyên nhau, không kẹt cứng; có 19 lần chạm vật cản nhẹ và một số chuyến phải bỏ giữa đường. Chạy nền bình thường 20 phút: không chạm.
 - Vòng Vườn – Ao – Chuồng đã chạy thử bảy tình huống (mặc định, nhiều gà, không gà, nhiều cá, không tưới...): mặc định giữ cân bằng trong 10 ngày mô phỏng, các tình huống lệch đều cho lời nhắc đúng nguyên nhân.
 
-- Khu thí nghiệm năng lượng: đã thử đủ sáu thí nghiệm, lắp cả sáu món ra vườn và chạy thử sáu cách cho ngày không điện lưới. Chín bài lập trình chạy lại đạt trên trình duyệt, không va chạm; chưa chạy lại qua ROS 2. Chưa thử trên điện thoại thật và chưa thử với trẻ em.
+- Khu thí nghiệm năng lượng: đã thử đủ sáu thí nghiệm, lắp cả sáu món ra vườn và chạy thử sáu cách cho ngày không điện lưới. Chín bài lập trình chạy lại đạt trên trình duyệt, không va chạm; bài 1, 8, 9 chạy lại đạt qua ROS 2 trên đất mới. Chưa thử trên điện thoại thật và chưa thử với trẻ em.
 
 ## Giới hạn
 
